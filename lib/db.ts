@@ -1,6 +1,7 @@
 import { createClient, createPool } from '@vercel/postgres';
 import type { QueryResult, QueryResultRow } from '@vercel/postgres';
 
+
 // All database access in this project goes through this shared `sql` tag.
 // Do NOT import `sql` from '@vercel/postgres' anywhere else.
 //
@@ -18,28 +19,55 @@ import type { QueryResult, QueryResultRow } from '@vercel/postgres';
 // - createClient() only accepts DIRECT strings (it rejects pooled ones).
 // So the pooled string goes to createPool(), and createClient() is only
 // the fallback for environments that have no pooled string at all.
+// The DATABASE_URL_POOLED value in this Vercel project turned out to be a
+// DIRECT string, so createPool() is tried first and, if it rejects the
+// string, a direct client is used instead — the build must never fail at
+// import time because of this.
 // No credential, password, hash, or connection string value is stored
 // here — only the names of the environment variables.
 
+
 const pooledConnectionString = process.env.DATABASE_URL_POOLED || undefined;
 
-const directConnectionString =
-  process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL || undefined;
 
-// Production path: a pool over the pooled connection string.
+// Production path: prefer a pool over the pooled connection string.
 // VercelPool.sql works over HTTP, so no connect() call is needed.
-const pool = pooledConnectionString
-  ? createPool({ connectionString: pooledConnectionString })
-  : undefined;
+// createPool() throws 'invalid_connection_string' at import time if the
+// string is actually a direct one, so fall back to a direct client.
+let pool: ReturnType<typeof createPool> | undefined;
+if (pooledConnectionString) {
+  try {
+    pool = createPool({ connectionString: pooledConnectionString });
+  } catch {
+    pool = undefined;
+  }
+}
 
-// Fallback path (e.g. local development without a pooled URL):
-// a single direct client. It needs connect() before its first query,
-// so connect lazily, exactly once.
-const directClient =
-  !pool && directConnectionString
-    ? createClient({ connectionString: directConnectionString })
-    : undefined;
+
+// Fallback path (e.g. local development without a pooled URL, or a pooled
+// variable that actually holds a direct string): a single direct client.
+// It needs connect() before its first query, so connect lazily, exactly
+// once. Try each candidate in turn; createClient() rejects pooled
+// strings, so a bad candidate is skipped.
+const directCandidates = [
+  process.env.POSTGRES_URL_NON_POOLING,
+  process.env.POSTGRES_URL,
+  pooledConnectionString,
+].filter((value): value is string => Boolean(value));
+
+let directClient: ReturnType<typeof createClient> | undefined;
+if (!pool) {
+  for (const candidate of directCandidates) {
+    try {
+      directClient = createClient({ connectionString: candidate });
+      break;
+    } catch {
+      directClient = undefined;
+    }
+  }
+}
 let directClientConnected = false;
+
 
 export async function sql<O extends QueryResultRow>(
   strings: TemplateStringsArray,
@@ -58,38 +86,51 @@ export async function sql<O extends QueryResultRow>(
   );
 }
 
-// Creates the tables on first use. Safe to run on every request.
-export async function ensureSchema() {
-  await sql`
-    CREATE TABLE IF NOT EXISTS users (
-      id SERIAL PRIMARY KEY,
-      username TEXT UNIQUE NOT NULL,
-      password_hash TEXT NOT NULL,
-      role TEXT NOT NULL CHECK (role IN ('admin', 'parent')),
-      display_name TEXT,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    )`;
-  await sql`
-    CREATE TABLE IF NOT EXISTS sessions (
-      id SERIAL PRIMARY KEY,
-      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      token_hash TEXT UNIQUE NOT NULL,
-      expires_at TIMESTAMPTZ NOT NULL,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    )`;
+
+// Create the tables if they do not exist yet (idempotent).
+// Called on first use (login / admin actions) and at application startup.
+export async function ensureSchema(): Promise<void> {
+  await sql`CREATE TABLE IF NOT EXISTS users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL,
+    grade TEXT,
+    password_hash TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT true,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  await sql`CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
 }
 
-// Seeds the single admin account (username: ayatara) exactly once,
-// from the bcrypt hash in ADMIN_PASSWORD_HASH. The plain password is
-// NEVER stored in this repo, in code, or in the database.
-export async function ensureAdmin() {
-  const hash = process.env.ADMIN_PASSWORD_HASH;
-  if (!hash) return;
+
+export async function getSetting(key: string): Promise<string | null> {
+  const { rows } = await sql<{ value: string }>`SELECT value FROM settings WHERE key = ${key}`;
+  return rows[0]?.value ?? null;
+}
+
+
+export async function setSetting(key: string, value: string): Promise<void> {
+  await sql`INSERT INTO settings (key, value, updated_at)
+    VALUES (${key}, ${value}, now())
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`;
+}
+
+
+// Create the first admin account from environment variables if it does not
+// exist yet. Runs at startup; does nothing if the admin already exists.
+export async function ensureAdmin(): Promise<void> {
   await ensureSchema();
-  const existing = await sql`SELECT id FROM users WHERE username = 'ayatara'`;
-  if (existing.rows.length > 0) return;
-  await sql`
-    INSERT INTO users (username, password_hash, role, display_name)
-    VALUES ('ayatara', ${hash}, 'admin', 'إدارة المنصة')
-    ON CONFLICT (username) DO NOTHING`;
+  const adminName = process.env.ADMIN_NAME || 'admin';
+  const adminPhone = process.env.ADMIN_PHONE || 'admin';
+  const adminHash = process.env.ADMIN_PASSWORD_HASH || '';
+  if (!adminHash) return;
+  const { rows } = await sql<{ id: string }>`SELECT id FROM users WHERE phone = ${adminPhone} LIMIT 1`;
+  if (rows.length > 0) return;
+  await sql`INSERT INTO users (name, phone, role, grade, password_hash, is_active)
+    VALUES (${adminName}, ${adminPhone}, 'admin', NULL, ${adminHash}, true)`;
 }
