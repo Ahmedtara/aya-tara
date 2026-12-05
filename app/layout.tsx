@@ -2,8 +2,8 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'معاً نتعلم — تسجيل الدخول',
-  description: 'منصة معاً نتعلم لأولياء أمور أطفال التوحد وذوي الإعاقة'
+  title: 'Right step — تسجيل الدخول',
+  description: 'منصة Right step لأولياء أمور أطفال التوحد وذوي الإعاقة'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

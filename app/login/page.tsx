@@ -9,7 +9,7 @@ export default async function LoginPage() {
     <main style={styles.page}>
       <div style={styles.card}>
         <div style={styles.brand}>Aya.Tara</div>
-        <h1 style={styles.title}>معاً نتعلم</h1>
+        <h1 style={styles.title}>Right step</h1>
         <p style={styles.sub}>
           منصة أولياء أمور أطفال التوحد وذوي الإعاقة
           <br />
