@@ -70,17 +70,19 @@ export async function ensureSchema() {
     )`;
 }
 
-// Seeds the single admin account (username: ayatara) exactly once,
-// from the bcrypt hash in ADMIN_PASSWORD_HASH. The plain password is
-// NEVER stored in this repo, in code, or in the database.
+// Seeds the single admin account (username: ayatara) from the bcrypt
+// hash in ADMIN_PASSWORD_HASH, and keeps it in sync with that variable:
+// if the account already exists but its stored hash differs from the
+// env hash (i.e. the admin password was rotated by changing the env
+// var), the stored hash is updated, so the new password works.
+// The plain password is NEVER stored in this repo, in code, or in
+// the database.
 export async function ensureAdmin() {
   const hash = process.env.ADMIN_PASSWORD_HASH;
   if (!hash) return;
   await ensureSchema();
-  const existing = await sql`SELECT id FROM users WHERE username = 'ayatara'`;
-  if (existing.rows.length > 0) return;
   await sql`
     INSERT INTO users (username, password_hash, role, display_name)
     VALUES ('ayatara', ${hash}, 'admin', 'إدارة المنصة')
-    ON CONFLICT (username) DO NOTHING`;
+    ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`;
 }
