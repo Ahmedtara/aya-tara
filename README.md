@@ -57,5 +57,3 @@ npm install
 cp .env.example .env.local   # واملأ المتغيرات (قاعدة بيانات Postgres محلية أو عن بُعد)
 npm run dev
 ```
-
-Deployed on Vercel at https://aya-tara.vercel.app (Next.js, connected to GitHub repo Ahmedtara/aya-tara).

@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
-import { sql } from '@vercel/postgres';
+import { sql } from './db';
 import { ensureSchema } from './db';
 
 export const COOKIE_NAME = 'maan_session';
