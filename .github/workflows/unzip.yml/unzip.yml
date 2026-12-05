@@ -1,0 +1,33 @@
+name: Extract fixed project files
+on:
+  push:
+    paths:
+      - '.github/workflows/unzip.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit extracted files
+        run: |
+          set -e
+          rm -rf /tmp/extracted
+          mkdir -p /tmp/extracted
+          unzip -o aya-tara-vercel-fullstack-fixed.zip -d /tmp/extracted
+          if [ -f /tmp/extracted/package.json ]; then
+            cp -a /tmp/extracted/. .
+          else
+            TOP=$(find /tmp/extracted -maxdepth 1 -mindepth 1 -type d | head -n 1)
+            cp -a "$TOP"/. .
+          fi
+          rm -f aya-tara-vercel-fullstack-fixed.zip
+          rm -f .github/workflows/unzip.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Fix DB connection: use pooled connection string" || echo "nothing to commit"
+          git push
