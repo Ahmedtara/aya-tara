@@ -1020,10 +1020,10 @@
     border:3px dashed var(--teal);user-select:none;-webkit-user-select:none;
   }
   .trace-board svg{display:block;width:100%;height:auto}
-  .trace-board{max-width:820px;margin-inline:auto}
+  .trace-board{max-width:980px;margin-inline:auto}
   .trace-board .trace-hint{
     position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(255,255,255,.92);border:2px solid var(--line);
-    border-radius:999px;padding:4px 14px;font-weight:700;font-size:.92rem;color:var(--ink-soft);pointer-events:none;
+    border-radius:999px;padding:8px 18px;font-weight:800;font-size:1.1rem;color:var(--ink-soft);pointer-events:none;
   }
   .trace-msg{
     margin-top:14px;text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.22rem;color:var(--teal-deep);min-height:38px;
@@ -1045,7 +1045,7 @@
   .trace-model img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
   .trace-model[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 8px 18px rgba(31,168,122,.32)}
   .trace-model:active{transform:scale(.97)}
-  .trace-progress{height:18px;border-radius:999px;background:var(--surface-2);border:2.5px solid var(--line);overflow:hidden;margin:14px auto 0;max-width:820px}
+  .trace-progress{height:22px;border-radius:999px;background:var(--surface-2);border:2.5px solid var(--line);overflow:hidden;margin:14px auto 0;max-width:980px}
   .trace-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .3s ease}
   .trace-progress-text{text-align:center;font-weight:800;color:var(--teal-deep);margin-top:6px;font-size:1.05rem}
   /* ===== لعبة تنمية الانتباه والتمييز السمعي (الجولة 13) ===== */
@@ -1779,7 +1779,7 @@
               <button type="button" class="trace-lvl" data-tlvl="3" aria-pressed="false"><span class="lvl-num">٣</span><span class="lvl-label">ثلاثة أطفال</span></button>
             </div>
             <div class="trace-board" id="traceBoard" role="application" aria-label="لوحة التتبّع: ضع إصبعك على الصورة وامشِ به على الخط حتى تصل إلى وجهتها">
-              <svg id="traceSvg" viewBox="0 0 360 340" aria-hidden="true"></svg>
+              <svg id="traceSvg" viewBox="0 0 360 560" aria-hidden="true"></svg>
               <span class="trace-hint" id="traceHint">ضع إصبعك على الطفل وامشِ به على الخط حتى يصل إلى بيته</span>
             </div>
             <div class="trace-progress" role="progressbar" aria-label="تقدّم اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="traceProgBar">
@@ -4936,13 +4936,14 @@
   var TRACE_LEVELS = {
     kids: {
       label: "الأطفال إلى البيت",
+      destLabel: "البيت",
       hint: "ضع إصبعك على الطفل وامشِ به على الخط حتى يصل إلى بيته",
       levelNames: ["طفل واحد", "طفلان", "ثلاثة أطفال"],
       levels: {
         1: { legs: [
           { item: "الطفل", startImg: TRACE_IMGS.child1, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل إلى بيته!",
-            points: [{x:60,y:285},{x:130,y:210},{x:200,y:150},{x:288,y:72}] }
+            points: [{x:180,y:465},{x:205,y:385},{x:160,y:300},{x:195,y:230},{x:180,y:172}] }
         ],
           msg: "وصّل الطفل إلى بيته! ضع إصبعك على الطفل وامشِ به على الخط!",
           winMsg: "وصل الطفل إلى بيته!",
@@ -4950,10 +4951,10 @@
         2: { legs: [
           { item: "الطفل الأول", startImg: TRACE_IMGS.child1, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل الأول إلى بيته!",
-            points: [{x:55,y:290},{x:130,y:215},{x:205,y:145},{x:288,y:72}] },
+            points: [{x:80,y:455},{x:160,y:390},{x:90,y:315},{x:165,y:240},{x:180,y:172}] },
           { item: "الطفل الثاني", startImg: TRACE_IMGS.child2, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل الثاني إلى بيته!",
-            points: [{x:310,y:290},{x:250,y:225},{x:215,y:150},{x:288,y:72}] }
+            points: [{x:280,y:455},{x:200,y:390},{x:270,y:315},{x:195,y:240},{x:180,y:172}] }
         ],
           msg: "طفلان! وصّل كل طفل إلى بيته، واحداً وراء الآخر!",
           winMsg: "وصل الطفلان إلى بيتهما!",
@@ -4961,13 +4962,13 @@
         3: { legs: [
           { item: "الطفل الأول", startImg: TRACE_IMGS.child1, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل الأول إلى بيته!",
-            points: [{x:50,y:290},{x:120,y:220},{x:190,y:150},{x:288,y:72}] },
+            points: [{x:70,y:450},{x:140,y:360},{x:60,y:300},{x:150,y:230},{x:180,y:172}] },
           { item: "الطفل الثاني", startImg: TRACE_IMGS.child2, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل الثاني إلى بيته!",
-            points: [{x:180,y:300},{x:210,y:230},{x:240,y:160},{x:288,y:72}] },
+            points: [{x:180,y:430},{x:260,y:370},{x:250,y:300},{x:120,y:300},{x:135,y:225},{x:180,y:172}] },
           { item: "الطفل الثالث", startImg: TRACE_IMGS.child3, endImg: TRACE_IMGS.house,
             arrived: "وصل الطفل الثالث إلى بيته!",
-            points: [{x:315,y:290},{x:270,y:225},{x:250,y:150},{x:288,y:72}] }
+            points: [{x:290,y:450},{x:220,y:360},{x:300,y:300},{x:210,y:230},{x:180,y:172}] }
         ],
           msg: "ثلاثة أطفال! وصّل كل طفل إلى بيته، واحداً وراء الآخر!",
           winMsg: "وصل الأطفال الثلاثة إلى بيتهم!",
@@ -4976,13 +4977,14 @@
     },
     farm: {
       label: "الحيوانات إلى المزرعة",
+      destLabel: "المزرعة",
       hint: "ضع إصبعك على الحيوان وامشِ به على الخط حتى يصل إلى المزرعة",
       levelNames: ["حيوان واحد", "حيوانان", "ثلاثة حيوانات"],
       levels: {
         1: { legs: [
           { item: "البقرة", startImg: TRACE_IMGS.cow, endImg: TRACE_IMGS.farm,
             arrived: "وصلت البقرة إلى المزرعة!",
-            points: [{x:60,y:285},{x:140,y:210},{x:205,y:150},{x:288,y:72}] }
+            points: [{x:180,y:465},{x:205,y:385},{x:160,y:300},{x:195,y:230},{x:180,y:172}] }
         ],
           msg: "وصّل البقرة إلى المزرعة! ضع إصبعك على البقرة وامشِ بها على الخط!",
           winMsg: "وصلت البقرة إلى المزرعة!",
@@ -4990,10 +4992,10 @@
         2: { legs: [
           { item: "البقرة", startImg: TRACE_IMGS.cow, endImg: TRACE_IMGS.farm,
             arrived: "وصلت البقرة إلى المزرعة!",
-            points: [{x:55,y:290},{x:130,y:215},{x:205,y:145},{x:288,y:72}] },
+            points: [{x:80,y:455},{x:160,y:390},{x:90,y:315},{x:165,y:240},{x:180,y:172}] },
           { item: "الخروف", startImg: TRACE_IMGS.sheep, endImg: TRACE_IMGS.farm,
             arrived: "وصل الخروف إلى المزرعة!",
-            points: [{x:310,y:290},{x:250,y:225},{x:215,y:150},{x:288,y:72}] }
+            points: [{x:280,y:455},{x:200,y:390},{x:270,y:315},{x:195,y:240},{x:180,y:172}] }
         ],
           msg: "حيوانان! وصّل البقرة والخروف إلى المزرعة، واحداً وراء الآخر!",
           winMsg: "وصلت البقرة والخروف إلى المزرعة!",
@@ -5001,13 +5003,13 @@
         3: { legs: [
           { item: "البقرة", startImg: TRACE_IMGS.cow, endImg: TRACE_IMGS.farm,
             arrived: "وصلت البقرة إلى المزرعة!",
-            points: [{x:50,y:290},{x:120,y:220},{x:190,y:150},{x:288,y:72}] },
+            points: [{x:70,y:450},{x:140,y:360},{x:60,y:300},{x:150,y:230},{x:180,y:172}] },
           { item: "الخروف", startImg: TRACE_IMGS.sheep, endImg: TRACE_IMGS.farm,
             arrived: "وصل الخروف إلى المزرعة!",
-            points: [{x:180,y:300},{x:210,y:230},{x:240,y:160},{x:288,y:72}] },
+            points: [{x:180,y:430},{x:260,y:370},{x:250,y:300},{x:120,y:300},{x:135,y:225},{x:180,y:172}] },
           { item: "الدجاجة", startImg: TRACE_IMGS.hen, endImg: TRACE_IMGS.farm,
             arrived: "وصلت الدجاجة إلى المزرعة!",
-            points: [{x:315,y:290},{x:270,y:225},{x:250,y:150},{x:288,y:72}] }
+            points: [{x:290,y:450},{x:220,y:360},{x:300,y:300},{x:210,y:230},{x:180,y:172}] }
         ],
           msg: "ثلاثة حيوانات! وصّل البقرة والخروف والدجاجة إلى المزرعة!",
           winMsg: "وصلت الحيوانات الثلاثة إلى المزرعة!",
@@ -5016,13 +5018,14 @@
     },
     garage: {
       label: "السيارات إلى الكراج",
+      destLabel: "الكراج",
       hint: "ضع إصبعك على السيارة وامشِ بها على الخط حتى تصل إلى الكراج",
       levelNames: ["سيارة واحدة", "سيارتان", "ثلاث سيارات"],
       levels: {
         1: { legs: [
           { item: "السيارة", startImg: TRACE_IMGS.carRed, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة إلى الكراج!",
-            points: [{x:60,y:285},{x:140,y:210},{x:205,y:150},{x:288,y:72}] }
+            points: [{x:180,y:465},{x:205,y:385},{x:160,y:300},{x:195,y:230},{x:180,y:172}] }
         ],
           msg: "وصّل السيارة إلى الكراج! ضع إصبعك على السيارة وامشِ بها على الخط!",
           winMsg: "وصلت السيارة إلى الكراج!",
@@ -5030,10 +5033,10 @@
         2: { legs: [
           { item: "السيارة الحمراء", startImg: TRACE_IMGS.carRed, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة الحمراء إلى الكراج!",
-            points: [{x:55,y:290},{x:130,y:215},{x:205,y:145},{x:288,y:72}] },
+            points: [{x:80,y:455},{x:160,y:390},{x:90,y:315},{x:165,y:240},{x:180,y:172}] },
           { item: "السيارة الزرقاء", startImg: TRACE_IMGS.carBlue, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة الزرقاء إلى الكراج!",
-            points: [{x:310,y:290},{x:250,y:225},{x:215,y:150},{x:288,y:72}] }
+            points: [{x:280,y:455},{x:200,y:390},{x:270,y:315},{x:195,y:240},{x:180,y:172}] }
         ],
           msg: "سيارتان! وصّل السيارة الحمراء والسيارة الزرقاء إلى الكراج!",
           winMsg: "وصلت السيارتان إلى الكراج!",
@@ -5041,13 +5044,13 @@
         3: { legs: [
           { item: "السيارة الحمراء", startImg: TRACE_IMGS.carRed, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة الحمراء إلى الكراج!",
-            points: [{x:50,y:290},{x:120,y:220},{x:190,y:150},{x:288,y:72}] },
+            points: [{x:70,y:450},{x:140,y:360},{x:60,y:300},{x:150,y:230},{x:180,y:172}] },
           { item: "السيارة الزرقاء", startImg: TRACE_IMGS.carBlue, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة الزرقاء إلى الكراج!",
-            points: [{x:180,y:300},{x:210,y:230},{x:240,y:160},{x:288,y:72}] },
+            points: [{x:180,y:430},{x:260,y:370},{x:250,y:300},{x:120,y:300},{x:135,y:225},{x:180,y:172}] },
           { item: "السيارة الصفراء", startImg: TRACE_IMGS.carYellow, endImg: TRACE_IMGS.garage,
             arrived: "وصلت السيارة الصفراء إلى الكراج!",
-            points: [{x:315,y:290},{x:270,y:225},{x:250,y:150},{x:288,y:72}] }
+            points: [{x:290,y:450},{x:220,y:360},{x:300,y:300},{x:210,y:230},{x:180,y:172}] }
         ],
           msg: "ثلاث سيارات! وصّل السيارة الحمراء والسيارة الزرقاء والسيارة الصفراء إلى الكراج!",
           winMsg: "وصلت السيارات الثلاث إلى الكراج!",
@@ -5070,44 +5073,52 @@
     var L = traceCurrentLevel();
     var leg = L.legs[traceLeg];
     var pts = leg.points;
-    var full = tracePathD(pts);
+    var dest = TRACE_LEVELS[traceModel].destLabel || "البيت";
+    var endP = pts[pts.length - 1];
     var html = "";
-    html += '<defs>'
-      + '<clipPath id="tcStart"><rect x="' + (pts[0].x - 36) + '" y="' + (pts[0].y - 36) + '" width="72" height="72" rx="16"/></clipPath>'
-      + '<clipPath id="tcEnd"><rect x="' + (pts[pts.length - 1].x - 42) + '" y="' + (pts[pts.length - 1].y - 42) + '" width="84" height="84" rx="16"/></clipPath>'
-      + '</defs>';
-    for(var di = 0; di < traceLeg; di++){
-      var d = L.legs[di];
-      var dx = 30 + di * 52;
-      html += '<clipPath id="tcD' + di + '"><circle cx="' + dx + '" cy="30" r="20"/></clipPath>';
-      html += '<image href="' + d.startImg + '" x="' + (dx - 20) + '" y="10" width="40" height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcD' + di + ')"/>';
-      html += '<circle cx="' + dx + '" cy="30" r="20" fill="none" stroke="#1FA87A" stroke-width="3"/>';
-      html += '<text x="' + (dx + 15) + '" y="26" font-size="20" font-weight="900" fill="#1FA87A" font-family="Baloo Bhaijaan 2, sans-serif">✓</text>';
-    }
-    html += '<path d="' + full + '" fill="none" stroke="#7FC8E8" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" opacity="0.95"/>';
-    html += '<path id="traceDonePath" d="" fill="none" stroke="#1FA87A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>';
-    html += '<path id="traceTrailPath" d="" fill="none" stroke="#F2607E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>';
-    pts.forEach(function(p, i){
-      var isStart = i === 0, isEnd = i === pts.length - 1;
-      html += '<circle class="trace-hit" data-ti="' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="46" fill="rgba(0,0,0,0)"/>';
-      if(isEnd){
-        html += '<rect x="' + (p.x - 42) + '" y="' + (p.y - 42) + '" width="84" height="84" rx="16" fill="#FFF1CC" stroke="#E79A00" stroke-width="3"/>';
-        html += '<image href="' + leg.endImg + '" x="' + (p.x - 42) + '" y="' + (p.y - 42) + '" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcEnd)"/>';
-      } else if(isStart){
-        html += '<rect id="traceDot0" class="trace-pulse" x="' + (p.x - 40) + '" y="' + (p.y - 40) + '" width="80" height="80" rx="18" fill="#1FA87A" stroke="#fff" stroke-width="4"/>';
-        html += '<image href="' + leg.startImg + '" x="' + (p.x - 36) + '" y="' + (p.y - 36) + '" width="72" height="72" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcStart)"/>';
-        html += '<text x="' + p.x + '" y="' + (p.y - 50) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#0E6B4C" font-family="Baloo Bhaijaan 2, sans-serif">ابدأ هنا</text>';
-      } else {
-        html += '<circle id="traceDot' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="21" fill="#1E9BD7" stroke="#fff" stroke-width="4"/>';
-        html += '<text x="' + p.x + '" y="' + (p.y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2, sans-serif">' + arNum(i) + '</text>';
-      }
+    /* wide, clear track for every leg: pale for waiting legs, bright for the current one, green when done */
+    L.legs.forEach(function(lg, li){
+      var d = tracePathD(lg.points);
+      var band = li < traceLeg ? "#1FA87A" : (li === traceLeg ? "#7FC8E8" : "#CFEBF7");
+      var w = li === traceLeg ? 40 : 34;
+      html += '<path d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="' + (w + 12) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>';
+      html += '<path d="' + d + '" fill="none" stroke="' + band + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
     });
-    html += '<circle id="traceFinger" cx="-40" cy="-40" r="13" fill="#F2607E" stroke="#fff" stroke-width="4" opacity="0"/>';
+    html += '<path id="traceDonePath" d="" fill="none" stroke="#1FA87A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>';
+    html += '<path id="traceTrailPath" d="" fill="none" stroke="#F2607E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>';
+    /* big, clear destination: large photo (140) + big label */
+    html += '<defs><clipPath id="tcEnd"><rect x="' + (endP.x - 70) + '" y="' + (endP.y - 136) + '" width="140" height="140" rx="24"/></clipPath></defs>';
+    html += '<text x="180" y="28" text-anchor="middle" font-size="28" font-weight="900" fill="#0E6B4C" font-family="Baloo Bhaijaan 2, sans-serif">' + dest + '</text>';
+    html += '<rect x="' + (endP.x - 70) + '" y="' + (endP.y - 136) + '" width="140" height="140" rx="24" fill="#FFF1CC" stroke="#E79A00" stroke-width="6"/>';
+    html += '<image href="' + leg.endImg + '" x="' + (endP.x - 70) + '" y="' + (endP.y - 136) + '" width="140" height="140" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcEnd)"/>';
+    /* every person / animal / car in its own big clear circle (110), current one pulsing */
+    L.legs.forEach(function(lg, li){
+      var sp = lg.points[0];
+      var done = li < traceLeg;
+      var current = li === traceLeg;
+      var ring = (done || current) ? "#1FA87A" : "#1E9BD7";
+      html += '<defs><clipPath id="tcS' + li + '"><circle cx="' + sp.x + '" cy="' + sp.y + '" r="55"/></clipPath></defs>';
+      html += '<g' + (current ? ' id="traceStartG" class="trace-pulse"' : '') + '>';
+      html += '<circle cx="' + sp.x + '" cy="' + sp.y + '" r="61" fill="#FFFFFF" stroke="' + ring + '" stroke-width="6"/>';
+      html += '<image href="' + lg.startImg + '" x="' + (sp.x - 55) + '" y="' + (sp.y - 55) + '" width="110" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcS' + li + ')"/>';
+      html += '<circle cx="' + sp.x + '" cy="' + sp.y + '" r="55" fill="none" stroke="' + ring + '" stroke-width="4"/>';
+      html += '</g>';
+      if(done){
+        html += '<circle cx="' + sp.x + '" cy="' + (sp.y - 60) + '" r="19" fill="#1FA87A" stroke="#fff" stroke-width="4"/>';
+        html += '<text x="' + sp.x + '" y="' + (sp.y - 53) + '" text-anchor="middle" font-size="23" font-weight="900" fill="#fff" font-family="Baloo Bhaijaan 2, sans-serif">✓</text>';
+      }
+      html += '<text x="' + sp.x + '" y="' + (sp.y + 82) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#0E6B4C" font-family="Baloo Bhaijaan 2, sans-serif">' + lg.item + '</text>';
+    });
+    /* invisible checkpoints along the path (the old small numbered circles are gone) */
+    pts.forEach(function(p, i){
+      html += '<circle id="traceDot' + i + '" class="trace-hit" data-ti="' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="58" fill="rgba(0,0,0,0)"/>';
+    });
+    html += '<circle id="traceFinger" cx="-40" cy="-40" r="18" fill="#F2607E" stroke="#fff" stroke-width="4" opacity="0"/>';
     traceSvg.innerHTML = html;
   }
   function traceSvgPoint(evt){
     var r = traceSvg.getBoundingClientRect();
-    return { x: (evt.clientX - r.left) / r.width * 360, y: (evt.clientY - r.top) / r.height * 340 };
+    return { x: (evt.clientX - r.left) / r.width * 360, y: (evt.clientY - r.top) / r.height * 560 };
   }
   function traceSetMsg(t, win){
     if(!traceMsg) return;
@@ -5206,7 +5217,7 @@
     if(traceTarget >= leg.points.length){ traceLegDone(); return; }
     var startDot = document.getElementById("traceDot" + (traceTarget - 1));
     if(startDot) startDot.classList.add("trace-pulse");
-    traceSetMsg("أحسنت! كمّل بإصبعك إلى النقطة التالية!", false);
+    traceSetMsg("أحسنت! كمّل بإصبعك على الخط حتى تصل!", false);
     ttsSpeak("أحسنت");
     celebrateRain(6);
   }
