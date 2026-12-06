@@ -49,9 +49,18 @@ export async function sql<O extends QueryResultRow>(
   return pool.query<O>(text, values);
 }
 
-// Creates the tables on first use. Safe to run on every request.
-export async function ensureSchema() {
-  await sql`
+// Creates the tables on first use. Runs once per server instance:
+// the login route used to run this twice per sign-in (once via
+// ensureAdmin, once via createSession) and /api/auth/me ran it again,
+// so every sign-in paid for up to 7 sequential database round trips
+// before the user even reached the app. If setup fails, the cached
+// promise is cleared so the next request retries instead of reusing
+// the same rejection.
+let schemaReady: Promise<void> | null = null;
+export function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await sql`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
       username TEXT UNIQUE NOT NULL,
@@ -60,7 +69,7 @@ export async function ensureSchema() {
       display_name TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
-  await sql`
+      await sql`
     CREATE TABLE IF NOT EXISTS sessions (
       id SERIAL PRIMARY KEY,
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -68,6 +77,12 @@ export async function ensureSchema() {
       expires_at TIMESTAMPTZ NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
+    })().catch((e) => {
+      schemaReady = null;
+      throw e;
+    });
+  }
+  return schemaReady;
 }
 
 // Seeds the single admin account (username: ayatara) from the bcrypt
