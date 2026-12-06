@@ -69,6 +69,13 @@ export function ensureSchema() {
       display_name TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
+      // Added for parent-account controls and child progress (fixed17):
+      // disabled = admin can suspend an account at any time;
+      // child_name = the child linked to a parent account;
+      // phone = optional parent phone. IF NOT EXISTS keeps old DBs working.
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS disabled BOOLEAN NOT NULL DEFAULT FALSE`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS child_name TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT`;
       await sql`
     CREATE TABLE IF NOT EXISTS sessions (
       id SERIAL PRIMARY KEY,

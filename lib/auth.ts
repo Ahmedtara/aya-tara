@@ -11,6 +11,8 @@ export type SessionUser = {
   username: string;
   role: 'admin' | 'parent';
   display_name: string | null;
+  child_name: string | null;
+  disabled: boolean;
 };
 
 export async function hashPassword(plain: string) {
@@ -39,11 +41,15 @@ export async function getSessionUser(token?: string | null): Promise<SessionUser
   if (!token) return null;
   await ensureSchema();
   const rows = await sql`
-    SELECT u.id, u.username, u.role, u.display_name
+    SELECT u.id, u.username, u.role, u.display_name, u.child_name, u.disabled
     FROM sessions s JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ${tokenHash(token)} AND s.expires_at > NOW()`;
+    WHERE s.token_hash = ${tokenHash(token)} AND s.expires_at > NOW()
+      AND u.disabled = FALSE`;
   if (rows.rows.length === 0) return null;
-  return rows.rows[0] as SessionUser;
+  const u = rows.rows[0] as SessionUser;
+  // pg returns booleans as true/false already; keep the shape explicit.
+  u.disabled = !!u.disabled;
+  return u;
 }
 
 export async function destroySession(token?: string | null) {
