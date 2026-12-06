@@ -1,0 +1,11 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F6EDD8; /* warm beige, fixed in light and dark */
+  color: #3d2c1e;
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+a { color: #1d6fb8; }
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
