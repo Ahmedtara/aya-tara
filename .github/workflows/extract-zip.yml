@@ -1,0 +1,41 @@
+name: Extract zip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'aya-tara-vercel-fullstack-fixed17.zip.part-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and extract
+        run: |
+          ls -la aya-tara-vercel-fullstack-fixed17.zip.part-*
+          cat aya-tara-vercel-fullstack-fixed17.zip.part-* > aya-tara-vercel-fullstack-fixed17.zip
+          unzip -o aya-tara-vercel-fullstack-fixed17.zip
+          ls -la
+      - name: Fix nesting if needed
+        run: |
+          if [ -d vercel-fullstack ]; then
+            shopt -s dotglob
+            mv vercel-fullstack/* .
+            rmdir vercel-fullstack
+          fi
+          ls -la
+      - name: Commit extracted files
+        run: |
+          rm -f aya-tara-vercel-fullstack-fixed17.zip aya-tara-vercel-fullstack-fixed17.zip.part-*
+          rm -f .github/workflows/extract-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Accounts work immediately, admin disable/edit, child progress" || echo "Nothing to commit"
+          git push
