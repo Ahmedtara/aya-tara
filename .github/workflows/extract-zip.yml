@@ -1,0 +1,31 @@
+name: Extract zip
+
+on:
+  push:
+    paths:
+      - 'aya-tara-vercel-fullstack-fixed25.zip.part-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and unzip
+        run: |
+          ls -la aya-tara-vercel-fullstack-fixed25.zip.part-*
+          cat aya-tara-vercel-fullstack-fixed25.zip.part-* > aya-tara-vercel-fullstack-fixed25.zip
+          unzip -o aya-tara-vercel-fullstack-fixed25.zip
+          ls -la
+      - name: Commit extracted files
+        run: |
+          rm -f aya-tara-vercel-fullstack-fixed25.zip aya-tara-vercel-fullstack-fixed25.zip.part-* .github/workflows/extract-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Fixed notification bell, clickable inquiry cards with reply" || echo "Nothing to commit"
+          git push
