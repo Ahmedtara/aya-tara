@@ -8,9 +8,13 @@ export async function GET() {
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: 'غير مصرّح' }, { status: 403 });
   await ensureSchema();
+  // LEFT JOIN the child's profile (fixed20) so the admin sees the data
+  // the parent submitted, under that parent's account, in one request.
   const rows = await sql`
-    SELECT id, username, role, display_name, child_name, phone, disabled, created_at FROM users
-    WHERE role = 'parent' ORDER BY created_at DESC`;
+    SELECT u.id, u.username, u.role, u.display_name, u.child_name, u.phone, u.disabled, u.created_at,
+           (SELECT row_to_json(cp) FROM child_profiles cp WHERE cp.user_id = u.id) AS profile
+    FROM users u
+    WHERE u.role = 'parent' ORDER BY u.created_at DESC`;
   return NextResponse.json({ accounts: rows.rows });
 }
 

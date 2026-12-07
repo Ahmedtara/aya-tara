@@ -84,6 +84,43 @@ export function ensureSchema() {
       expires_at TIMESTAMPTZ NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
+      // Child profiles (fixed20): one profile per parent account, saved
+      // on the server when the parent submits the child data form.
+      // The parent sees it as a read-only card afterwards and can never
+      // edit it; only the admin edits it (from /admin or the in-app
+      // accounts page). IF NOT EXISTS keeps old DBs working.
+      await sql`
+    CREATE TABLE IF NOT EXISTS child_profiles (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+      guardian TEXT,
+      relation TEXT,
+      phone TEXT,
+      email TEXT,
+      child_name TEXT,
+      age TEXT,
+      gender TEXT,
+      city TEXT,
+      diagnosis TEXT,
+      goal TEXT,
+      concerns TEXT,
+      notes TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`;
+      // Parent inquiries (fixed20): a parent writes a question, the
+      // admin sees it in notifications and replies; the reply is shown
+      // to the parent in their own notifications section.
+      await sql`
+    CREATE TABLE IF NOT EXISTS inquiries (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      parent_name TEXT,
+      message TEXT NOT NULL,
+      reply TEXT,
+      replied_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`;
     })().catch((e) => {
       schemaReady = null;
       throw e;

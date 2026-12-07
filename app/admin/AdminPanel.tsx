@@ -1,6 +1,23 @@
 'use client';
 import { useEffect, useState } from 'react';
 
+type ChildProfile = {
+  guardian: string | null;
+  relation: string | null;
+  phone: string | null;
+  email: string | null;
+  child_name: string | null;
+  age: string | null;
+  gender: string | null;
+  city: string | null;
+  diagnosis: string | null;
+  goal: string | null;
+  concerns: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 type Account = {
   id: number;
   username: string;
@@ -9,6 +26,40 @@ type Account = {
   phone: string | null;
   disabled: boolean;
   created_at: string;
+  profile?: ChildProfile | null;
+};
+
+type Inquiry = {
+  id: number;
+  user_id: number;
+  parent_name: string | null;
+  username: string;
+  display_name: string | null;
+  child_name: string | null;
+  message: string;
+  reply: string | null;
+  replied_at: string | null;
+  created_at: string;
+};
+
+const PROFILE_LABELS: Array<[keyof ChildProfile, string]> = [
+  ['guardian', 'اسم ولي الأمر'],
+  ['relation', 'صلة القرابة'],
+  ['phone', 'رقم الهاتف'],
+  ['email', 'البريد الإلكتروني'],
+  ['child_name', 'اسم الطفل'],
+  ['age', 'عمر الطفل'],
+  ['gender', 'جنس الطفل'],
+  ['city', 'الولاية / المدينة'],
+  ['diagnosis', 'التشخيص / نوع الإعاقة'],
+  ['goal', 'الهدف الأهم من الطلب'],
+  ['concerns', 'أبرز الملاحظات والمخاوف'],
+  ['notes', 'ملاحظات إضافية'],
+];
+
+const EMPTY_PROFILE: Record<string, string> = {
+  guardian: '', relation: '', phone: '', email: '', child_name: '', age: '',
+  gender: '', city: '', diagnosis: '', goal: '', concerns: '', notes: '',
 };
 
 type Progress = {
@@ -44,11 +95,62 @@ export default function AdminPanel() {
   const [editChild, setEditChild] = useState('');
   const [editPhone, setEditPhone] = useState('');
   const [progressTick, setProgressTick] = useState(0);
+  // Notifications: parent inquiries + admin replies (fixed20).
+  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [replyText, setReplyText] = useState<Record<number, string>>({});
+  const [inqMsg, setInqMsg] = useState('');
+  // Child-profile editing by the admin only (fixed20): the parent can
+  // never edit their child's data themselves.
+  const [profileEditId, setProfileEditId] = useState<number | null>(null);
+  const [profileEdit, setProfileEdit] = useState<Record<string, string>>(EMPTY_PROFILE);
 
   async function load() {
     const res = await fetch('/api/admin/accounts');
     const data = await res.json();
     if (res.ok) setAccounts(data.accounts || []);
+    const ires = await fetch('/api/inquiries');
+    const idata = await ires.json();
+    if (ires.ok) setInquiries(idata.inquiries || []);
+  }
+
+  async function sendReply(inq: Inquiry) {
+    const text = (replyText[inq.id] || '').trim();
+    if (!text) { setInqMsg('اكتب الرد أولاً'); return; }
+    const res = await fetch(`/api/inquiries/${inq.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reply: text })
+    });
+    const data = await res.json();
+    if (!res.ok) { setInqMsg(data.error || 'خطأ'); return; }
+    setInqMsg('تم إرسال الرد — سيظهر لولي الأمر في قسم الإشعارات.');
+    setReplyText((t) => ({ ...t, [inq.id]: '' }));
+    load();
+  }
+
+  function startProfileEdit(a: Account) {
+    const p = a.profile || null;
+    const v: Record<string, string> = { ...EMPTY_PROFILE };
+    if (p) {
+      (Object.keys(EMPTY_PROFILE) as Array<keyof typeof EMPTY_PROFILE>).forEach((k) => {
+        v[k] = (p as unknown as Record<string, string | null>)[k] || '';
+      });
+    }
+    setProfileEdit(v);
+    setProfileEditId(a.id);
+  }
+
+  async function saveProfileEdit(a: Account) {
+    const res = await fetch(`/api/child-profile?user_id=${a.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(profileEdit)
+    });
+    const data = await res.json();
+    if (!res.ok) { setMsg(data.error || 'خطأ'); return; }
+    setMsg('تم حفظ بيانات الطفل — ستظهر فوراً عند ولي الأمر.');
+    setProfileEditId(null);
+    load();
   }
   useEffect(() => { load(); }, []);
   // Re-read device progress when the panel regains focus (the child may
@@ -156,6 +258,38 @@ export default function AdminPanel() {
         {msg && <p style={{ margin: 0 }}>{msg}</p>}
       </form>
 
+      {/* ===== الإشعارات: استفسارات أولياء الأمور والرد عليها (fixed20) ===== */}
+      <div style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
+        <strong>الإشعارات — استفسارات أولياء الأمور ({inquiries.length}){inquiries.filter((i) => !i.reply).length > 0 ? ` — ${inquiries.filter((i) => !i.reply).length} بانتظار الرد` : ''}</strong>
+        <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>كل استفسار يكتبه وليّ أمر يظهر هنا باسمه ونصّه، ويمكنك الرد عليه من هنا، فيصل الرد إلى قسم «الإشعارات» عند ولي الأمر.</p>
+        {inqMsg && <p style={{ margin: 0 }}>{inqMsg}</p>}
+        {inquiries.length === 0 && <p style={{ margin: 0, color: '#6b543a' }}>لا توجد استفسارات بعد.</p>}
+        {inquiries.map((inq) => (
+          <div key={inq.id} style={{ background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8, border: '1px solid #f0dfbd' }}>
+            <div style={{ fontWeight: 700 }}>{inq.display_name || inq.parent_name || inq.username}{inq.child_name ? ` — الطفل: ${inq.child_name}` : ''}</div>
+            <div style={{ fontSize: 13, color: '#6b543a' }}>{new Date(inq.created_at).toLocaleString('ar-EG')}</div>
+            <div>{inq.message}</div>
+            {inq.reply ? (
+              <div style={{ background: '#e7f6ec', borderRadius: 10, padding: 10 }}>
+                <strong>ردّك:</strong> {inq.reply}
+                {inq.replied_at && <span style={{ display: 'block', fontSize: 12, color: '#6b543a' }}>{new Date(inq.replied_at).toLocaleString('ar-EG')}</span>}
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: 8 }}>
+                <textarea
+                  value={replyText[inq.id] || ''}
+                  onChange={(e) => setReplyText((t) => ({ ...t, [inq.id]: e.target.value }))}
+                  placeholder="اكتب ردّك لولي الأمر…"
+                  rows={2}
+                  style={{ ...input, resize: 'vertical' }}
+                />
+                <div><button onClick={() => sendReply(inq)} style={{ padding: '10px 18px', borderRadius: 12, border: 'none', background: '#1d6fb8', color: '#fff', fontWeight: 800 }}>إرسال الرد</button></div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
       <div style={{ display: 'grid', gap: 10 }}>
         <strong>الحسابات ({accounts.length})</strong>
         {accounts.length === 0 && <p style={{ color: '#6b543a' }}>لا توجد حسابات بعد.</p>}
@@ -206,6 +340,40 @@ export default function AdminPanel() {
                   <>تطوّر الطفل: لا يوجد تقدّم بعد — العب مع طفلك أولاً</>
                 )}
                 <span style={{ display: 'block', fontSize: 12 }}>التقدّم محفوظ على الجهاز الذي يلعب عليه الطفل، ويظهر هنا فقط إذا لعب على هذا الجهاز.</span>
+              </div>
+              {/* بيانات الطفل المرسلة من الاستمارة — التعديل للأدمن فقط (fixed20) */}
+              <div style={{ fontSize: 14 }}>
+                {a.profile ? (
+                  <>
+                    <strong>بيانات الطفل (من الاستمارة):</strong>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 14px', color: '#6b543a', marginTop: 6 }}>
+                      {PROFILE_LABELS.map(([key, label]) => {
+                        const v = a.profile ? (a.profile as unknown as Record<string, string | null>)[key] : null;
+                        if (!v) return null;
+                        return <span key={key}><strong style={{ color: '#3d2c17' }}>{label}:</strong> {v}</span>;
+                      })}
+                    </div>
+                    <div style={{ fontSize: 12, color: '#6b543a', marginTop: 4 }}>
+                      أُرسلت في: {new Date(a.profile.created_at).toLocaleString('ar-EG')}
+                      {a.profile.updated_at && a.profile.updated_at !== a.profile.created_at ? ` — آخر تعديل: ${new Date(a.profile.updated_at).toLocaleString('ar-EG')}` : ''}
+                    </div>
+                  </>
+                ) : (
+                  <span style={{ color: '#6b543a' }}>بيانات الطفل: لم يرسل وليّ الأمر الاستمارة بعد.</span>
+                )}
+                {profileEditId === a.id ? (
+                  <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
+                    {PROFILE_LABELS.map(([key, label]) => (
+                      <input key={key} value={profileEdit[key] || ''} onChange={(e) => setProfileEdit((v) => ({ ...v, [key]: e.target.value }))} placeholder={label} style={input} />
+                    ))}
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button onClick={() => saveProfileEdit(a)}>حفظ بيانات الطفل</button>
+                      <button onClick={() => setProfileEditId(null)}>إلغاء</button>
+                    </div>
+                  </div>
+                ) : (
+                  a.profile && <div style={{ marginTop: 8 }}><button onClick={() => startProfileEdit(a)}>تعديل بيانات الطفل</button></div>
+                )}
               </div>
             </div>
           );

@@ -202,6 +202,19 @@
   .summary dt{font-weight:700;color:var(--teal-deep);font-size:.95rem}
   .summary dd{margin:0;color:var(--ink);font-size:1rem}
   .summary .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  /* ===== بطاقة بيانات الطفل (قراءة فقط) والاستفسارات والإشعارات ===== */
+  .profile-card{background:var(--surface);border:3px solid var(--teal-tint);border-radius:32px;box-shadow:var(--shadow);padding:30px}
+  .profile-card dl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin:0}
+  .profile-card dt{font-weight:700;color:var(--teal-deep);font-size:.95rem}
+  .profile-card dd{margin:0;color:var(--ink);font-size:1rem}
+  .profile-card .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .inq-list{display:grid;gap:14px}
+  .inq-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+  .inq-card .meta{color:var(--muted);font-size:.9rem;line-height:1.7}
+  .inq-reply{background:var(--mint-tint);border-radius:14px;padding:12px 16px;margin-top:10px}
+  .inq-pending{display:inline-block;background:var(--gold-tint);color:#8F6200;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem}
+  .notif-card{background:var(--gold-tint);border:2px solid var(--gold);border-radius:20px;padding:16px 20px;margin-bottom:14px}
+  .notif-card p{margin:6px 0 0}
 
   /* ===== Library: search + guidance ===== */
   .tools-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
@@ -778,6 +791,15 @@
     width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--rose);
   }
   .kids-exit-btn svg{width:26px;height:26px}
+  /* شاشات صغيرة فقط: شريط خروج أنحف وأصغر حتى لا يأخذ حجماً كبيراً على الهاتف */
+  @media (max-width:680px){
+    body.kids-open .kids-exit-bar{gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top-width:2px}
+    .kids-exit-bar .exit-note{font-size:.82rem}
+    .kids-exit-bar .exit-hint{font-size:.72rem}
+    .kids-exit-btn{width:46px;height:46px;min-height:46px}
+    .kids-exit-btn .exit-core{width:36px;height:36px}
+    .kids-exit-btn svg{width:19px;height:19px}
+  }
 
   /* ===== Falling stars & flowers celebration rain ===== */
   .rain-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1300;display:none}
@@ -866,6 +888,7 @@
     .video-grid,.act-grid,.path{grid-template-columns:1fr}
     .emo-grid{grid-template-columns:1fr 1fr}
     .summary dl{grid-template-columns:1fr}
+    .profile-card dl{grid-template-columns:1fr}
     .hero-text{padding:26px 22px}
     .form-card,.tool-block{padding:22px 18px}
     .navlinks{margin-inline-start:0}
@@ -946,7 +969,7 @@
   .back-btn:active{transform:scale(.96)}
   .back-btn svg{width:22px;height:22px}
   .stage-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink)}
-  /* تبويبات اسمع والمس */
+  /* تبويبات المس واسمع */
   .listen-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .ltab{
     display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:3px solid var(--line);background:var(--surface);
@@ -975,7 +998,7 @@
 
   /* ===== كل قسم في صفحة منفصلة: الرئيسية هي البانر فقط ===== */
   #start,#form,#guide,#home,#tools,#faq,#admin{display:none}
-  #start.active-page,#form.active-page,#guide.active-page,#home.active-page,#tools.active-page,#faq.active-page,#admin.active-page{display:block}
+  #start.active-page,#form.active-page,#inquiries.active-page,#guide.active-page,#home.active-page,#tools.active-page,#faq.active-page,#admin.active-page{display:block}
   #kids{display:none}
   body.kids-open #kids{display:block}
   body.page-open .hero{display:none}
@@ -1323,6 +1346,7 @@
       <a href="#home">نتعلم في المنزل</a>
       <a href="#tools">أدوات الأهل</a>
       <a href="#form">استمارة الطفل</a>
+      <a href="#inquiries" id="inqNavLink" hidden>الاستفسارات والإشعارات</a>
       <a href="#faq">أسئلة شائعة</a>
       <a href="#admin" id="adminNavLink" hidden>إدارة الحسابات</a>
     </nav>
@@ -1418,9 +1442,13 @@
           <span class="cat-circ" aria-hidden="true"><img src="/images/96907a1b82f0.jpg" alt="" loading="lazy" /></span>
           <span class="cat-label">أدوات الأهل</span>
         </a>
-        <a class="cat" href="#form" style="--cc:#7C6BD9;--ct:#EAE6FC;--cl:#4B3FA0">
+        <a class="cat" href="#form" id="formCatLink" style="--cc:#7C6BD9;--ct:#EAE6FC;--cl:#4B3FA0">
           <span class="cat-circ" aria-hidden="true"><img src="/images/c5badf371362.jpg" alt="" loading="lazy" /></span>
           <span class="cat-label">استمارة الطفل</span>
+        </a>
+        <a class="cat" href="#inquiries" id="inqCatLink" hidden style="--cc:#7C6BD9;--ct:#EAE6FC;--cl:#4B3FA0">
+          <span class="cat-circ" aria-hidden="true"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-label">الاستفسارات والإشعارات</span>
         </a>
         <a class="cat" href="#faq" style="--cc:#FF8A3D;--ct:#FFE9D6;--cl:#A34E0D">
           <span class="cat-circ" aria-hidden="true"><img src="/images/10c8b0e5c84f.jpg" alt="" loading="lazy" /></span>
@@ -1592,9 +1620,9 @@
         <div class="games-grid">
           <article class="game tilt-a" aria-labelledby="g-words-t" style="--ga:#1E9BD7">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> النطق والمفردات الأولى، والتمييز السمعي، وربط الصورة بالكلمة التي يسمعها.</span></p>
-            <h3 id="g-words-t"><span class="gic" style="background:var(--teal)"><img src="/images/94711363190a.jpg" alt="" loading="lazy" /></span>اسمع والمس: كلماتي الأولى</h3>
-            <p class="gdesc">أربعة أقسام: حيوانات وفواكه وأدوات منزل تسمع أسماءها باللمس، وقسم الخضروات لعبة مطابقة مثل لعبة الفواكه! اختر القسم من الأزرار، والمس أي صورة لتقفز وتسمع اسمها بصوت واضح، وكرر الكلمة معها بصوتك!</p>
-            <div class="listen-tabs" role="group" aria-label="أقسام اسمع والمس">
+            <h3 id="g-words-t"><span class="gic" style="background:var(--teal)"><img src="/images/94711363190a.jpg" alt="" loading="lazy" /></span>المس واسمع: كلماتي الأولى</h3>
+            <p class="gdesc">أربعة أقسام: حيوانات وفواكه وخضروات وأدوات منزل — في كل قسم ٢٠ صورة على الأقل! اختر القسم من الأزرار، والمس أي صورة لتقفز وتسمع اسمها بصوت واضح، وكرر الكلمة معها بصوتك!</p>
+            <div class="listen-tabs" role="group" aria-label="أقسام المس واسمع">
               <button type="button" class="ltab" data-ltab="animals" aria-pressed="true"><img src="/images/94711363190a.jpg" alt="" loading="lazy" />حيوانات</button>
               <button type="button" class="ltab" data-ltab="fruits" aria-pressed="false"><img src="/images/7f423c6bf9c5.jpg" alt="" loading="lazy" />فواكه</button>
               <button type="button" class="ltab" data-ltab="veggies" aria-pressed="false"><img src="/images/4ea6ab675a88.jpg" alt="" loading="lazy" />خضروات</button>
@@ -1750,6 +1778,7 @@
             </div>
             <button type="button" class="hear-ask" id="hearAsk" aria-label="اضغط لتسمع الصوت"><img src="/images/b61f4fae573f.jpg" alt="ولد محتار يستمع" loading="lazy" /><span>اضغط واسمع الصوت!</span></button>
             <p class="hear-msg" id="hearMsg" aria-live="polite">اضغط على صورة الولد واسمع الصوت!</p>
+            <button type="button" class="kids-btn" id="hearIntroBtn" aria-label="اسمع شرح اللعبة مرة أخرى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>اسمع شرح اللعبة</button>
             <p class="hear-round" id="hearRound">الجولة ١</p>
             <div class="hear-opts" id="hearOpts"></div>
             <div class="stars-row" id="hearStars" aria-label="نجوم لعبة التمييز السمعي"></div>
@@ -2207,6 +2236,7 @@
             إنشاء ملخص الطلب
           </button>
           <button type="reset" class="btn btn-soft">مسح الحقول</button>
+          <p class="form-success" id="formSaveMsg" role="status"></p>
         </div>
         <div class="summary" id="formSummary" aria-live="polite">
           <h3>ملخص طلبك — جاهز للإرسال</h3>
@@ -2224,6 +2254,47 @@
           </div>
         </div>
       </form>
+      <!-- بطاقة بيانات الطفل المرسلة — تظهر بدل الاستمارة بعد الإرسال (قراءة فقط) -->
+      <div id="profileCardWrap" hidden>
+        <div class="profile-card">
+          <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px">بيانات طفلك المرسلة</h3>
+          <p style="color:var(--muted);margin-bottom:20px">تم إرسال بيانات طفلك إلى إدارة المنصة بنجاح. هذه البيانات للعرض فقط، ولا يمكنك تعديلها — وللتعديل تواصل مع إدارة المنصة.</p>
+          <dl id="profileCardList"></dl>
+          <div class="row-actions">
+            <a class="btn btn-primary" href="#inquiries" id="profileToInqBtn">الانتقال إلى الاستفسارات والإشعارات</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الاستفسارات والإشعارات (لوليّ الأمر بعد إرسال الاستمارة) ===== -->
+  <section id="inquiries">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">تواصل مع الإدارة</span>
+        <h2>الاستفسارات والإشعارات</h2>
+        <p>اكتب أي استفسار أو سؤال لإدارة المنصة، وسيصلك الرد هنا في قسم الإشعارات.</p>
+      </div>
+      <div id="parentNotifs" style="margin-bottom:22px"></div>
+      <div class="form-card" style="margin-bottom:22px">
+        <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px">أرسل استفساراً جديداً</h3>
+        <p style="color:var(--muted);margin-bottom:20px">اكتب سؤالك أو استفسارك، وسترد عليك إدارة المنصة هنا في قسم الإشعارات.</p>
+        <form id="inqForm" novalidate>
+          <div class="field full">
+            <label for="inqText">استفسارك <span class="req">*</span></label>
+            <textarea id="inqText" rows="4" placeholder="اكتب سؤالك أو استفسارك هنا…"></textarea>
+          </div>
+          <p class="form-error" id="inqError" role="alert"></p>
+          <p class="form-success" id="inqSuccess" role="status"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">إرسال الاستفسار</button>
+          </div>
+        </form>
+      </div>
+      <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:14px">استفساراتي السابقة</h3>
+      <div class="inq-list" id="inqList"></div>
+      <p class="desc" id="inqEmpty" style="color:var(--muted)">لم ترسل أي استفسار بعد.</p>
     </div>
   </section>
 
@@ -3171,6 +3242,30 @@
       summaryText = lines.join("\n");
       summaryBox.classList.add("show");
       summaryBox.scrollIntoView({behavior:"smooth", block:"center"});
+      /* حفظ بيانات الطفل على الخادم (fixed20): الاستمارة تُرسل مرة واحدة،
+         وبعدها تتحول إلى بطاقة عرض قراءة فقط، ولا يستطيع ولي الأمر
+         تعديلها أبداً — التعديل للأدمن فقط. */
+      var saveMsg = document.getElementById("formSaveMsg");
+      if(saveMsg){ saveMsg.classList.remove("show"); }
+      fetch("/api/child-profile", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        guardian: data.guardian, relation: data.relation, phone: data.phone, email: data.email,
+        child_name: data.child, age: data.age, gender: data.gender, city: data.city,
+        diagnosis: data.diag, goal: data.goal, concerns: data.concerns, notes: data.notes
+      })})
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, data: d }; }, function(){ return { ok: r.ok, status: r.status, data: null }; }); })
+      .then(function(res){
+        if(!res.ok){
+          if(res.status === 409 && window.__loadChildProfile){ window.__loadChildProfile(); return; }
+          formError.textContent = (res.data && res.data.error) || "تعذّر حفظ البيانات على الخادم، حاول مرة أخرى.";
+          formError.classList.add("show");
+          return;
+        }
+        if(saveMsg){ saveMsg.textContent = "تم إرسال بيانات طفلك إلى إدارة المنصة بنجاح ✓"; saveMsg.classList.add("show"); }
+        if(window.__onChildProfileSaved) window.__onChildProfileSaved(res.data.profile);
+      }, function(){
+        formError.textContent = "تعذّر الاتصال بالخادم — تم إنشاء الملخص فقط، ولم تُحفظ البيانات. تحقق من الاتصال وحاول مرة أخرى.";
+        formError.classList.add("show");
+      });
     });
     form.addEventListener("reset", function(){
       summaryBox.classList.remove("show");
@@ -3552,6 +3647,47 @@
     "فراولة": "/audio/c9d57bf59b1c.mp3",
     "عنب": "/audio/4495904d38a3.mp3",
     "بطيخ": "/audio/eb8fd2a346dd.mp3",
+    "زرافة": "/audio/w19-giraffe.mp3",
+    "مانجو": "/audio/w19-mango.mp3",
+    "كيوي": "/audio/w19-kiwi.mp3",
+    "أناناس": "/audio/w19-pineapple.mp3",
+    "خوخ": "/audio/w19-peach.mp3",
+    "مشمش": "/audio/w19-apricot.mp3",
+    "كرز": "/audio/w19-cherry.mp3",
+    "رمان": "/audio/w19-pomegranate.mp3",
+    "ليمون": "/audio/w19-lemon.mp3",
+    "جوافة": "/audio/w19-guava.mp3",
+    "تين": "/audio/w19-fig.mp3",
+    "برقوق": "/audio/w19-plum.mp3",
+    "شمام": "/audio/w19-cantaloupe.mp3",
+    "يوسفي": "/audio/w19-mandarin.mp3",
+    "أفوكادو": "/audio/w19-avocado.mp3",
+    "بصل": "/audio/w19-onion.mp3",
+    "ثوم": "/audio/w19-garlic.mp3",
+    "باذنجان": "/audio/w19-eggplant.mp3",
+    "كوسة": "/audio/w19-zucchini.mp3",
+    "بروكلي": "/audio/w19-broccoli.mp3",
+    "قرنبيط": "/audio/w19-cauliflower.mp3",
+    "خس": "/audio/w19-lettuce.mp3",
+    "سبانخ": "/audio/w19-spinach.mp3",
+    "فاصوليا": "/audio/w19-greenbeans.mp3",
+    "بازلاء": "/audio/w19-peas.mp3",
+    "بامية": "/audio/w19-okra.mp3",
+    "شمندر": "/audio/w19-beetroot.mp3",
+    "لفت": "/audio/w19-turnip.mp3",
+    "كرنب": "/audio/w19-cabbage.mp3",
+    "صحن": "/audio/w19-plate.mp3",
+    "شوكة": "/audio/w19-fork.mp3",
+    "سكين": "/audio/w19-knife.mp3",
+    "قدر": "/audio/w19-pot.mp3",
+    "مقلاة": "/audio/w19-pan.mp3",
+    "غسالة": "/audio/w19-washingmachine.mp3",
+    "ثلاجة": "/audio/w19-fridge.mp3",
+    "تلفاز": "/audio/w19-tv.mp3",
+    "مروحة": "/audio/w19-fan.mp3",
+    "مكنسة": "/audio/w19-broom.mp3",
+    "مرآة": "/audio/w19-mirror.mp3",
+    "ساعة": "/audio/w19-clock.mp3",
     "طماطم": "/audio/faf8f2886dc2.mp3",
     "جزر": "/audio/8c48f879ac3d.mp3",
     "خيار": "/audio/bac263ee8625.mp3",
@@ -3605,7 +3741,7 @@
     "هذا البالونة ليس مطلوبا الان ابحث عن الالعاب على اليمين": "/audio/11e371376f5c.mp3",
     "اين البالونة ابحث في الغرفة واسحب اللعبة الى هنا": "/audio/4a018d55d5d2.mp3",
     "رائع وجدت الالعاب كلها انت بطل الشكل والارضية": "/audio/ff777d739029.mp3",
-    "اسمع والمس": "/audio/399a90c18d9f.mp3",
+    "المس واسمع": "/audio/w19-title.mp3",
     "لعبة المطابقة اين الصورة": "/audio/e9d575f4e2da.mp3",
     "لعبة الالوان اين اللون": "/audio/de254780ae47.mp3",
     "لعبة الفواكه اين الفاكهة": "/audio/c55d80d2fa10.mp3",
@@ -3768,7 +3904,8 @@
     { key:"owl", word:"بومة", img:"/images/e655b8c5b809.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["بومة"] },
     { key:"hen", word:"دجاجة", img:"/images/df6a9e5a95c4.jpg", color:"#D96C00", audio:UNIFIED_CLIPS["دجاجة"] },
     { key:"chick", word:"كتكوت", img:"/images/bd940358873b.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["كتكوت"] },
-    { key:"parrot", word:"ببغاء", img:"/images/0326f9c373af.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["ببغاء"] }
+    { key:"parrot", word:"ببغاء", img:"/images/0326f9c373af.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["ببغاء"] },
+    { key:"giraffe", word:"زرافة", img:"/images/img19-giraffe.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["زرافة"] }
   ];
   var KID_SOUNDS = [
     { key:"kid_laugh_boy", act:"laugh", word:"ولد يضحك", img:"/images/1c21cec61495.jpg" },
@@ -3796,7 +3933,21 @@
     { key:"orange", word:"برتقالة", img:"/images/f8e7e0e8cad2.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["برتقالة"] },
     { key:"strawberry", word:"فراولة", img:"/images/35f3922cf980.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["فراولة"] },
     { key:"grapes", word:"عنب", img:"/images/af5eb76a65ad.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["عنب"] },
-    { key:"watermelon", word:"بطيخ", img:"/images/664c37760a96.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بطيخ"] }
+    { key:"watermelon", word:"بطيخ", img:"/images/664c37760a96.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بطيخ"] },
+    { key:"mango", word:"مانجو", img:"/images/img19-mango.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["مانجو"] },
+    { key:"kiwi", word:"كيوي", img:"/images/img19-kiwi.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كيوي"] },
+    { key:"pineapple", word:"أناناس", img:"/images/img19-pineapple.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["أناناس"] },
+    { key:"peach", word:"خوخ", img:"/images/img19-peach.jpg", color:"#F2607E", audio:UNIFIED_CLIPS["خوخ"] },
+    { key:"apricot", word:"مشمش", img:"/images/img19-apricot.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["مشمش"] },
+    { key:"cherry", word:"كرز", img:"/images/img19-cherry.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["كرز"] },
+    { key:"pomegranate", word:"رمان", img:"/images/img19-pomegranate.jpg", color:"#B8860B", audio:UNIFIED_CLIPS["رمان"] },
+    { key:"lemon", word:"ليمون", img:"/images/img19-lemon.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["ليمون"] },
+    { key:"guava", word:"جوافة", img:"/images/img19-guava.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["جوافة"] },
+    { key:"fig", word:"تين", img:"/images/img19-fig.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["تين"] },
+    { key:"plum", word:"برقوق", img:"/images/img19-plum.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["برقوق"] },
+    { key:"cantaloupe", word:"شمام", img:"/images/img19-cantaloupe.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["شمام"] },
+    { key:"mandarin", word:"يوسفي", img:"/images/img19-mandarin.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["يوسفي"] },
+    { key:"avocado", word:"أفوكادو", img:"/images/img19-avocado.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["أفوكادو"] }
   ];
   var VEGGIES = [
     { key:"tomato", word:"طماطم", img:"/images/4ea6ab675a88.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["طماطم"] },
@@ -3804,7 +3955,21 @@
     { key:"cucumber", word:"خيار", img:"/images/af2655ffb2e6.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["خيار"] },
     { key:"corn", word:"ذرة", img:"/images/5541a61af9ce.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["ذرة"] },
     { key:"pepper", word:"فلفل", img:"/images/16de35db52e1.jpg", color:"#C2502E", audio:UNIFIED_CLIPS["فلفل"] },
-    { key:"potato", word:"بطاطس", img:"/images/0d78ba827530.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["بطاطس"] }
+    { key:"potato", word:"بطاطس", img:"/images/0d78ba827530.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["بطاطس"] },
+    { key:"onion", word:"بصل", img:"/images/img19-onion.jpg", color:"#D96C00", audio:UNIFIED_CLIPS["بصل"] },
+    { key:"garlic", word:"ثوم", img:"/images/img19-garlic.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["ثوم"] },
+    { key:"eggplant", word:"باذنجان", img:"/images/img19-eggplant.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["باذنجان"] },
+    { key:"zucchini", word:"كوسة", img:"/images/img19-zucchini.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كوسة"] },
+    { key:"broccoli", word:"بروكلي", img:"/images/img19-broccoli.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بروكلي"] },
+    { key:"cauliflower", word:"قرنبيط", img:"/images/img19-cauliflower.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["قرنبيط"] },
+    { key:"lettuce", word:"خس", img:"/images/img19-lettuce.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["خس"] },
+    { key:"spinach", word:"سبانخ", img:"/images/img19-spinach.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["سبانخ"] },
+    { key:"greenbeans", word:"فاصوليا", img:"/images/img19-greenbeans.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["فاصوليا"] },
+    { key:"peas", word:"بازلاء", img:"/images/img19-peas.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بازلاء"] },
+    { key:"okra", word:"بامية", img:"/images/img19-okra.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بامية"] },
+    { key:"beetroot", word:"شمندر", img:"/images/img19-beetroot.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["شمندر"] },
+    { key:"turnip", word:"لفت", img:"/images/img19-turnip.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["لفت"] },
+    { key:"cabbage", word:"كرنب", img:"/images/img19-cabbage.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كرنب"] }
   ];
   var TOOLS = [
     { key:"chair", word:"كرسي", img:"/images/21889deeb509.jpg", color:"#8A5A2B", audio:PHRASE_CLIPS["word:كرسي"] },
@@ -3814,7 +3979,19 @@
     { key:"door", word:"باب", img:"/images/65f4a09eb986.jpg", color:"#7C6BD9", audio:PHRASE_CLIPS["word:باب"] },
     { key:"window", word:"نافذة", img:"/images/069d33a3bae6.jpg", color:"#1FA87A", audio:PHRASE_CLIPS["word:نافذة"] },
     { key:"spoon", word:"ملعقة", img:"/images/0fce8fc366b3.jpg", color:"#5D6E82", audio:PHRASE_CLIPS["word:ملعقة"] },
-    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.jpg", color:"#D93A4B", audio:PHRASE_CLIPS["word:كوب"] }
+    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.jpg", color:"#D93A4B", audio:PHRASE_CLIPS["word:كوب"] },
+    { key:"plate", word:"صحن", img:"/images/img19-plate.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["صحن"] },
+    { key:"fork", word:"شوكة", img:"/images/img19-fork.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["شوكة"] },
+    { key:"knife", word:"سكين", img:"/images/img19-knife.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["سكين"] },
+    { key:"pot", word:"قدر", img:"/images/img19-pot.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["قدر"] },
+    { key:"pan", word:"مقلاة", img:"/images/img19-pan.jpg", color:"#C2502E", audio:UNIFIED_CLIPS["مقلاة"] },
+    { key:"washingmachine", word:"غسالة", img:"/images/img19-washingmachine.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["غسالة"] },
+    { key:"fridge", word:"ثلاجة", img:"/images/img19-fridge.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["ثلاجة"] },
+    { key:"tv", word:"تلفاز", img:"/images/img19-tv.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["تلفاز"] },
+    { key:"fan", word:"مروحة", img:"/images/img19-fan.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["مروحة"] },
+    { key:"broom", word:"مكنسة", img:"/images/img19-broom.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["مكنسة"] },
+    { key:"mirror", word:"مرآة", img:"/images/img19-mirror.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["مرآة"] },
+    { key:"clock", word:"ساعة", img:"/images/img19-clock.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["ساعة"] }
   ];
   var ALLWORDS = ANIMALS.concat(FRUITS).concat(VEGGIES).concat([
     { key:"car", word:"سيارة", img:"/images/3afda54c2db0.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["سيارة"] },
@@ -3837,7 +4014,7 @@
     });
   }
 
-  /* لعبة ١: اسمع والمس — ثلاثة أقسام: حيوانات، فواكه، خضروات */
+  /* لعبة ١: المس واسمع — أربعة أقسام: حيوانات، فواكه، خضروات، أدوات منزل */
   function buildWordGrid(elId, pool){
     var grid = document.getElementById(elId);
     if(!grid) return;
@@ -3867,7 +4044,7 @@
   var LISTEN_HINTS = {
     animals: "قسم الحيوانات: المس صورة الحيوان واسمع اسمه وكرره بصوتك!",
     fruits: "قسم الفواكه: فواكه لذيذة وملوّنة — المس صورة الفاكهة واسمع اسمها!",
-    veggies: "قسم الخضروات: طابِق كل خضار مع صورته! انظر إلى الصورة الكبيرة، ثم المس الخضار المطابق!",
+    veggies: "قسم الخضروات: خضروات كثيرة من مطبخنا — المس صورة الخضار واسمع اسمه!",
     tools: "قسم أدوات المنزل: أدوات تعرفها من بيتك — المس صورة الأداة واسمع اسمها!"
   };
   var LISTEN_TITLES = { animals: "حيوانات", fruits: "فواكه", veggies: "خضروات", tools: "أدوات المنزل" };
@@ -3879,11 +4056,9 @@
         var g = document.getElementById("wordGrid" + suffix);
         if(g) g.hidden = ("wordGrid" + suffix) !== ("wordGrid" + key.charAt(0).toUpperCase() + key.slice(1));
       });
-      var wgv = document.getElementById("wordGridVeggies");
+      /* قسم الخضروات الآن مربعات تنطق أسماءها مثل باقي الأقسام — لعبة المطابقة القديمة تبقى مخفية */
       var vm = document.getElementById("vegMatch");
-      if(wgv && key === "veggies") wgv.hidden = true;
-      if(vm) vm.hidden = (key !== "veggies");
-      if(key === "veggies" && typeof vegMatchNew === "function") vegMatchNew();
+      if(vm) vm.hidden = true;
       var hint = document.getElementById("listenHint");
       if(hint) hint.textContent = LISTEN_HINTS[key] || "";
       var TAB_CLIPS = { animals: "/audio/c8d725752273.mp3", fruits: "/audio/8e6de756b2f1.mp3", veggies: "/audio/b8b5a72a8961.mp3", tools: "/audio/d38eca821cb4.mp3" };
@@ -4078,8 +4253,10 @@
   }
 
   /* ===== لعبة تنمية الانتباه والتمييز السمعي: اسمع الصوت واختر صورته (حيوانات / أولاد) ===== */
-  /* بلا أي تعليق صوتي في هذه اللعبة: الصوت الوحيد هو الصوت الحقيقي نفسه (حيوان أو ولد)،
-     والتغذية الراجعة بصرية فقط (نجوم واحتفال) — لا تُنطق «أحسنت» ولا «خطأ» هنا. */
+  /* بلا أي تعليق صوتي أثناء اللعب نفسه: الصوت الوحيد هو الصوت الحقيقي نفسه (حيوان أو ولد)،
+     والتغذية الراجعة بصرية فقط (نجوم واحتفال) — لا تُنطق «أحسنت» ولا «خطأ» هنا.
+     الاستثناء الوحيد: تعليق تقديمي واحد يُشغَّل عند فتح صفحة اللعبة يشرح طريقة اللعب. */
+  var HEAR_INTRO_CLIP = "/audio/w19-hear-intro.mp3";
   var HEAR_SOUNDS = {
     bird: "/audio/c4f0c1ca4a1c.mp3",
     camel: "/audio/9966a7175510.mp3",
@@ -4212,6 +4389,9 @@
     paintStars(hearStarsEl, 0);
     hearNextRound();
     hearAsk.addEventListener("click", function(){ hearPlaySound(); });
+    /* زر إعادة سماع الشرح التقديمي للعبة — التعليق الوحيد المنطوق في هذه الصفحة */
+    var hearIntroBtn = document.getElementById("hearIntroBtn");
+    if(hearIntroBtn) hearIntroBtn.addEventListener("click", function(){ playVoice(HEAR_INTRO_CLIP); });
     document.querySelectorAll(".hear-tab").forEach(function(b){
       b.addEventListener("click", function(){ popSound(); setHearSection(b.getAttribute("data-hearsec")); });
     });
@@ -4981,7 +5161,7 @@
   makeFindGame("fruitBig", "fruitWord", "fruitOpts", "fruitStars", FRUITS);
   makeFindGame("vegBig", "vegWord", "vegOpts", "vegStars", VEGGIES);
   makeFindGame("animBig", "animWord", "animOpts", "animStars", ANIMALS);
-  /* مطابقة الخضروات داخل «اسمع والمس»: مثل لعبة الفواكه تماماً */
+  /* مطابقة الخضروات القديمة داخل «المس واسمع» — مخفية الآن، القسم مربعات ناطقة */
   var vegMatchNew = makeFindGame("vegMatchBig", "vegMatchWord", "vegMatchOpts", "vegMatchStars", VEGGIES);
 
   /* لعبة العدّ: كم صورة؟ */
@@ -6276,8 +6456,8 @@
 
 
   /* ===== تنقّل الصفحات المنفصلة: كل قسم من البانر يفتح في صفحته الخاصة ===== */
-  var PAGE_IDS = ["start", "form", "guide", "home", "tools", "faq"];
-  var PAGE_NAMES = { start:"أول ١٠٠ يوم", form:"استمارة الطفل", guide:"إرشادات أولياء الأمور", home:"نتعلم في المنزل", tools:"أدوات الأهل", faq:"أسئلة شائعة" };
+  var PAGE_IDS = ["start", "form", "inquiries", "guide", "home", "tools", "faq"];
+  var PAGE_NAMES = { start:"أول ١٠٠ يوم", form:"استمارة الطفل", inquiries:"الاستفسارات والإشعارات", guide:"إرشادات أولياء الأمور", home:"نتعلم في المنزل", tools:"أدوات الأهل", faq:"أسئلة شائعة" };
   function openPage(id){
     PAGE_IDS.forEach(function(pid){
       var s = document.getElementById(pid);
@@ -6333,7 +6513,7 @@
 
   /* ===== صفحة مخصصة لكل لعبة: القائمة والتنقّل ===== */
   var GAME_LIST = [
-    { h:"g-words-t", title:"اسمع والمس", sub:"حيوانات وفواكه وخضروات وأدوات المنزل", img:"/images/94711363190a.jpg", clip:UNIFIED_CLIPS["اسمع والمس"] },
+    { h:"g-words-t", title:"المس واسمع", sub:"حيوانات وفواكه وخضروات وأدوات المنزل", img:"/images/94711363190a.jpg", clip:UNIFIED_CLIPS["المس واسمع"] },
     { h:"g-match-t", title:"لعبة المطابقة: أين الصورة؟", sub:"صور كثيرة من كل الأنواع", img:"/images/aeeacf735d57.jpg", clip:UNIFIED_CLIPS["لعبة المطابقة اين الصورة"] },
     { h:"g-colors-t", title:"لعبة الألوان: أين اللون؟", sub:"تعلّم أسماء الألوان", img:"/images/ec8bedfbf6e8.jpg", clip:UNIFIED_CLIPS["لعبة الالوان اين اللون"] },
     { h:"g-fruit-t", title:"تطوير الإدراك البصري", sub:"تفاح وموز وبرتقال وفراولة", img:"/images/35f3922cf980.jpg", clip:UNIFIED_CLIPS["تطوير الادراك البصري"] },
@@ -6464,6 +6644,8 @@
     if(g.h === "g-bubbles-t") setTimeout(function(){ speakArabic(BUBBLE_ROUNDS[bubbleRound].prompt); }, 2100);
     if(g.h === "g-shadow-t") setTimeout(function(){ if(shadowTarget) ttsSpeak(shadowTarget.q); }, 2100);
     if(g.h === "g-words-t") setTimeout(function(){ playVoice(UNIFIED_CLIPS["المس الصورة واسمع اسمها وكررها بصوتك"]); }, 2100);
+    /* لعبة التمييز السمعي: تعليق تقديمي واحد عند فتح الصفحة يشرح طريقة اللعب فقط — بلا أي تعليق أثناء اللعب */
+    if(g.h === "g-hear-t") setTimeout(function(){ playVoice(HEAR_INTRO_CLIP); }, 2100);
     if(g.h === "g-odd-t") setTimeout(function(){ playVoice(ODD_SECTIONS[oddSection].q); }, 2100);
     if(g.h === "g-seq-t") setTimeout(function(){ playVoice(UNIFIED_CLIPS["رتب القصة بالترتيب الصحيح اضغط على الصور بالترتيب"]); }, 2100);
     if(g.h === "g-write-t") setTimeout(function(){ ttsSpeak(TRACE_LEVELS[traceModel].levels[traceLvl].say); }, 2100);
@@ -6592,6 +6774,121 @@
     childProgressBody.innerHTML = html;
   }
   window.__renderChildProgress = renderChildProgress;
+
+  /* ===== استمارة الطفل على الخادم + الاستفسارات والإشعارات (fixed20) =====
+     بعد أن يرسل ولي الأمر الاستمارة، تتحول إلى بطاقة عرض قراءة فقط
+     في مكانها، ولا يستطيع تعديلها أبداً — التعديل للأدمن فقط من لوحة
+     الأدمن أو صفحة الحسابات داخل التطبيق. القرار من الخادم (وجود
+     ملف الطفل)، فيعمل من أي جهاز. */
+  var childFormEl = document.getElementById("childForm");
+  var profileCardWrap = document.getElementById("profileCardWrap");
+  var profileCardList = document.getElementById("profileCardList");
+  var inqNavLink = document.getElementById("inqNavLink");
+  var inqCatLink = document.getElementById("inqCatLink");
+  var PROFILE_LABELS = { guardian:"اسم ولي الأمر", relation:"صلة القرابة", phone:"رقم الهاتف", email:"البريد الإلكتروني", child_name:"اسم الطفل", age:"عمر الطفل", gender:"جنس الطفل", city:"الولاية / المدينة", diagnosis:"التشخيص / نوع الإعاقة", goal:"الهدف الأهم من الطلب", concerns:"أبرز الملاحظات والمخاوف", notes:"ملاحظات إضافية" };
+  var myChildProfile = null;
+  function setFormVisible(show){
+    if(childFormEl) childFormEl.style.display = show ? "" : "none";
+    if(profileCardWrap) profileCardWrap.hidden = show;
+    if(inqNavLink) inqNavLink.hidden = show;
+    if(inqCatLink) inqCatLink.hidden = show;
+  }
+  function renderProfileCard(p){
+    if(!profileCardList) return;
+    var html = "";
+    Object.keys(PROFILE_LABELS).forEach(function(k){
+      if(!p[k]) return;
+      html += "<div><dt>" + PROFILE_LABELS[k] + "</dt><dd>" + esc(p[k]) + "</dd></div>";
+    });
+    profileCardList.innerHTML = html;
+  }
+  function loadChildProfile(){
+    if(!currentUser || currentUser.role !== "parent") return Promise.resolve();
+    return apiAccounts("GET", "/api/child-profile").then(function(res){
+      if(!res.ok || !res.data) return;
+      myChildProfile = res.data.profile || null;
+      if(myChildProfile){
+        renderProfileCard(myChildProfile);
+        setFormVisible(false);
+        loadInquiries();
+      } else {
+        setFormVisible(true);
+      }
+    }, function(){});
+  }
+  window.__loadChildProfile = loadChildProfile;
+  window.__onChildProfileSaved = function(p){
+    myChildProfile = p || null;
+    if(p){ renderProfileCard(p); setFormVisible(false); loadInquiries(); }
+  };
+
+  /* ===== الاستفسارات والإشعارات لوليّ الأمر ===== */
+  var parentNotifs = document.getElementById("parentNotifs");
+  var inqList = document.getElementById("inqList");
+  var inqEmpty = document.getElementById("inqEmpty");
+  var inqForm = document.getElementById("inqForm");
+  var inqText = document.getElementById("inqText");
+  var inqError = document.getElementById("inqError");
+  var inqSuccess = document.getElementById("inqSuccess");
+  function fmtDate(s){ try{ return new Date(s).toLocaleString("ar-EG"); }catch(e){ return ""; } }
+  function loadInquiries(){
+    if(!currentUser || currentUser.role !== "parent") return Promise.resolve();
+    return apiAccounts("GET", "/api/inquiries").then(function(res){
+      if(!res.ok || !res.data || !Array.isArray(res.data.inquiries)) return;
+      renderInquiries(res.data.inquiries);
+    }, function(){});
+  }
+  function renderInquiries(list){
+    if(parentNotifs){
+      var replies = list.filter(function(i){ return i.reply; });
+      if(replies.length === 0){
+        parentNotifs.innerHTML = '<div class="notif-card"><strong>الإشعارات</strong><p style="color:var(--muted)">لا توجد إشعارات بعد — حين ترد إدارة المنصة على استفسارك سيظهر الرد هنا.</p></div>';
+      } else {
+        var h = '<div class="notif-card"><strong>الإشعارات — ردود إدارة المنصة</strong>';
+        replies.forEach(function(i){
+          h += '<p><strong>رد على استفسارك:</strong> «' + esc(i.message) + '»<br>الرد: ' + esc(i.reply) + '<br><span style="color:var(--muted);font-size:.9rem">' + esc(fmtDate(i.replied_at)) + '</span></p>';
+        });
+        h += '</div>';
+        parentNotifs.innerHTML = h;
+      }
+    }
+    if(!inqList) return;
+    inqList.innerHTML = "";
+    list.forEach(function(i){
+      var card = document.createElement("div");
+      card.className = "inq-card";
+      card.innerHTML =
+        '<div><strong>' + esc(i.message) + '</strong></div>' +
+        '<div class="meta">' + esc(fmtDate(i.created_at)) + ' — ' +
+        (i.reply ? '<span class="inq-pending" style="background:var(--mint-tint);color:#0E6B4C">تم الرد عليه ✓</span>' : '<span class="inq-pending">بانتظار الرد</span>') + '</div>' +
+        (i.reply ? '<div class="inq-reply"><strong>رد إدارة المنصة:</strong><br>' + esc(i.reply) + '<br><span class="meta">' + esc(fmtDate(i.replied_at)) + '</span></div>' : '');
+      inqList.appendChild(card);
+    });
+    if(inqEmpty) inqEmpty.style.display = list.length ? "none" : "";
+  }
+  if(inqForm){
+    inqForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var msg = inqText ? inqText.value.trim() : "";
+      if(!msg){
+        if(inqError){ inqError.textContent = "اكتب استفسارك أولاً."; inqError.classList.add("show"); }
+        return;
+      }
+      if(inqError) inqError.classList.remove("show");
+      if(inqSuccess) inqSuccess.classList.remove("show");
+      apiAccounts("POST", "/api/inquiries", { message: msg }).then(function(res){
+        if(!res.ok){
+          if(inqError){ inqError.textContent = accApiError(res); inqError.classList.add("show"); }
+          return;
+        }
+        if(inqText) inqText.value = "";
+        if(inqSuccess){ inqSuccess.textContent = "تم إرسال استفسارك — ستصلك الإجابة هنا في الإشعارات."; inqSuccess.classList.add("show"); }
+        loadInquiries();
+      }, function(){
+        if(inqError){ inqError.textContent = "تعذّر الاتصال بالخادم، تحقق من الاتصال وحاول مرة أخرى."; inqError.classList.add("show"); }
+      });
+    });
+  }
   function loadLegacyAccounts(){
     try{ var a = JSON.parse(store(ACC_KEY) || "[]"); return Array.isArray(a) ? a : []; }
     catch(e){ return []; }
@@ -6668,6 +6965,7 @@
     window.__currentUsername = s.username || "";
     if(isAdmin) refreshAccounts();
     renderChildProgress();
+    loadChildProfile();
   }
   function logout(){
     fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
@@ -6775,6 +7073,53 @@
         row.appendChild(delL);
         accList.appendChild(row);
         return;
+      }
+      /* بيانات الطفل المرسلة من الاستمارة — تظهر تحت الحساب، والتعديل
+         للأدمن فقط من هنا أو من /admin (fixed20). وليّ الأمر يرى التعديل
+         فوراً في بطاقة بيانات طفله. */
+      if(a.profile){
+        var prof = document.createElement("div");
+        prof.style.cssText = "flex-basis:100%;background:var(--teal-tint);border-radius:14px;padding:12px 16px;font-size:.94rem;line-height:1.9";
+        var ph = "<strong>بيانات الطفل (من الاستمارة):</strong><br>";
+        var PL = { guardian:"اسم ولي الأمر", relation:"صلة القرابة", phone:"رقم الهاتف", email:"البريد الإلكتروني", child_name:"اسم الطفل", age:"عمر الطفل", gender:"جنس الطفل", city:"الولاية / المدينة", diagnosis:"التشخيص / نوع الإعاقة", goal:"الهدف الأهم من الطلب", concerns:"أبرز الملاحظات والمخاوف", notes:"ملاحظات إضافية" };
+        Object.keys(PL).forEach(function(k){ if(a.profile[k]) ph += esc(PL[k]) + ": " + esc(a.profile[k]) + "<br>"; });
+        prof.innerHTML = ph;
+        row.appendChild(prof);
+        var profEditBox = document.createElement("div");
+        profEditBox.style.cssText = "flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;align-items:center";
+        var profInputs = {};
+        Object.keys(PL).forEach(function(k){
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.value = a.profile[k] || ""; inp.placeholder = PL[k]; inp.setAttribute("aria-label", PL[k]);
+          profInputs[k] = inp; profEditBox.appendChild(inp);
+        });
+        var profSave = document.createElement("button");
+        profSave.type = "button"; profSave.className = "acc-del"; profSave.textContent = "حفظ بيانات الطفل";
+        profSave.style.cssText = "border-color:var(--teal);color:var(--teal-deep)";
+        profSave.addEventListener("click", function(){
+          var body = {};
+          Object.keys(profInputs).forEach(function(k){ body[k] = profInputs[k].value.trim(); });
+          apiAccounts("PATCH", "/api/child-profile?user_id=" + encodeURIComponent(a.id), body).then(function(res){
+            if(!res.ok){ accFail(accApiError(res)); return; }
+            accOk("تم حفظ بيانات الطفل — ستظهر فوراً عند ولي الأمر.");
+            refreshAccounts();
+          }, function(){ accFail("تعذّر الاتصال بالخادم، تحقق من الاتصال وحاول مرة أخرى."); });
+        });
+        profEditBox.appendChild(profSave);
+        var profEditBtn = document.createElement("button");
+        profEditBtn.type = "button"; profEditBtn.className = "acc-del"; profEditBtn.textContent = "تعديل بيانات الطفل";
+        profEditBtn.style.cssText = "border-color:var(--teal);color:var(--teal-deep)";
+        profEditBtn.addEventListener("click", function(){
+          var open = profEditBox.style.display === "none";
+          profEditBox.style.display = open ? "flex" : "none";
+        });
+        row.appendChild(profEditBtn);
+        row.appendChild(profEditBox);
+      } else {
+        var noProf = document.createElement("div");
+        noProf.style.cssText = "flex-basis:100%;color:var(--muted);font-size:.94rem";
+        noProf.textContent = "بيانات الطفل: لم يرسل وليّ الأمر الاستمارة بعد.";
+        row.appendChild(noProf);
       }
       var editBox = document.createElement("div");
       editBox.style.cssText = "flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;align-items:center";
