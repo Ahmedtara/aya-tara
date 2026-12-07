@@ -97,6 +97,9 @@ export default function AdminPanel() {
   const [totalPending, setTotalPending] = useState(0);
   const [replyText, setReplyText] = useState<Record<number, string>>({});
   const [inqMsg, setInqMsg] = useState('');
+  // بطاقة استفسار مفتوحة (fixed25): الضغط على أي استفسار يفتح عرضه
+  // التفصيلي مع صندوق الرد — فلا يحتاج الأدمن للبحث عن مكان الرد.
+  const [openInqId, setOpenInqId] = useState<number | null>(null);
   // Child-profile editing by the admin only (fixed20): the parent can
   // never edit their child's data themselves.
   const [profileEditId, setProfileEditId] = useState<number | null>(null);
@@ -168,6 +171,31 @@ export default function AdminPanel() {
     const onFocus = () => load();
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
+  }, []);
+  // جرس الإشعارات الثابت (fixed25): تحديث عدد الاستفسارات بلا رد كل
+  // ٣٠ ثانية دون إعادة تحميل كل شيء، فيظهر الاستفسار الجديد في الجرس.
+  async function refreshCounts() {
+    try {
+      const cres = await fetch('/api/inquiries/counts');
+      const cdata = await cres.json();
+      if (cres.ok) {
+        setPendingByUser(cdata.by_user || {});
+        setTotalPending(cdata.total_pending || 0);
+      }
+    } catch { /* ignore */ }
+  }
+  useEffect(() => {
+    const t = setInterval(refreshCounts, 30000);
+    return () => clearInterval(t);
+  }, []);
+  // إذا وصل الأدمن من جرس المنصة (/admin#notifications)، انتقل إلى قسم الإشعارات.
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#notifications') {
+      const t = setTimeout(() => {
+        document.getElementById('notifications')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 400);
+      return () => clearTimeout(t);
+    }
   }, []);
 
   async function create(e: React.FormEvent) {
@@ -251,8 +279,88 @@ export default function AdminPanel() {
   }
 
   const input: React.CSSProperties = { padding: 10, borderRadius: 12, border: '2px solid #e8dcc3', width: '100%' };
+
+  // بطاقة استفسار قابلة للضغط (fixed25): الضغط عليها يفتح عرضاً تفصيلياً
+  // (اسم ولي الأمر، اسم الطفل، التاريخ، النص الكامل) مع صندوق رد كبير
+  // وزر «إرسال الرد» في نفس المكان. تُستخدم في قسم الإشعارات وتحت كل
+  // حساب، فالرد موجود وظاهر ويعمل في كل مكان يظهر فيه الاستفسار.
+  function inquiryCard(inq: Inquiry) {
+    const open = openInqId === inq.id;
+    const name = inq.display_name || inq.parent_name || inq.username;
+    const preview = inq.message.length > 90 ? inq.message.slice(0, 90) + '…' : inq.message;
+    return (
+      <div
+        key={inq.id}
+        onClick={() => setOpenInqId(open ? null : inq.id)}
+        style={{
+          background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8,
+          border: inq.reply ? '1px solid #f0dfbd' : '2px solid #d32f2f', cursor: 'pointer',
+        }}
+      >
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <strong>{name}</strong>
+          {inq.child_name && <span style={{ color: '#6b543a' }}>الطفل: {inq.child_name}</span>}
+          <span style={{ fontSize: 13, color: '#6b543a' }}>{new Date(inq.created_at).toLocaleString('ar-EG')}</span>
+          <span style={{ flex: 1 }} />
+          {inq.reply
+            ? <span style={{ fontWeight: 800, fontSize: 13, background: '#e7f6ec', color: '#1e7d32', padding: '2px 10px', borderRadius: 20 }}>تم الرد عليه ✓</span>
+            : <span style={{ fontWeight: 800, fontSize: 13, background: '#fdecea', color: '#c0392b', padding: '2px 10px', borderRadius: 20 }}>بانتظار الرد</span>}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setOpenInqId(open ? null : inq.id); }}
+            style={{ padding: '8px 16px', borderRadius: 12, border: 'none', background: inq.reply ? '#6b543a' : '#d32f2f', color: '#fff', fontWeight: 800, cursor: 'pointer' }}
+          >{open ? 'إغلاق' : (inq.reply ? 'عرض الرد' : 'رد')}</button>
+        </div>
+        <div>{open ? inq.message : preview}</div>
+        {open && (
+          <div style={{ display: 'grid', gap: 8, borderTop: '1px solid #f0dfbd', paddingTop: 10 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ fontSize: 14, color: '#6b543a' }}>
+              ولي الأمر: {name}{inq.child_name ? ` — الطفل: ${inq.child_name}` : ''} — أُرسل في: {new Date(inq.created_at).toLocaleString('ar-EG')}
+            </div>
+            {inq.reply ? (
+              <div style={{ background: '#e7f6ec', borderRadius: 10, padding: 10 }}>
+                <strong>ردّك:</strong> {inq.reply}
+                {inq.replied_at && <span style={{ display: 'block', fontSize: 12, color: '#6b543a' }}>{new Date(inq.replied_at).toLocaleString('ar-EG')}</span>}
+              </div>
+            ) : (
+              <>
+                <textarea
+                  value={replyText[inq.id] || ''}
+                  onChange={(e) => setReplyText((t) => ({ ...t, [inq.id]: e.target.value }))}
+                  placeholder="اكتب ردّك لولي الأمر هنا…"
+                  rows={4}
+                  style={{ ...input, resize: 'vertical', fontSize: 15, minHeight: 90 }}
+                />
+                <div><button onClick={() => sendReply(inq)} style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: '#1d6fb8', color: '#fff', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}>إرسال الرد</button></div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div style={{ display: 'grid', gap: 20 }}>
+      {/* ===== جرس الإشعارات الثابت (fixed25): لاصق أعلى الصفحة، يعرض
+         إجمالي الاستفسارات بلا رد؛ الضغط عليه ينتقل إلى قسم الإشعارات ===== */}
+      <div style={{ position: 'sticky', top: 0, zIndex: 50, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
+        <button
+          type="button"
+          onClick={() => document.getElementById('notifications')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          title="الإشعارات — استفسارات أولياء الأمور"
+          aria-label="الإشعارات"
+          style={{ position: 'relative', width: 48, height: 48, borderRadius: '50%', border: '2px solid #bfe3ec', background: '#fff', cursor: 'pointer', fontSize: 22, lineHeight: 1, boxShadow: '0 4px 10px rgba(30,58,95,.14)' }}
+        >
+          🔔
+          {totalPending > 0 && (
+            <span style={{ position: 'absolute', top: -8, insetInlineEnd: -8, background: '#d32f2f', color: '#fff', fontWeight: 800, fontSize: 13, minWidth: 26, height: 26, lineHeight: '26px', textAlign: 'center', borderRadius: 999, padding: '0 8px', border: '2px solid #fff' }}>{arNum(totalPending)}</span>
+          )}
+        </button>
+        <span style={{ fontSize: 14, color: '#6b543a' }}>
+          {totalPending > 0 ? `لديك ${arNum(totalPending)} ${totalPending === 1 ? 'استفسار' : 'استفسارات'} بلا رد — اضغط على الجرس لعرضها` : 'لا توجد استفسارات بلا رد'}
+        </span>
+      </div>
       <form onSubmit={create} style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
         <strong>إنشاء حساب ولي أمر جديد</strong>
         <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>الحساب يعمل فوراً بعد إنشائه — لا توجد خطوة تفعيل، ويدخل وليّ الأمر من أي جهاز.</p>
@@ -266,7 +374,7 @@ export default function AdminPanel() {
       </form>
 
       {/* ===== الإشعارات: استفسارات أولياء الأمور والرد عليها (fixed20) ===== */}
-      <div style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
+      <div id="notifications" style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
         <strong>
           الإشعارات — استفسارات أولياء الأمور ({inquiries.length})
           {totalPending > 0 && (
@@ -278,33 +386,10 @@ export default function AdminPanel() {
           )}
           {totalPending > 0 ? ` — ${totalPending} بانتظار الرد` : ''}
         </strong>
-        <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>كل استفسار يكتبه وليّ أمر يظهر هنا باسمه ونصّه، ويمكنك الرد عليه من هنا، فيصل الرد إلى قسم «الإشعارات» عند ولي الأمر.</p>
+        <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>كل استفسار يكتبه وليّ أمر يظهر هنا باسمه ونصّه — اضغط على أي استفسار لفتحه وقراءته كاملاً والرد عليه من نفس المكان، فيصل الرد إلى قسم «الإشعارات» عند ولي الأمر.</p>
         {inqMsg && <p style={{ margin: 0 }}>{inqMsg}</p>}
         {inquiries.length === 0 && <p style={{ margin: 0, color: '#6b543a' }}>لا توجد استفسارات بعد.</p>}
-        {inquiries.map((inq) => (
-          <div key={inq.id} style={{ background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8, border: '1px solid #f0dfbd' }}>
-            <div style={{ fontWeight: 700 }}>{inq.display_name || inq.parent_name || inq.username}{inq.child_name ? ` — الطفل: ${inq.child_name}` : ''}</div>
-            <div style={{ fontSize: 13, color: '#6b543a' }}>{new Date(inq.created_at).toLocaleString('ar-EG')}</div>
-            <div>{inq.message}</div>
-            {inq.reply ? (
-              <div style={{ background: '#e7f6ec', borderRadius: 10, padding: 10 }}>
-                <strong>ردّك:</strong> {inq.reply}
-                {inq.replied_at && <span style={{ display: 'block', fontSize: 12, color: '#6b543a' }}>{new Date(inq.replied_at).toLocaleString('ar-EG')}</span>}
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gap: 8 }}>
-                <textarea
-                  value={replyText[inq.id] || ''}
-                  onChange={(e) => setReplyText((t) => ({ ...t, [inq.id]: e.target.value }))}
-                  placeholder="اكتب ردّك لولي الأمر…"
-                  rows={2}
-                  style={{ ...input, resize: 'vertical' }}
-                />
-                <div><button onClick={() => sendReply(inq)} style={{ padding: '10px 18px', borderRadius: 12, border: 'none', background: '#1d6fb8', color: '#fff', fontWeight: 800 }}>إرسال الرد</button></div>
-              </div>
-            )}
-          </div>
-        ))}
+        {inquiries.map((inq) => inquiryCard(inq))}
       </div>
 
       <div style={{ display: 'grid', gap: 10 }}>
@@ -315,6 +400,9 @@ export default function AdminPanel() {
           // Notification badge (fixed23): unanswered inquiries of this
           // parent, counted on the server — red badge + «استفسار جديد».
           const pending = pendingByUser[a.id] || 0;
+          // استفسارات وليّ الأمر هذا (fixed25): تُعرض تحت حسابه كبطاقات
+          // قابلة للضغط مع صندوق الرد في نفس المكان.
+          const myInqs = inquiries.filter((i) => i.user_id === a.id);
           return (
             <div key={a.id} style={{ background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8, opacity: a.disabled ? 0.75 : 1 }}>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -404,6 +492,14 @@ export default function AdminPanel() {
                 ) : (
                   a.profile && <div style={{ marginTop: 8 }}><button onClick={() => startProfileEdit(a)}>تعديل بيانات الطفل</button></div>
                 )}
+              </div>
+              {/* استفسارات وليّ الأمر تحت حسابه (fixed25): بطاقات قابلة
+                 للضغط تفتح التفاصيل مع صندوق الرد في نفس المكان. */}
+              <div style={{ fontSize: 14, display: 'grid', gap: 8 }}>
+                <strong>استفسارات وليّ الأمر ({myInqs.length}):</strong>
+                {myInqs.length === 0
+                  ? <span style={{ color: '#6b543a' }}>لا توجد استفسارات من وليّ الأمر هذا بعد.</span>
+                  : myInqs.map((inq) => inquiryCard(inq))}
               </div>
             </div>
           );

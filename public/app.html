@@ -220,6 +220,14 @@
   .notif-unread{background:#fdecea;border:2px solid #d32f2f;border-radius:20px;padding:16px 20px;margin-bottom:14px}
   .notif-card{background:var(--gold-tint);border:2px solid var(--gold);border-radius:20px;padding:16px 20px;margin-bottom:14px}
   .notif-card p{margin:6px 0 0}
+  /* ===== جرس الإشعارات الثابت (fixed25): زر جرس داخل الشريط العلوي
+     اللاصق، فيبقى ظاهراً أثناء التمرير؛ يعرض عدد الاستفسارات بلا رد
+     عند الأدمن وعدد الردود غير المقروءة عند وليّ الأمر. عند الصفر
+     يظهر الجرس بلا شارة — الجرس نفسه لا يُخفى أبداً. ===== */
+  .notif-bell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--teal-tint);background:var(--surface);cursor:pointer;font-size:1.35rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px rgba(30,58,95,.14)}
+  .notif-bell:hover{background:var(--teal-tint)}
+  .notif-bell .bell-badge{position:absolute;top:-8px;inset-inline-end:-8px;background:#d32f2f;color:#fff;font-weight:800;font-size:.8rem;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:999px;padding:0 6px;border:2px solid var(--surface)}
+  body.kids-open .notif-bell{display:none !important}
 
   /* ===== Library: search + guidance ===== */
   .tools-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
@@ -1317,6 +1325,7 @@
     .topnav .wrap{padding-top:6px;padding-bottom:6px;gap:8px}
     .brand{font-size:1.05rem;gap:8px}
     .brand-logo{height:36px;max-width:150px;padding:3px 6px;border-radius:10px}
+    .notif-bell{width:38px;height:38px;font-size:1.15rem}
     .navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-inline-start:0}
     .navlinks a{padding:6px 6px;min-height:38px;font-size:.88rem;justify-content:center;text-align:center;line-height:1.45}
     /* شريط المستخدم أصغر وأضيق */
@@ -1381,6 +1390,8 @@
       <img class="brand-logo" src="/images/6f77aa852afa.png" alt="Aya.Tara" width="1580" height="440" />
       Right step
     </a>
+    <!-- ===== جرس الإشعارات الثابت (fixed25): في الشريط العلوي اللاصق فيبقى ظاهراً أثناء التمرير ===== -->
+    <button class="notif-bell" type="button" id="notifBell" title="الإشعارات" aria-label="الإشعارات">🔔<span class="bell-badge" id="bellBadge" hidden>٠</span></button>
     <nav class="navlinks" aria-label="أقسام المنصة">
       <a href="#kids">ركن الأطفال</a>
       <a href="#start">ابدأ من هنا</a>
@@ -6528,6 +6539,9 @@
     var sec = document.getElementById("kids");
     if(sec && !document.body.classList.contains("kids-open")) sec.scrollTop = 0;
   }
+  /* تُستدعى من كتلة سكربت أخرى (جرس الإشعارات في الشريط العلوي)
+     لفتح قسم الاستفسارات — openPage معرّفة داخل هذه الكتلة فقط. */
+  window.__openPage = openPage;
   function closePage(){
     PAGE_IDS.forEach(function(pid){
       var s = document.getElementById(pid);
@@ -7014,10 +7028,47 @@
     return apiAccounts("GET", "/api/inquiries/counts").then(function(res){
       if(res.ok && res.data && typeof res.data.unread_replies === "number"){
         updateInqNavBadge(res.data.unread_replies);
+        updateBellBadge(res.data.unread_replies);
       }
     }, function(){});
   }
   window.__refreshInqBadge = refreshInqBadge;
+  /* ===== جرس الإشعارات الثابت (fixed25) =====
+     الجرس في الشريط العلوي اللاصق فيبقى ظاهراً أثناء التمرير.
+     عند الأدمن يعرض إجمالي الاستفسارات بلا رد، وعند وليّ الأمر
+     يعرض عدد الردود غير المقروءة — من GET /api/inquiries/counts.
+     يُحدَّث عند الدخول وكل ٣٠ ثانية؛ والضغط عليه يفتح قسم الإشعارات:
+     عند وليّ الأمر يفتح قسم «الاستفسارات والإشعارات» هنا، وعند
+     الأدمن ينتقل إلى قسم الإشعارات في صفحة /admin. */
+  var notifBell = document.getElementById("notifBell");
+  var bellBadge = document.getElementById("bellBadge");
+  var bellTimerStarted = false;
+  function updateBellBadge(n){
+    if(!bellBadge) return;
+    bellBadge.textContent = arNum(n);
+    bellBadge.hidden = !(n > 0);
+  }
+  function refreshBellCount(){
+    if(!currentUser) return Promise.resolve();
+    return apiAccounts("GET", "/api/inquiries/counts").then(function(res){
+      if(!res.ok || !res.data) return;
+      var n = currentUser.role === "admin"
+        ? (typeof res.data.total_pending === "number" ? res.data.total_pending : 0)
+        : (typeof res.data.unread_replies === "number" ? res.data.unread_replies : 0);
+      updateBellBadge(n);
+    }, function(){});
+  }
+  window.__refreshBellCount = refreshBellCount;
+  function startBellTimer(){
+    if(bellTimerStarted) return;
+    bellTimerStarted = true;
+    setInterval(refreshBellCount, 30000);
+  }
+  if(notifBell) notifBell.addEventListener("click", function(){
+    if(!currentUser) return;
+    if(currentUser.role === "admin"){ window.location.href = "/admin#notifications"; }
+    else if(typeof window.__openPage === "function"){ window.__openPage("inquiries"); }
+  });
   /* ===== تعليم الردود كمقروءة (fixed24) =====
      تُستدعى عند فتح قسم الاستفسارات بعد عرض الردود (من openPage عبر
      window.__markInquiriesSeen)، وكاحتياط من renderInquiries. بعد
@@ -7180,6 +7231,9 @@
   /* عدد الاستفسارات بلا رد لكل حساب، من الخادم (fixed23) — للشارة
      الحمراء بجانب كل حساب في صفحة الحسابات داخل التطبيق. */
   var pendingByUser = {};
+  /* استفسارات أولياء الأمور كاملة، من الخادم (fixed25) — لعرضها
+     والرد عليها تحت كل حساب في صفحة الحسابات داخل التطبيق. */
+  var serverInquiries = [];
   function refreshAccounts(){
     return migrateLegacyAccounts().then(function(){
       return apiAccounts("GET", "/api/admin/accounts").then(function(res){
@@ -7191,13 +7245,20 @@
           return apiAccounts("GET", "/api/inquiries/counts").then(function(cr){
             pendingByUser = (cr.ok && cr.data && cr.data.by_user) ? cr.data.by_user : {};
           }, function(){ pendingByUser = {}; });
+        }).then(function(){
+          /* استفسارات أولياء الأمور (fixed25): تُجلب مع الحسابات لعرضها
+             والرد عليها تحت كل حساب في صفحة الحسابات داخل التطبيق. */
+          return apiAccounts("GET", "/api/inquiries").then(function(ir){
+            serverInquiries = (ir.ok && ir.data && Array.isArray(ir.data.inquiries)) ? ir.data.inquiries : [];
+          }, function(){ serverInquiries = []; });
         });
       }, function(){
         serverAccounts = [];
         serverProgressByUser = {};
         pendingByUser = {};
+        serverInquiries = [];
         accFail("تعذّر تحميل الحسابات من الخادم، تحقق من الاتصال.");
-      }).then(function(){ renderAccounts(); });
+      }).then(function(){ renderAccounts(); refreshBellCount(); });
     });
   }
   function arNum(n){
@@ -7236,6 +7297,10 @@
        القائمة من GET /api/inquiries والعدد من GET /api/inquiries/counts،
        حتى قبل فتح القسم — فتظهر الشارة الحمراء فور تسجيل الدخول. */
     if(isParent){ loadInquiries(); refreshInqBadge(); }
+    /* جرس الإشعارات الثابت (fixed25): يُحدَّث عند الدخول وكل ٣٠ ثانية
+       دون تحديث الصفحة، فيظهر الاستفسار الجديد في الجرس فور وصوله. */
+    refreshBellCount();
+    startBellTimer();
     /* تطوّر الطفل على الخادم (fixed21): عند دخول وليّ الأمر، ارفع أي تقدّم
        قديم محفوظ محلياً إلى الخادم مرة واحدة، وانزّل تقدّم الخادم. */
     if(!isAdmin && typeof window.__syncChildProgress === "function") window.__syncChildProgress();
@@ -7297,6 +7362,96 @@
     return ("" + (s == null ? "" : s)).replace(/[&<>"']/g, function(c){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
     });
+  }
+  /* بطاقة استفسار قابلة للضغط للأدمن (fixed25) — في صفحة الحسابات
+     داخل التطبيق: الضغط عليها يفتح عرضاً تفصيلياً (اسم ولي الأمر،
+     اسم الطفل، التاريخ، النص الكامل) مع صندوق رد كبير وزر «إرسال
+     الرد» في نفس المكان؛ يُحفظ الرد على الخادم فوراً وتتغير الحالة
+     إلى «تم الرد عليه». */
+  function buildAdminInqCard(inq){
+    var card = document.createElement("div");
+    card.className = "inq-card";
+    card.style.cursor = "pointer";
+    if(!inq.reply){ card.style.borderColor = "#d32f2f"; card.style.borderWidth = "3px"; }
+    var dTxt = "";
+    try{ dTxt = new Date(inq.created_at).toLocaleString("ar-EG"); }catch(e){}
+    var preview = inq.message.length > 90 ? inq.message.slice(0, 90) + "…" : inq.message;
+    var headRow = document.createElement("div");
+    headRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+    var head = document.createElement("div");
+    head.innerHTML =
+      "<strong>" + esc(inq.display_name || inq.parent_name || inq.username || "") + "</strong>" +
+      (inq.child_name ? " — الطفل: " + esc(inq.child_name) : "") +
+      " — <span style=\"color:var(--muted);font-size:.9rem\">" + esc(dTxt) + "</span> " +
+      (inq.reply ? "<span class=\"inq-pending\" style=\"background:var(--mint-tint);color:#0E6B4C\">تم الرد عليه ✓</span>" : "<span class=\"inq-pending\">بانتظار الرد</span>");
+    var replyBtn = document.createElement("button");
+    replyBtn.type = "button";
+    replyBtn.className = "acc-del";
+    replyBtn.textContent = inq.reply ? "عرض الرد" : "رد";
+    replyBtn.style.cssText = "border-color:#d32f2f;color:#c0392b;margin-inline-start:auto";
+    headRow.appendChild(head);
+    headRow.appendChild(replyBtn);
+    var body = document.createElement("div");
+    body.textContent = preview;
+    card.appendChild(headRow);
+    card.appendChild(body);
+    var detail = document.createElement("div");
+    detail.style.cssText = "display:none;gap:10px;border-top:2px solid var(--line);padding-top:12px;margin-top:4px";
+    var full = document.createElement("div");
+    full.innerHTML =
+      "<strong>ولي الأمر:</strong> " + esc(inq.display_name || inq.parent_name || inq.username || "") +
+      (inq.child_name ? "<br><strong>الطفل:</strong> " + esc(inq.child_name) : "") +
+      "<br><strong>التاريخ:</strong> " + esc(dTxt) +
+      "<br><strong>الاستفسار كاملاً:</strong><br>" + esc(inq.message);
+    detail.appendChild(full);
+    if(inq.reply){
+      var rBox = document.createElement("div");
+      rBox.className = "inq-reply";
+      var rDate = "";
+      try{ rDate = inq.replied_at ? new Date(inq.replied_at).toLocaleString("ar-EG") : ""; }catch(e){}
+      rBox.innerHTML = "<strong>ردّك:</strong><br>" + esc(inq.reply) + (rDate ? "<br><span class=\"meta\">" + esc(rDate) + "</span>" : "");
+      detail.appendChild(rBox);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.rows = 4;
+      ta.placeholder = "اكتب ردّك لولي الأمر هنا…";
+      ta.setAttribute("aria-label", "ردّك على الاستفسار");
+      ta.style.cssText = "width:100%;min-height:90px;font-family:inherit;font-size:1rem;padding:12px 14px;border:2px solid var(--line);border-radius:14px;resize:vertical";
+      detail.appendChild(ta);
+      var send = document.createElement("button");
+      send.type = "button";
+      send.className = "acc-del";
+      send.textContent = "إرسال الرد";
+      send.style.cssText = "border-color:var(--teal);color:#fff;background:var(--teal);font-weight:800;padding:10px 22px;font-size:1rem";
+      send.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var txt = (ta.value || "").trim();
+        if(!txt){ accFail("اكتب الرد أولاً."); return; }
+        send.disabled = true;
+        apiAccounts("PATCH", "/api/inquiries/" + encodeURIComponent(inq.id), { reply: txt }).then(function(res){
+          if(!res.ok){ send.disabled = false; accFail(accApiError(res)); return; }
+          accOk("تم إرسال الرد — سيظهر لولي الأمر في قسم الإشعارات.");
+          refreshAccounts();
+          refreshBellCount();
+        }, function(){ send.disabled = false; accFail("تعذّر الاتصال بالخادم، تحقق من الاتصال وحاول مرة أخرى."); });
+      });
+      detail.appendChild(send);
+    }
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "acc-del";
+    closeBtn.textContent = "إغلاق";
+    closeBtn.addEventListener("click", function(ev){ ev.stopPropagation(); toggle(); });
+    detail.appendChild(closeBtn);
+    card.appendChild(detail);
+    function toggle(){
+      var isOpen = detail.style.display !== "none";
+      detail.style.display = isOpen ? "none" : "grid";
+      replyBtn.textContent = isOpen ? (inq.reply ? "عرض الرد" : "رد") : "إغلاق";
+    }
+    card.addEventListener("click", function(){ toggle(); });
+    replyBtn.addEventListener("click", function(ev){ ev.stopPropagation(); toggle(); });
+    return card;
   }
   function renderAccounts(){
     var accs = serverAccounts.slice();
@@ -7420,6 +7575,23 @@
         progDiv.textContent = "تطوّر الطفل: لا يوجد تقدّم بعد — العب مع طفلك أولاً";
       }
       row.appendChild(progDiv);
+      /* استفسارات وليّ الأمر والرد عليها (fixed25): كل استفسار بطاقة
+         قابلة للضغط تفتح التفاصيل مع صندوق رد كبير في نفس المكان —
+         فلا يحتاج الأدمن للبحث عن طريقة الرد. */
+      if(!a.legacy){
+        var myInqs = serverInquiries.filter(function(x){ return x.user_id === a.id; });
+        var inqWrap = document.createElement("div");
+        inqWrap.style.cssText = "flex-basis:100%;display:grid;gap:10px";
+        if(myInqs.length === 0){
+          inqWrap.innerHTML = "<div style=\"color:var(--muted);font-size:.94rem\">استفسارات وليّ الأمر: لا توجد استفسارات بعد.</div>";
+        } else {
+          var inqTitle = document.createElement("div");
+          inqTitle.innerHTML = "<strong>استفسارات وليّ الأمر (" + arNum(myInqs.length) + "):</strong> <span style=\"color:var(--muted);font-size:.9rem\">اضغط على أي استفسار لقراءته والرد عليه</span>";
+          inqWrap.appendChild(inqTitle);
+          myInqs.forEach(function(inq){ inqWrap.appendChild(buildAdminInqCard(inq)); });
+        }
+        row.appendChild(inqWrap);
+      }
       var editBox = document.createElement("div");
       editBox.style.cssText = "flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;align-items:center";
       var nameIn = document.createElement("input");
