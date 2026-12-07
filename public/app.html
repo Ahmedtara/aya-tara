@@ -6514,8 +6514,17 @@
     /* حين يفتح وليّ الأمر قسم الاستفسارات والإشعارات، نعيد تحميل
        استفساراته — فيظهر أي رد جديد، وتعمل شارة «غير مقروء» ثم
        تُعلَّم الردود كمقروءة بعد أن يراها (fixed23). loadInquiries
-       معرّفة في كتلة سكربت أخرى، لذا تُستدعى عبر window. */
-    if(id === "inquiries" && typeof window.__loadInquiries === "function") window.__loadInquiries();
+       معرّفة في كتلة سكربت أخرى، لذا تُستدعى عبر window. (fixed24):
+       بعد أن تُعرض الردود نعلّمها كمقروءة فوراً عبر
+       window.__markInquiriesSeen — الاعتماد على مؤقّت ٣ ثوانٍ وحده
+       كان هشّاً: أي تحديث أو تنقّل قبل انتهائه كان يُضيّع التعليم
+       فتبقى الشارة وعلامات «جديد». */
+    if(id === "inquiries" && typeof window.__loadInquiries === "function"){
+      var __inqP = window.__loadInquiries();
+      if(__inqP && typeof __inqP.then === "function" && typeof window.__markInquiriesSeen === "function"){
+        __inqP.then(function(){ window.__markInquiriesSeen(); }, function(){});
+      }
+    }
     var sec = document.getElementById("kids");
     if(sec && !document.body.classList.contains("kids-open")) sec.scrollTop = 0;
   }
@@ -6942,8 +6951,10 @@
   function setFormVisible(show){
     if(childFormEl) childFormEl.style.display = show ? "" : "none";
     if(profileCardWrap) profileCardWrap.hidden = show;
-    if(inqNavLink) inqNavLink.hidden = show;
-    if(inqCatLink) inqCatLink.hidden = show;
+    /* روابط الاستفسارات والإشعارات لا تُربط بوجود الملف بعد الآن
+       (fixed24): هي ظاهرة دائماً لوليّ الأمر، ويتحكم فيها الدور
+       في applySession، لأن ربطها بالملف كان يُخفيها ويمنع تحميل
+       الاستفسارات كلما لم يوجد ملف أو فشل جلبه. */
   }
   function renderProfileCard(p){
     if(!profileCardList) return;
@@ -6957,16 +6968,19 @@
   function loadChildProfile(){
     if(!currentUser || currentUser.role !== "parent") return Promise.resolve();
     return apiAccounts("GET", "/api/child-profile").then(function(res){
-      if(!res.ok || !res.data) return;
+      if(!res.ok || !res.data) { loadInquiries(); return; }
       myChildProfile = res.data.profile || null;
       if(myChildProfile){
         renderProfileCard(myChildProfile);
         setFormVisible(false);
-        loadInquiries();
       } else {
         setFormVisible(true);
       }
-    }, function(){});
+      /* الاستفسارات تُحمَّل دائماً، بوجود ملف أو بدونه (fixed24):
+         ربط التحميل بوجود الملف كان يترك القائمة فارغة والشارة
+         مختفية كلما لم يوجد ملف بعد أو فشل جلب الملف. */
+      loadInquiries();
+    }, function(){ loadInquiries(); });
   }
   window.__loadChildProfile = loadChildProfile;
   window.__onChildProfileSaved = function(p){
@@ -6992,6 +7006,49 @@
   }
   /* تُستدعى من كتلة سكربت أخرى (openPage) عند فتح قسم الاستفسارات. */
   window.__loadInquiries = loadInquiries;
+  /* ===== عدد الردود غير المقروءة من الخادم (fixed24) =====
+     شارة التنقل تُحدَّث من GET /api/inquiries/counts عند دخول وليّ
+     الأمر، لا من القائمة وحدها — فتظهر الشارة حتى قبل فتح القسم. */
+  function refreshInqBadge(){
+    if(!currentUser || currentUser.role !== "parent") return Promise.resolve();
+    return apiAccounts("GET", "/api/inquiries/counts").then(function(res){
+      if(res.ok && res.data && typeof res.data.unread_replies === "number"){
+        updateInqNavBadge(res.data.unread_replies);
+      }
+    }, function(){});
+  }
+  window.__refreshInqBadge = refreshInqBadge;
+  /* ===== تعليم الردود كمقروءة (fixed24) =====
+     تُستدعى عند فتح قسم الاستفسارات بعد عرض الردود (من openPage عبر
+     window.__markInquiriesSeen)، وكاحتياط من renderInquiries. بعد
+     نجاحها تُعاد قراءة القائمة والعدد معاً فتختفي الشارة وعلامات
+     «جديد». محاولة واحدة إضافية عند الفشل، ثم تتوقف حتى لا تدور. */
+  var markSeenInFlight = false;
+  var markSeenRetries = 0;
+  function markInquiriesSeen(){
+    if(!currentUser || currentUser.role !== "parent") return Promise.resolve();
+    if(markSeenInFlight) return Promise.resolve();
+    if(markSeenTimer){ clearTimeout(markSeenTimer); markSeenTimer = null; }
+    markSeenInFlight = true;
+    return apiAccounts("POST", "/api/inquiries/seen", {}).then(function(res){
+      markSeenInFlight = false;
+      if(res.ok){
+        markSeenRetries = 0;
+        loadInquiries();
+        refreshInqBadge();
+      } else if(markSeenRetries < 1){
+        markSeenRetries++;
+        setTimeout(function(){ markInquiriesSeen(); }, 2000);
+      }
+    }, function(){
+      markSeenInFlight = false;
+      if(markSeenRetries < 1){
+        markSeenRetries++;
+        setTimeout(function(){ markInquiriesSeen(); }, 2000);
+      }
+    });
+  }
+  window.__markInquiriesSeen = markInquiriesSeen;
   function renderInquiries(list){
     /* ===== شارة الردود غير المقروءة (fixed23): ردود الأدمن التي لم
        يرها وليّ الأمر بعد — شارة حمراء في قسم الإشعارات وعلى روابط
@@ -7051,7 +7108,9 @@
     if(markSeenTimer) return;
     markSeenTimer = setTimeout(function(){
       markSeenTimer = null;
-      apiAccounts("POST", "/api/inquiries/seen", {}).then(function(){ loadInquiries(); }, function(){});
+      /* عبر markInquiriesSeen (fixed24) فتعيد قراءة القائمة والعدد
+         معاً بعد التعليم، بدل استدعاء القائمة وحدها. */
+      markInquiriesSeen();
     }, 3000);
   }
   if(inqForm){
@@ -7161,12 +7220,22 @@
     var isAdmin = s.role === "admin";
     if(adminNavLink) adminNavLink.hidden = !isAdmin;
     if(adminAccountsBtn) adminAccountsBtn.hidden = !isAdmin;
+    /* رابط الاستفسارات والإشعارات ظاهر دائماً لوليّ الأمر (fixed24):
+       كان مخفياً حتى يُرسل الملف، فلا يراه وليّ الأمر ولا تتحمّل
+       استفساراته عند الدخول. */
+    var isParent = s.role === "parent";
+    if(inqNavLink) inqNavLink.hidden = !isParent;
+    if(inqCatLink) inqCatLink.hidden = !isParent;
     document.body.classList.remove("locked");
     window.__currentUsername = s.username || "";
     window.__currentRole = s.role || "";
     if(isAdmin) refreshAccounts();
     renderChildProgress();
     loadChildProfile();
+    /* إشعارات وليّ الأمر تُحمَّل عند الدخول مباشرة (fixed24):
+       القائمة من GET /api/inquiries والعدد من GET /api/inquiries/counts،
+       حتى قبل فتح القسم — فتظهر الشارة الحمراء فور تسجيل الدخول. */
+    if(isParent){ loadInquiries(); refreshInqBadge(); }
     /* تطوّر الطفل على الخادم (fixed21): عند دخول وليّ الأمر، ارفع أي تقدّم
        قديم محفوظ محلياً إلى الخادم مرة واحدة، وانزّل تقدّم الخادم. */
     if(!isAdmin && typeof window.__syncChildProgress === "function") window.__syncChildProgress();
