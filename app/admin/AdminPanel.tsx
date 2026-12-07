@@ -67,15 +67,6 @@ type Progress = {
   updated?: string;
 };
 
-function readProgress(username: string): Progress | null {
-  try {
-    const raw = localStorage.getItem('rightstep_progress_' + username);
-    if (!raw) return null;
-    const p = JSON.parse(raw);
-    return p && typeof p === 'object' && p.games ? p : null;
-  } catch { return null; }
-}
-
 function arNum(n: number) {
   return ('' + n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 }
@@ -94,7 +85,9 @@ export default function AdminPanel() {
   const [editName, setEditName] = useState('');
   const [editChild, setEditChild] = useState('');
   const [editPhone, setEditPhone] = useState('');
-  const [progressTick, setProgressTick] = useState(0);
+  // Child progress now comes from the server (fixed21), keyed by user
+  // id — it shows from any device, not only the one the child played on.
+  const [progressByUser, setProgressByUser] = useState<Record<number, Progress['games']>>({});
   // Notifications: parent inquiries + admin replies (fixed20).
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [replyText, setReplyText] = useState<Record<number, string>>({});
@@ -111,6 +104,9 @@ export default function AdminPanel() {
     const ires = await fetch('/api/inquiries');
     const idata = await ires.json();
     if (ires.ok) setInquiries(idata.inquiries || []);
+    const pres = await fetch('/api/child-progress?all=1');
+    const pdata = await pres.json();
+    if (pres.ok) setProgressByUser(pdata.progress || {});
   }
 
   async function sendReply(inq: Inquiry) {
@@ -153,10 +149,10 @@ export default function AdminPanel() {
     load();
   }
   useEffect(() => { load(); }, []);
-  // Re-read device progress when the panel regains focus (the child may
-  // have just played on this same device).
+  // Re-fetch progress from the server when the panel regains focus (the
+  // child may have just played on any device).
   useEffect(() => {
-    const onFocus = () => setProgressTick((t) => t + 1);
+    const onFocus = () => load();
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
   }, []);
@@ -227,14 +223,12 @@ export default function AdminPanel() {
   }
 
   function progressSummary(a: Account) {
-    // Progress lives on the device where the child plays (localStorage);
-    // on this device it is only visible if the child played here.
-    // progressTick re-reads it when the panel regains focus.
-    void progressTick;
-    const p = readProgress(a.username);
-    if (!p) return null;
-    const list = Object.values(p.games);
-    const played = list.length;
+    // Progress lives on the server now (fixed21); it is fetched in
+    // load() and shows here from any device the child played on.
+    const games = progressByUser[a.id];
+    if (!games) return null;
+    const list = Object.values(games);
+    const played = list.filter((g) => (g.plays || 0) > 0).length;
     const wins = list.reduce((s, g) => s + (g.wins || 0), 0);
     const stars = list.reduce((s, g) => s + (g.stars || 0), 0);
     const last = list.map((g) => g.lastPlayed || '').filter(Boolean).sort().pop();
@@ -339,7 +333,7 @@ export default function AdminPanel() {
                 ) : (
                   <>تطوّر الطفل: لا يوجد تقدّم بعد — العب مع طفلك أولاً</>
                 )}
-                <span style={{ display: 'block', fontSize: 12 }}>التقدّم محفوظ على الجهاز الذي يلعب عليه الطفل، ويظهر هنا فقط إذا لعب على هذا الجهاز.</span>
+                <span style={{ display: 'block', fontSize: 12 }}>التقدّم محفوظ على الخادم، ويظهر هنا من أي جهاز يلعب عليه الطفل.</span>
               </div>
               {/* بيانات الطفل المرسلة من الاستمارة — التعديل للأدمن فقط (fixed20) */}
               <div style={{ fontSize: 14 }}>

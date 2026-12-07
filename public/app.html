@@ -4253,9 +4253,11 @@
   }
 
   /* ===== لعبة تنمية الانتباه والتمييز السمعي: اسمع الصوت واختر صورته (حيوانات / أولاد) ===== */
-  /* بلا أي تعليق صوتي أثناء اللعب نفسه: الصوت الوحيد هو الصوت الحقيقي نفسه (حيوان أو ولد)،
-     والتغذية الراجعة بصرية فقط (نجوم واحتفال) — لا تُنطق «أحسنت» ولا «خطأ» هنا.
-     الاستثناء الوحيد: تعليق تقديمي واحد يُشغَّل عند فتح صفحة اللعبة يشرح طريقة اللعب. */
+  /* الصوت الوحيد أثناء اللعب كان الصوت الحقيقي نفسه (حيوان أو ولد)، والتغذية الراجعة
+     كانت بصرية فقط — لكن أحمد طلب الآن إضافة تعليق منطوق: إجابة صحيحة تنطق «أحسنت»
+     وإجابة خاطئة تنطق «خطأ»، بنفس صوت البنت المستخدم في باقي الألعاب، مع بقاء النجوم
+     والاحتفال والاهتزاز كما هي. الاستثناء الوحيد الذي يبقى: التعليق التقديمي عند فتح
+     صفحة اللعبة يشرح طريقة اللعب. */
   var HEAR_INTRO_CLIP = "/audio/w19-hear-intro.mp3";
   var HEAR_SOUNDS = {
     bird: "/audio/c4f0c1ca4a1c.mp3",
@@ -4365,6 +4367,7 @@
         if(a.key === hearTarget.key){
           hearBusy = true;
           b.classList.add("good");
+          playVoice(AHSAN_CLIP);
           hearStarN = Math.min(5, hearStarN + 1);
           paintStars(hearStarsEl, hearStarN);
           confetti(b.parentElement.parentElement);
@@ -4380,6 +4383,7 @@
           b.classList.remove("shake");
           void b.offsetWidth;
           b.classList.add("shake");
+          playVoice(WRONG_CLIP);
         }
       });
       hearOpts.appendChild(b);
@@ -6550,7 +6554,107 @@
   }
   function saveProgress(pr){
     try{ pr.updated = new Date().toISOString(); window.localStorage.setItem(progressKey(), JSON.stringify(pr)); }catch(e){}
+    scheduleProgressSync();
   }
+  /* ===== تطوّر الطفل على الخادم (fixed21) =====
+     التقدّم كان محفوظاً في localStorage على جهاز الطفل فقط، فلا يظهر
+     عند الأدمن ولا على أي جهاز آخر. الآن يُرفع إلى الخادم تلقائياً كلما
+     لعب الطفل، ويُدمج مع تقدّم الأجهزة الأخرى (الأعلى يفوز)، ويُنزَّل
+     من الخادم عند فتح الصفحة، فيظهر «تطوّر طفلي» عند ولي الأمر وملخصه
+     عند الأدمن من أي جهاز. القراءة المحلية تبقى احتياطاً إن لم يصل
+     الخادم. */
+  var __progressSyncTimer = null;
+  var __progressSyncing = false;
+  var __applyingServerMerge = false;
+  function isParentSession(){
+    try{ return window.__currentRole === "parent" && !!window.__currentUsername; }catch(e){ return false; }
+  }
+  function postProgressToServer(games){
+    if(!isParentSession()) return Promise.resolve(false);
+    return fetch("/api/child-progress", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ games: games || {} }) })
+      .then(function(r){ return r.ok; }, function(){ return false; });
+  }
+  function scheduleProgressSyncRetry(){
+    if(__progressSyncTimer) return;
+    __progressSyncTimer = setTimeout(function(){ __progressSyncTimer = null; scheduleProgressSync(); }, 10000);
+  }
+  function scheduleProgressSync(){
+    if(!isParentSession() || __applyingServerMerge) return;
+    if(__progressSyncTimer) return;
+    __progressSyncTimer = setTimeout(function(){
+      __progressSyncTimer = null;
+      if(__progressSyncing || !isParentSession()) return;
+      __progressSyncing = true;
+      var games = loadProgress().games || {};
+      postProgressToServer(games).then(function(ok){
+        __progressSyncing = false;
+        if(!ok) scheduleProgressSyncRetry();
+      }, function(){ __progressSyncing = false; scheduleProgressSyncRetry(); });
+    }, 1500);
+  }
+  function mergeServerProgress(serverGames){
+    if(!serverGames || typeof serverGames !== "object") return false;
+    var pr = loadProgress();
+    var changed = false;
+    Object.keys(serverGames).forEach(function(h){
+      var sg = serverGames[h]; if(!sg || typeof sg !== "object") return;
+      var g = pr.games[h] || { plays: 0, wins: 0, stars: 0, lastPlayed: null };
+      var np = Math.max(g.plays || 0, sg.plays || 0);
+      var nw = Math.max(g.wins || 0, sg.wins || 0);
+      var ns = Math.max(g.stars || 0, sg.stars || 0);
+      var nl = g.lastPlayed;
+      if(sg.lastPlayed && (!nl || sg.lastPlayed > nl)) nl = sg.lastPlayed;
+      if(np !== (g.plays || 0) || nw !== (g.wins || 0) || ns !== (g.stars || 0) || nl !== g.lastPlayed) changed = true;
+      g.plays = np; g.wins = nw; g.stars = ns; g.lastPlayed = nl;
+      pr.games[h] = g;
+    });
+    if(changed){
+      __applyingServerMerge = true;
+      try{ saveProgress(pr); }catch(e){}
+      __applyingServerMerge = false;
+    }
+    return changed;
+  }
+  /* أول تحميل بعد التعديل: يرفع التقدّم القديم المحفوظ محلياً إلى الخادم
+     مرة واحدة، ثم ينزّل تقدّم الخادم ويدمجه محلياً ويعيد رسم القسم. */
+  var __progressInitDone = false;
+  function initServerProgress(){
+    if(__progressInitDone || !isParentSession()) return;
+    __progressInitDone = true;
+    var migrated = false;
+    try{ migrated = window.localStorage.getItem("rightstep_progress_migrated_" + window.__currentUsername) === "1"; }catch(e){}
+    var localGames = loadProgress().games || {};
+    var chain = Promise.resolve(true);
+    if(!migrated && Object.keys(localGames).length){
+      chain = postProgressToServer(localGames).then(function(ok){
+        if(ok){ try{ window.localStorage.setItem("rightstep_progress_migrated_" + window.__currentUsername, "1"); }catch(e){} }
+        return true;
+      }, function(){ return true; });
+    }
+    chain.then(function(){
+      if(!isParentSession()) return;
+      return fetch("/api/child-progress", { credentials: "same-origin" })
+        .then(function(r){ return r.ok ? r.json() : null; }, function(){ return null; })
+        .then(function(d){
+          if(d && d.games) mergeServerProgress(d.games);
+          refreshChildProgress();
+        });
+    });
+  }
+  try{ window.__syncChildProgress = initServerProgress; }catch(e){}
+  /* عند مغادرة الصفحة: إن كان هناك تقدّم لم يُرفع بعد، ارفعه فوراً. */
+  try{
+    window.addEventListener("pagehide", function(){
+      if(!__progressSyncTimer) return;
+      clearTimeout(__progressSyncTimer); __progressSyncTimer = null;
+      if(!isParentSession()) return;
+      var games = loadProgress().games || {};
+      if(!Object.keys(games).length) return;
+      try{
+        fetch("/api/child-progress", { method: "POST", credentials: "same-origin", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ games: games }) });
+      }catch(e){}
+    });
+  }catch(e){}
   function recordProgressPlay(h){
     try{
       var pr = loadProgress();
@@ -6644,7 +6748,8 @@
     if(g.h === "g-bubbles-t") setTimeout(function(){ speakArabic(BUBBLE_ROUNDS[bubbleRound].prompt); }, 2100);
     if(g.h === "g-shadow-t") setTimeout(function(){ if(shadowTarget) ttsSpeak(shadowTarget.q); }, 2100);
     if(g.h === "g-words-t") setTimeout(function(){ playVoice(UNIFIED_CLIPS["المس الصورة واسمع اسمها وكررها بصوتك"]); }, 2100);
-    /* لعبة التمييز السمعي: تعليق تقديمي واحد عند فتح الصفحة يشرح طريقة اللعب فقط — بلا أي تعليق أثناء اللعب */
+    /* لعبة التمييز السمعي: تعليق تقديمي عند فتح الصفحة يشرح طريقة اللعب، وتعليق منطوق
+       «أحسنت»/«خطأ» عند كل إجابة أثناء اللعب */
     if(g.h === "g-hear-t") setTimeout(function(){ playVoice(HEAR_INTRO_CLIP); }, 2100);
     if(g.h === "g-odd-t") setTimeout(function(){ playVoice(ODD_SECTIONS[oddSection].q); }, 2100);
     if(g.h === "g-seq-t") setTimeout(function(){ playVoice(UNIFIED_CLIPS["رتب القصة بالترتيب الصحيح اضغط على الصور بالترتيب"]); }, 2100);
@@ -6750,7 +6855,7 @@
       if(s.lastPlayed && (!last || s.lastPlayed > last)) last = s.lastPlayed;
     });
     var childName = (currentUser.child_name || "").trim() || "طفلك";
-    var head = '<p class="desc" style="color:var(--muted);margin-bottom:16px">تقدّم <strong>' + esc(childName) + '</strong> في ألعاب ركن الأطفال.</p>';
+    var head = '<p class="desc" style="color:var(--muted);margin-bottom:16px">تقدّم <strong>' + esc(childName) + '</strong> في ألعاب ركن الأطفال. التقدّم محفوظ على الخادم ويظهر من أي جهاز.</p>';
     if(played === 0){
       childProgressBody.innerHTML = head + '<p class="desc">لا يوجد تقدّم بعد — العب مع طفلك أولاً</p>';
       return;
@@ -6928,17 +7033,21 @@
       }
     });
   }
+  /* تطوّر الطفل على الخادم (fixed21): ملخص التقدّم لكل حساب، من الخادم. */
+  var serverProgressByUser = {};
   function refreshAccounts(){
     return migrateLegacyAccounts().then(function(){
       return apiAccounts("GET", "/api/admin/accounts").then(function(res){
         if(res.ok && res.data && Array.isArray(res.data.accounts)){ serverAccounts = res.data.accounts; }
         else { serverAccounts = []; accFail(accApiError(res)); }
-        renderAccounts();
+        return apiAccounts("GET", "/api/child-progress?all=1").then(function(pr){
+          serverProgressByUser = (pr.ok && pr.data && pr.data.progress) ? pr.data.progress : {};
+        }, function(){ serverProgressByUser = {}; });
       }, function(){
         serverAccounts = [];
+        serverProgressByUser = {};
         accFail("تعذّر تحميل الحسابات من الخادم، تحقق من الاتصال.");
-        renderAccounts();
-      });
+      }).then(function(){ renderAccounts(); });
     });
   }
   function arNum(n){
@@ -6963,9 +7072,13 @@
     if(adminAccountsBtn) adminAccountsBtn.hidden = !isAdmin;
     document.body.classList.remove("locked");
     window.__currentUsername = s.username || "";
+    window.__currentRole = s.role || "";
     if(isAdmin) refreshAccounts();
     renderChildProgress();
     loadChildProfile();
+    /* تطوّر الطفل على الخادم (fixed21): عند دخول وليّ الأمر، ارفع أي تقدّم
+       قديم محفوظ محلياً إلى الخادم مرة واحدة، وانزّل تقدّم الخادم. */
+    if(!isAdmin && typeof window.__syncChildProgress === "function") window.__syncChildProgress();
   }
   function logout(){
     fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
@@ -7121,6 +7234,28 @@
         noProf.textContent = "بيانات الطفل: لم يرسل وليّ الأمر الاستمارة بعد.";
         row.appendChild(noProf);
       }
+      /* تطوّر الطفل على الخادم (fixed21): ملخص التقدّم من الخادم، يظهر
+         من أي جهاز — لا من localStorage هذا الجهاز فقط. */
+      var progDiv = document.createElement("div");
+      progDiv.style.cssText = "flex-basis:100%;color:var(--muted);font-size:.94rem";
+      var pg = serverProgressByUser[a.id];
+      if(pg){
+        var pPlayed = 0, pWins = 0, pStars = 0, pLast = null;
+        Object.keys(pg).forEach(function(h){
+          var s = pg[h]; if(!s || !s.plays) return;
+          pPlayed++; pWins += (s.wins || 0); pStars += (s.stars || 0);
+          if(s.lastPlayed && (!pLast || s.lastPlayed > pLast)) pLast = s.lastPlayed;
+        });
+        var totalGames = (typeof window.__GAME_LIST !== "undefined" && window.__GAME_LIST) ? window.__GAME_LIST.length : 19;
+        var pLastTxt = "";
+        if(pLast){ try{ pLastTxt = " — آخر لعب: " + new Date(pLast).toLocaleDateString("ar-EG"); }catch(e){} }
+        progDiv.textContent = pPlayed === 0
+          ? "تطوّر الطفل: لا يوجد تقدّم بعد — العب مع طفلك أولاً"
+          : "تطوّر الطفل: لعب " + arNum(pPlayed) + " من " + arNum(totalGames) + " لعبة، أكمل " + arNum(pWins) + " مستوى، " + arNum(pStars) + " نجمة" + pLastTxt;
+      } else {
+        progDiv.textContent = "تطوّر الطفل: لا يوجد تقدّم بعد — العب مع طفلك أولاً";
+      }
+      row.appendChild(progDiv);
       var editBox = document.createElement("div");
       editBox.style.cssText = "flex-basis:100%;display:none;gap:8px;flex-wrap:wrap;align-items:center";
       var nameIn = document.createElement("input");

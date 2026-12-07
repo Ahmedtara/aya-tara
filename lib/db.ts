@@ -121,6 +121,25 @@ export function ensureSchema() {
       replied_at TIMESTAMPTZ,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
+      // Child progress (fixed21): the child's play progress (games
+      // played, levels won, stars, last played, per game) now lives on
+      // the server, linked to the parent account, so it shows in the
+      // parent's «تطوّر طفلي» section and under each account in /admin
+      // from ANY device — not only the device the child played on.
+      // One row per (parent, game); values only ever grow (max-merge),
+      // so progress from several devices can never erase each other.
+      await sql`
+    CREATE TABLE IF NOT EXISTS child_progress (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      game TEXT NOT NULL,
+      plays INTEGER NOT NULL DEFAULT 0,
+      wins INTEGER NOT NULL DEFAULT 0,
+      stars INTEGER NOT NULL DEFAULT 0,
+      last_played TIMESTAMPTZ,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (user_id, game)
+    )`;
     })().catch((e) => {
       schemaReady = null;
       throw e;
