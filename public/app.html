@@ -1295,6 +1295,43 @@
     .tool-block{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
   }
 
+  /* ===== تنسيق مضغوط للجزء العلوي على الهواتف + برواز حول كل قسم (fixed22) ===== */
+  .hero.sec-frame{border:3px solid var(--teal-tint);border-radius:28px;margin:18px 20px 0;overflow:hidden}
+  main>section.sec-frame{
+    background:var(--surface);border:3px solid var(--teal-tint);border-radius:28px;
+    box-shadow:var(--shadow);padding:30px 0 26px;margin:28px 20px 0;
+  }
+  main>section.sec-frame .sec-head{margin-bottom:20px}
+  main>section.sec-frame:last-of-type{margin-bottom:28px}
+  body.kids-open #kids.sec-frame{border:none;border-radius:0;box-shadow:none;background:var(--bg);margin:0;padding:0}
+  @media (max-width:680px){
+    main>section.sec-frame{margin:20px 10px 0;padding:24px 0 20px;border-radius:22px}
+    main>section.sec-frame:last-of-type{margin-bottom:20px}
+    .hero.sec-frame{margin:12px 10px 0;border-radius:22px}
+    /* رأس مضغوط: شعار وعنوان أصغر، وروابط التنقل في شبكة مدمجة */
+    .topnav .wrap{padding-top:6px;padding-bottom:6px;gap:8px}
+    .brand{font-size:1.05rem;gap:8px}
+    .brand-logo{height:36px;max-width:150px;padding:3px 6px;border-radius:10px}
+    .navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-inline-start:0}
+    .navlinks a{padding:6px 6px;min-height:38px;font-size:.88rem;justify-content:center;text-align:center;line-height:1.45}
+    /* شريط المستخدم أصغر وأضيق */
+    .user-bar .wrap{padding-top:7px;padding-bottom:7px;gap:8px}
+    .user-chip{font-size:.92rem;padding:5px 12px;gap:7px}
+    .user-chip svg{width:17px;height:17px}
+    .user-badge{font-size:.78rem;padding:1px 9px}
+    .user-actions{flex:1 1 100%;gap:8px}
+    .user-btn{flex:1;justify-content:center;padding:6px 10px;min-height:38px;font-size:.9rem;gap:6px}
+    .user-btn svg{width:16px;height:16px}
+    /* اللوحة المقدمة تبدأ أعلى على الشاشة */
+    .hero{padding:18px 0 20px}
+    .logo-banner{padding:12px 10px 8px;margin-bottom:16px}
+    .logo-banner img{height:96px}
+    .hero-text{padding:22px 18px}
+    .hero-text h1{font-size:2.15rem}
+    .cat-head{margin-top:20px;font-size:1.25rem}
+    .cat-grid{margin-top:12px;gap:14px 8px}
+  }
+
 </style>
 <script>
 /* شبكة أمان للصور: أي صورة تفشل في التحميل تُعاد محاولتها مرة واحدة فوراً،
@@ -1376,7 +1413,7 @@
 
 <main id="top">
   <!-- ===== اللوحة المقدمة ===== -->
-  <div class="hero">
+  <div class="hero sec-frame">
     <div class="wrap">
       <div class="logo-banner"><img src="/images/f73c940a04aa.png" alt="Aya.Tara" width="1309" height="792" /></div>
       <div class="hero-grid">
@@ -1464,7 +1501,7 @@
   </div>
 
   <!-- ===== الهدف من الموقع ===== -->
-  <section id="goal" style="padding-top:10px">
+  <section id="goal" class="sec-frame">
     <div class="wrap">
       <div class="goal-card">
         <h2>الهدف من <span>الموقع</span></h2>
@@ -1492,7 +1529,7 @@
   </section>
 
   <!-- ===== ركن الأطفال: ألعب وأتعلم ===== -->
-  <section id="kids">
+  <section id="kids" class="sec-frame">
     <div class="wrap">
       <div class="kids-gate" id="kidsGate">
         <h2>ركن الأطفال: <span>ألعب وأتعلم</span></h2>
@@ -2066,7 +2103,7 @@
   </section>
 
   <!-- ===== ابدأ من هنا: أول 100 يوم ===== -->
-  <section id="start">
+  <section id="start" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">للأهل الجدد</span>
@@ -2122,7 +2159,7 @@
     </div>
   </section>
 
-  <section id="childProgress" hidden>
+  <section id="childProgress" class="sec-frame" hidden>
     <div class="wrap">
       <span class="sec-tag">تقدّم طفلي</span>
       <div class="sec-head">
@@ -2134,7 +2171,7 @@
   </section>
 
   <!-- ===== استمارة بيانات الطفل ===== -->
-  <section id="form">
+  <section id="form" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">بيانات الطلب</span>
@@ -2269,7 +2306,7 @@
   </section>
 
   <!-- ===== الاستفسارات والإشعارات (لوليّ الأمر بعد إرسال الاستمارة) ===== -->
-  <section id="inquiries">
+  <section id="inquiries" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">تواصل مع الإدارة</span>
@@ -2299,7 +2336,7 @@
   </section>
 
   <!-- ===== إرشادات أولياء الأمور ===== -->
-  <section id="guide">
+  <section id="guide" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">مكتبة الإرشادات</span>
@@ -2514,7 +2551,7 @@
   </section>
 
   <!-- ===== Right step في المنزل ===== -->
-  <section id="home">
+  <section id="home" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">أنشطة منزلية</span>
@@ -2878,7 +2915,7 @@
   </section>
 
   <!-- ===== أدوات الأهل العملية ===== -->
-  <section id="tools">
+  <section id="tools" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">أدوات عملية</span>
@@ -2973,7 +3010,7 @@
   </section>
 
   <!-- ===== أسئلة شائعة ===== -->
-  <section id="faq">
+  <section id="faq" class="sec-frame">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">أسئلة شائعة</span>
@@ -3020,7 +3057,7 @@
   </section>
 
   <!-- ===== لوحة إدارة حسابات أولياء الأمور (للأدمن فقط) ===== -->
-  <section id="admin">
+  <section id="admin" class="sec-frame">
     <div class="wrap">
       <div class="page-back-bar">
         <button class="back-btn" type="button" id="adminBackBtn">
