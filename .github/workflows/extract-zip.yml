@@ -1,0 +1,32 @@
+name: Extract zip
+
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and extract zip
+        run: |
+          cat aya-tara-vercel-fullstack-fixed21.zip.part-* > aya-tara-vercel-fullstack-fixed21.zip
+          unzip -o aya-tara-vercel-fullstack-fixed21.zip
+          rm -f aya-tara-vercel-fullstack-fixed21.zip aya-tara-vercel-fullstack-fixed21.zip.part-aa aya-tara-vercel-fullstack-fixed21.zip.part-ab
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Discrimination spoken feedback, child progress on server" || echo "Nothing to commit"
+          git push
+          rm -f .github/workflows/extract-zip.yml
+          git add -A
+          git commit -m "Remove extraction workflow" || echo "Nothing to commit"
+          git push
