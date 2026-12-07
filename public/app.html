@@ -213,6 +213,11 @@
   .inq-card .meta{color:var(--muted);font-size:.9rem;line-height:1.7}
   .inq-reply{background:var(--mint-tint);border-radius:14px;padding:12px 16px;margin-top:10px}
   .inq-pending{display:inline-block;background:var(--gold-tint);color:#8F6200;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem}
+  /* ===== شارة الإشعارات الحمراء (fixed23): عدد الاستفسارات بلا رد عند
+     الأدمن، وعدد الردود غير المقروءة عند ولي الأمر ===== */
+  .notif-badge{display:inline-block;background:#d32f2f;color:#fff;font-weight:800;font-size:.85rem;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:999px;padding:0 8px;vertical-align:middle}
+  .notif-new{display:inline-block;color:#d32f2f;font-weight:800;font-size:.9rem;vertical-align:middle}
+  .notif-unread{background:#fdecea;border:2px solid #d32f2f;border-radius:20px;padding:16px 20px;margin-bottom:14px}
   .notif-card{background:var(--gold-tint);border:2px solid var(--gold);border-radius:20px;padding:16px 20px;margin-bottom:14px}
   .notif-card p{margin:6px 0 0}
 
@@ -6506,6 +6511,11 @@
     });
     document.body.classList.add("page-open");
     window.scrollTo(0, 0);
+    /* حين يفتح وليّ الأمر قسم الاستفسارات والإشعارات، نعيد تحميل
+       استفساراته — فيظهر أي رد جديد، وتعمل شارة «غير مقروء» ثم
+       تُعلَّم الردود كمقروءة بعد أن يراها (fixed23). loadInquiries
+       معرّفة في كتلة سكربت أخرى، لذا تُستدعى عبر window. */
+    if(id === "inquiries" && typeof window.__loadInquiries === "function") window.__loadInquiries();
     var sec = document.getElementById("kids");
     if(sec && !document.body.classList.contains("kids-open")) sec.scrollTop = 0;
   }
@@ -6980,18 +6990,36 @@
       renderInquiries(res.data.inquiries);
     }, function(){});
   }
+  /* تُستدعى من كتلة سكربت أخرى (openPage) عند فتح قسم الاستفسارات. */
+  window.__loadInquiries = loadInquiries;
   function renderInquiries(list){
+    /* ===== شارة الردود غير المقروءة (fixed23): ردود الأدمن التي لم
+       يرها وليّ الأمر بعد — شارة حمراء في قسم الإشعارات وعلى روابط
+       القسم، وتُمسح بعد أن يفتح وليّ الأمر القسم ويرى الردود. ===== */
+    var unread = list.filter(function(i){ return i.reply && !i.reply_seen; });
+    updateInqNavBadge(unread.length);
     if(parentNotifs){
       var replies = list.filter(function(i){ return i.reply; });
+      var h = "";
+      if(unread.length > 0){
+        h += '<div class="notif-unread"><strong>🔔 لديك ' + arNum(unread.length) + (unread.length === 1 ? ' رد جديد' : ' ردود جديدة') + ' لم تقرأها بعد</strong> <span class="notif-badge">' + arNum(unread.length) + '</span><p style="color:var(--muted)">ردّت إدارة المنصة على استفسارك — اقرأ الردود بالأسفل.</p></div>';
+      }
       if(replies.length === 0){
-        parentNotifs.innerHTML = '<div class="notif-card"><strong>الإشعارات</strong><p style="color:var(--muted)">لا توجد إشعارات بعد — حين ترد إدارة المنصة على استفسارك سيظهر الرد هنا.</p></div>';
+        h += '<div class="notif-card"><strong>الإشعارات</strong><p style="color:var(--muted)">لا توجد إشعارات بعد — حين ترد إدارة المنصة على استفسارك سيظهر الرد هنا.</p></div>';
       } else {
-        var h = '<div class="notif-card"><strong>الإشعارات — ردود إدارة المنصة</strong>';
+        h += '<div class="notif-card"><strong>الإشعارات — ردود إدارة المنصة</strong>';
         replies.forEach(function(i){
-          h += '<p><strong>رد على استفسارك:</strong> «' + esc(i.message) + '»<br>الرد: ' + esc(i.reply) + '<br><span style="color:var(--muted);font-size:.9rem">' + esc(fmtDate(i.replied_at)) + '</span></p>';
+          var isNew = i.reply && !i.reply_seen;
+          h += '<p>' + (isNew ? '<span class="notif-badge">جديد</span> ' : '') + '<strong>رد على استفسارك:</strong> «' + esc(i.message) + '»<br>الرد: ' + esc(i.reply) + '<br><span style="color:var(--muted);font-size:.9rem">' + esc(fmtDate(i.replied_at)) + '</span></p>';
         });
         h += '</div>';
-        parentNotifs.innerHTML = h;
+      }
+      parentNotifs.innerHTML = h;
+      /* حين يكون قسم الإشعارات مفتوحاً أمام وليّ الأمر ويرى الردود،
+         نعلّمها كمقروءة على الخادم بعد مهلة قصيرة — فتختفي الشارة. */
+      if(unread.length > 0){
+        var inqSec = document.getElementById("inquiries");
+        if(inqSec && inqSec.classList.contains("active-page")) scheduleMarkSeen();
       }
     }
     if(!inqList) return;
@@ -7002,11 +7030,29 @@
       card.innerHTML =
         '<div><strong>' + esc(i.message) + '</strong></div>' +
         '<div class="meta">' + esc(fmtDate(i.created_at)) + ' — ' +
-        (i.reply ? '<span class="inq-pending" style="background:var(--mint-tint);color:#0E6B4C">تم الرد عليه ✓</span>' : '<span class="inq-pending">بانتظار الرد</span>') + '</div>' +
+        (i.reply ? '<span class="inq-pending" style="background:var(--mint-tint);color:#0E6B4C">تم الرد عليه ✓</span>' : '<span class="inq-pending">بانتظار الرد</span>') +
+        (i.reply && !i.reply_seen ? ' <span class="notif-badge">جديد</span>' : '') + '</div>' +
         (i.reply ? '<div class="inq-reply"><strong>رد إدارة المنصة:</strong><br>' + esc(i.reply) + '<br><span class="meta">' + esc(fmtDate(i.replied_at)) + '</span></div>' : '');
       inqList.appendChild(card);
     });
     if(inqEmpty) inqEmpty.style.display = list.length ? "none" : "";
+  }
+  var markSeenTimer = null;
+  function updateInqNavBadge(n){
+    [inqNavLink, inqCatLink].forEach(function(el){
+      if(!el) return;
+      var b = el.querySelector(".notif-badge");
+      if(!b){ b = document.createElement("span"); b.className = "notif-badge"; b.style.marginInlineStart = "8px"; el.appendChild(b); }
+      b.textContent = arNum(n);
+      b.style.display = n > 0 ? "" : "none";
+    });
+  }
+  function scheduleMarkSeen(){
+    if(markSeenTimer) return;
+    markSeenTimer = setTimeout(function(){
+      markSeenTimer = null;
+      apiAccounts("POST", "/api/inquiries/seen", {}).then(function(){ loadInquiries(); }, function(){});
+    }, 3000);
   }
   if(inqForm){
     inqForm.addEventListener("submit", function(e){
@@ -7072,6 +7118,9 @@
   }
   /* تطوّر الطفل على الخادم (fixed21): ملخص التقدّم لكل حساب، من الخادم. */
   var serverProgressByUser = {};
+  /* عدد الاستفسارات بلا رد لكل حساب، من الخادم (fixed23) — للشارة
+     الحمراء بجانب كل حساب في صفحة الحسابات داخل التطبيق. */
+  var pendingByUser = {};
   function refreshAccounts(){
     return migrateLegacyAccounts().then(function(){
       return apiAccounts("GET", "/api/admin/accounts").then(function(res){
@@ -7079,10 +7128,15 @@
         else { serverAccounts = []; accFail(accApiError(res)); }
         return apiAccounts("GET", "/api/child-progress?all=1").then(function(pr){
           serverProgressByUser = (pr.ok && pr.data && pr.data.progress) ? pr.data.progress : {};
-        }, function(){ serverProgressByUser = {}; });
+        }, function(){ serverProgressByUser = {}; }).then(function(){
+          return apiAccounts("GET", "/api/inquiries/counts").then(function(cr){
+            pendingByUser = (cr.ok && cr.data && cr.data.by_user) ? cr.data.by_user : {};
+          }, function(){ pendingByUser = {}; });
+        });
       }, function(){
         serverAccounts = [];
         serverProgressByUser = {};
+        pendingByUser = {};
         accFail("تعذّر تحميل الحسابات من الخادم، تحقق من الاتصال.");
       }).then(function(){ renderAccounts(); });
     });
@@ -7196,6 +7250,9 @@
         try{ dateTxt = new Date(a.created_at).toLocaleDateString("ar-EG"); }catch(e){}
       }
       var statusTxt = a.legacy ? "حساب قديم على هذا الجهاز فقط — أعد إنشاءه" : (a.disabled ? "معطّل" : "مفعّل");
+      /* شارة الإشعارات (fixed23): عدد استفسارات هذا الحساب بلا رد، من
+         الخادم — شارة حمراء + «🔔 استفسار جديد» حين يكون العدد أكبر من صفر. */
+      var pend = (!a.legacy && pendingByUser[a.id]) ? pendingByUser[a.id] : 0;
       row.innerHTML =
         '<div class="who"><strong>' + esc(a.display_name || a.username) + "</strong>" +
         "<span>اسم المستخدم: " + esc(a.username) +
@@ -7203,6 +7260,7 @@
         (a.phone ? " — الهاتف: " + esc(a.phone) : "") +
         (dateTxt ? " — أُنشئ في: " + esc(dateTxt) : "") +
         "<br>الحالة: " + esc(statusTxt) +
+        (pend > 0 ? ' <span class="notif-badge">' + arNum(pend) + '</span> <span class="notif-new">🔔 استفسار جديد</span>' : "") +
         "</span></div>";
       if(a.legacy){
         var delL = document.createElement("button");

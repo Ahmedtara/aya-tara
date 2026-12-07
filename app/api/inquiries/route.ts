@@ -14,14 +14,14 @@ export async function GET() {
   await ensureSchema();
   if (user.role === 'admin') {
     const rows = await sql`
-      SELECT i.id, i.user_id, i.parent_name, i.message, i.reply, i.replied_at, i.created_at,
+      SELECT i.id, i.user_id, i.parent_name, i.message, i.reply, i.reply_seen, i.replied_at, i.created_at,
              u.username, u.display_name, u.child_name
       FROM inquiries i JOIN users u ON u.id = i.user_id
       ORDER BY i.created_at DESC`;
     return NextResponse.json({ inquiries: rows.rows });
   }
   const rows = await sql`
-    SELECT id, user_id, parent_name, message, reply, replied_at, created_at
+    SELECT id, user_id, parent_name, message, reply, reply_seen, replied_at, created_at
     FROM inquiries WHERE user_id = ${user.id} ORDER BY created_at DESC`;
   return NextResponse.json({ inquiries: rows.rows });
 }
@@ -38,6 +38,6 @@ export async function POST(req: NextRequest) {
   const rows = await sql`
     INSERT INTO inquiries (user_id, parent_name, message)
     VALUES (${user.id}, ${user.display_name || user.username}, ${message})
-    RETURNING id, user_id, parent_name, message, reply, replied_at, created_at`;
+    RETURNING id, user_id, parent_name, message, reply, reply_seen, replied_at, created_at`;
   return NextResponse.json({ inquiry: rows.rows[0] }, { status: 201 });
 }

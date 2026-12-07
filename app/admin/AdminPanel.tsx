@@ -38,6 +38,7 @@ type Inquiry = {
   child_name: string | null;
   message: string;
   reply: string | null;
+  reply_seen?: boolean;
   replied_at: string | null;
   created_at: string;
 };
@@ -90,6 +91,10 @@ export default function AdminPanel() {
   const [progressByUser, setProgressByUser] = useState<Record<number, Progress['games']>>({});
   // Notifications: parent inquiries + admin replies (fixed20).
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  // Notification badges (fixed23): per-account count of UNANSWERED
+  // inquiries from the server, plus the total pending count.
+  const [pendingByUser, setPendingByUser] = useState<Record<number, number>>({});
+  const [totalPending, setTotalPending] = useState(0);
   const [replyText, setReplyText] = useState<Record<number, string>>({});
   const [inqMsg, setInqMsg] = useState('');
   // Child-profile editing by the admin only (fixed20): the parent can
@@ -104,6 +109,14 @@ export default function AdminPanel() {
     const ires = await fetch('/api/inquiries');
     const idata = await ires.json();
     if (ires.ok) setInquiries(idata.inquiries || []);
+    // Notification counts from the server (fixed23) — refresh on every
+    // load and after every reply, so the badges never go stale.
+    const cres = await fetch('/api/inquiries/counts');
+    const cdata = await cres.json();
+    if (cres.ok) {
+      setPendingByUser(cdata.by_user || {});
+      setTotalPending(cdata.total_pending || 0);
+    }
     const pres = await fetch('/api/child-progress?all=1');
     const pdata = await pres.json();
     if (pres.ok) setProgressByUser(pdata.progress || {});
@@ -254,7 +267,17 @@ export default function AdminPanel() {
 
       {/* ===== الإشعارات: استفسارات أولياء الأمور والرد عليها (fixed20) ===== */}
       <div style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
-        <strong>الإشعارات — استفسارات أولياء الأمور ({inquiries.length}){inquiries.filter((i) => !i.reply).length > 0 ? ` — ${inquiries.filter((i) => !i.reply).length} بانتظار الرد` : ''}</strong>
+        <strong>
+          الإشعارات — استفسارات أولياء الأمور ({inquiries.length})
+          {totalPending > 0 && (
+            <span style={{
+              display: 'inline-block', background: '#d32f2f', color: '#fff', fontWeight: 800,
+              fontSize: 13, minWidth: 26, height: 26, lineHeight: '26px', textAlign: 'center',
+              borderRadius: 999, padding: '0 8px', marginInlineStart: 8, verticalAlign: 'middle'
+            }}>{arNum(totalPending)}</span>
+          )}
+          {totalPending > 0 ? ` — ${totalPending} بانتظار الرد` : ''}
+        </strong>
         <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>كل استفسار يكتبه وليّ أمر يظهر هنا باسمه ونصّه، ويمكنك الرد عليه من هنا، فيصل الرد إلى قسم «الإشعارات» عند ولي الأمر.</p>
         {inqMsg && <p style={{ margin: 0 }}>{inqMsg}</p>}
         {inquiries.length === 0 && <p style={{ margin: 0, color: '#6b543a' }}>لا توجد استفسارات بعد.</p>}
@@ -289,6 +312,9 @@ export default function AdminPanel() {
         {accounts.length === 0 && <p style={{ color: '#6b543a' }}>لا توجد حسابات بعد.</p>}
         {accounts.map((a) => {
           const prog = progressSummary(a);
+          // Notification badge (fixed23): unanswered inquiries of this
+          // parent, counted on the server — red badge + «استفسار جديد».
+          const pending = pendingByUser[a.id] || 0;
           return (
             <div key={a.id} style={{ background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8, opacity: a.disabled ? 0.75 : 1 }}>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -299,6 +325,16 @@ export default function AdminPanel() {
                   fontWeight: 800, fontSize: 13, padding: '2px 10px', borderRadius: 20,
                   background: a.disabled ? '#fdecea' : '#e7f6ec', color: a.disabled ? '#c0392b' : '#1e7d32'
                 }}>{a.disabled ? 'معطّل' : 'مفعّل'}</span>
+                {pending > 0 && (
+                  <>
+                    <span style={{
+                      display: 'inline-block', background: '#d32f2f', color: '#fff', fontWeight: 800,
+                      fontSize: 13, minWidth: 26, height: 26, lineHeight: '26px', textAlign: 'center',
+                      borderRadius: 999, padding: '0 8px'
+                    }}>{arNum(pending)}</span>
+                    <span style={{ fontWeight: 800, fontSize: 13, color: '#d32f2f' }}>🔔 استفسار جديد</span>
+                  </>
+                )}
                 <span style={{ flex: 1 }} />
                 {editId === a.id ? (
                   <>

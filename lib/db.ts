@@ -111,6 +111,10 @@ export function ensureSchema() {
       // Parent inquiries (fixed20): a parent writes a question, the
       // admin sees it in notifications and replies; the reply is shown
       // to the parent in their own notifications section.
+      // reply_seen (fixed23): the parent has opened their notifications
+      // and seen the admin's reply — drives the parent's unread-reply
+      // badge. IF NOT EXISTS keeps old DBs working.
+      await sql`ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS reply_seen BOOLEAN NOT NULL DEFAULT FALSE`;
       await sql`
     CREATE TABLE IF NOT EXISTS inquiries (
       id SERIAL PRIMARY KEY,

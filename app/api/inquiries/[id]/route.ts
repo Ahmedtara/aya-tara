@@ -16,8 +16,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   if (reply.length > 2000) return NextResponse.json({ error: 'الرد طويل جداً — اختصره من فضلك' }, { status: 400 });
   await ensureSchema();
   const rows = await sql`
-    UPDATE inquiries SET reply = ${reply}, replied_at = NOW() WHERE id = ${id}
-    RETURNING id, user_id, parent_name, message, reply, replied_at, created_at`;
+    UPDATE inquiries SET reply = ${reply}, replied_at = NOW(), reply_seen = FALSE WHERE id = ${id}
+    RETURNING id, user_id, parent_name, message, reply, reply_seen, replied_at, created_at`;
   if (rows.rows.length === 0) return NextResponse.json({ error: 'الاستفسار غير موجود' }, { status: 404 });
   return NextResponse.json({ inquiry: rows.rows[0] });
 }
