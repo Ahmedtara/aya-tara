@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" type="image/png" href="/images/f73c940a04aa.png" />
+<link rel="icon" type="image/webp" href="/images/f73c940a04aa.webp" />
 <title>Right step — دليل الأهل لأطفال التوحد وذوي الإعاقة</title>
 <meta name="description" content="منصة عربية هادئة لأولياء أمور الأطفال ذوي اضطراب طيف التوحد وذوي الإعاقة: إرشادات وفيديوهات وأنشطة منزلية وأدوات عملية، بإشراف الأخصائية آية إبراهيم الطارة." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1144,13 +1144,13 @@
   }
   .fg-room{
     position:relative;height:440px;border-radius:24px;overflow:hidden;border:3px solid #8ED0F2;
-    background:#CDEBFB url("/images/2f3fe1cad8bb.jpg") center/cover no-repeat;
+    background:#CDEBFB url("/images/2f3fe1cad8bb.webp") center/cover no-repeat;
     box-shadow:inset 0 -14px 0 rgba(180,120,50,.12);
   }
   .fg-toys{position:absolute;inset:0}
   .fg-room.gd-room{background-image:url("/images/22029d824637.jpg");background-size:cover;background-position:center}
-  .fg-room.fr-room{background-image:url("/images/584635e6e9a3.jpg")}
-  .fg-room.fu-room{background-image:url("/images/38a2d8325008.jpg")}
+  .fg-room.fr-room{background-image:url("/images/584635e6e9a3.webp")}
+  .fg-room.fu-room{background-image:url("/images/38a2d8325008.webp")}
   .fg-part-title{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.5rem;color:var(--teal-deep);text-align:center;margin:26px 0 4px}
   .fg-toy{
     position:absolute;width:88px;height:88px;background:#fff;border:none;cursor:grab;padding:0;border-radius:18px;
@@ -1346,6 +1346,30 @@
     .cat-grid{margin-top:12px;gap:14px 8px}
   }
 
+
+  /* ===== شريط علوي ينكمش عند التمرير (fixed27): أثناء النزول في الصفحة
+     تختفي روابط التنقل ويصغر الشعار والجرس، فيبقى شريط صغير أنيق فيه
+     اللوجو واسم المنصة والجرس بس، بدل الشريط الكبير اللي كان واخد
+     جزء كبير من الشاشة طول التمرير. عند الرجوع لأعلى الصفحة يرجع
+     الشريط كاملاً. ===== */
+  .topnav{transition:box-shadow .25s ease,border-color .25s ease}
+  .topnav .wrap{transition:padding .25s ease,gap .25s ease}
+  .topnav .brand{transition:font-size .25s ease}
+  .topnav .brand-logo{transition:height .25s ease,padding .25s ease,border-radius .25s ease}
+  .topnav .notif-bell{transition:width .25s ease,height .25s ease,font-size .25s ease}
+  .topnav .navlinks{transition:opacity .2s ease,max-height .3s ease,margin .3s ease;max-height:220px;overflow:hidden}
+  .topnav.collapsed{box-shadow:0 6px 18px rgba(30,58,95,.13);border-bottom-width:2px}
+  .topnav.collapsed .wrap{padding-top:4px;padding-bottom:4px;gap:8px;flex-wrap:nowrap}
+  .topnav.collapsed .brand{font-size:1rem;gap:7px;white-space:nowrap}
+  .topnav.collapsed .brand-logo{height:30px;max-width:120px;padding:2px 5px;border-radius:9px}
+  .topnav.collapsed .notif-bell{width:34px;height:34px;font-size:1rem}
+  .topnav.collapsed .navlinks{opacity:0;max-height:0;margin:0;pointer-events:none}
+  @media (max-width:680px){
+    .topnav.collapsed .brand{font-size:.92rem}
+    .topnav.collapsed .brand-logo{height:27px;max-width:104px}
+    .topnav.collapsed .notif-bell{width:32px;height:32px}
+  }
+
 @keyframes rsPulse{0%,100%{opacity:1}50%{opacity:.45}}
 </style>
 <script>
@@ -1388,7 +1412,7 @@
 <header class="topnav">
   <div class="wrap">
     <a class="brand" href="#top">
-      <img class="brand-logo" src="/images/6f77aa852afa.png" alt="Aya.Tara" width="1580" height="440" />
+      <img class="brand-logo" src="/images/6f77aa852afa.webp" alt="Aya.Tara" width="1580" height="440" />
       Right step
     </a>
     <!-- ===== جرس الإشعارات الثابت (fixed25): في الشريط العلوي اللاصق فيبقى ظاهراً أثناء التمرير ===== -->
@@ -1432,11 +1456,11 @@
   <!-- ===== اللوحة المقدمة ===== -->
   <div class="hero sec-frame">
     <div class="wrap">
-      <div class="logo-banner"><img src="/images/f73c940a04aa.png" alt="Aya.Tara" width="1309" height="792" /></div>
+      <div class="logo-banner"><img src="/images/f73c940a04aa.webp" alt="Aya.Tara" width="1309" height="792" /></div>
       <div class="hero-grid">
         <aside class="specialist" aria-label="بطاقة الأخصائية">
           <div class="photo-ring">
-            <img src="/images/e28a5d2809bc.jpg" alt="صورة الأخصائية آية إبراهيم الطارة" width="800" height="800" />
+            <img src="/images/e28a5d2809bc.webp" alt="صورة الأخصائية آية إبراهيم الطارة" width="800" height="800" />
           </div>
           <h2>آية إبراهيم الطارة</h2>
           <p class="role">أخصائية اضطراب التوحد</p>
@@ -1473,7 +1497,7 @@
             </div>
           </div>
           <div class="hero-img">
-            <img src="/images/ba5d4a48aaeb.jpg" alt="صورة كاملة للأخصائية آية إبراهيم الطارة في غرفة أطفال بملابس عنابية وحجاب رمادي، تشير بإصبعها لأعلى، وخلفها جدارية تأهيل أطفال ذوي اضطراب التوحد" width="1086" height="1448" style="object-position:center 18%" />
+            <img src="/images/ba5d4a48aaeb.webp" alt="صورة كاملة للأخصائية آية إبراهيم الطارة في غرفة أطفال بملابس عنابية وحجاب رمادي، تشير بإصبعها لأعلى، وخلفها جدارية تأهيل أطفال ذوي اضطراب التوحد" width="1086" height="1448" style="object-position:center 18%" />
           </div>
         </div>
       </div>
@@ -1481,35 +1505,35 @@
       <h2 class="cat-head">اختر قسماً <span>وابدأ التعلم</span></h2>
       <nav class="cat-grid" aria-label="أقسام المنصة">
         <a class="cat" href="#guide" style="--cc:#1E9BD7;--ct:#DFF2FC;--cl:#0F5E8C">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/2b8720ea8805.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/2b8720ea8805.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">إرشادات أولياء الأمور</span>
         </a>
         <a class="cat" href="#home" style="--cc:#F2607E;--ct:#FDE3EA;--cl:#B02A44">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/4d7443354e62.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/4d7443354e62.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">نتعلم في المنزل</span>
         </a>
         <a class="cat" href="#start" style="--cc:#1FA87A;--ct:#DFF7EC;--cl:#0E6B4C">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/14bf296ee27a.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/14bf296ee27a.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">أول ١٠٠ يوم</span>
         </a>
         <a class="cat" href="#tools" style="--cc:#E79A00;--ct:#FFF1CC;--cl:#8F6200">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/96907a1b82f0.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/96907a1b82f0.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">أدوات الأهل</span>
         </a>
         <a class="cat" href="#form" id="formCatLink" style="--cc:#7C6BD9;--ct:#EAE6FC;--cl:#4B3FA0">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/c5badf371362.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/c5badf371362.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">استمارة الطفل</span>
         </a>
         <a class="cat" href="#inquiries" id="inqCatLink" hidden style="--cc:#7C6BD9;--ct:#EAE6FC;--cl:#4B3FA0">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">الاستفسارات والإشعارات</span>
         </a>
         <a class="cat" href="#faq" style="--cc:#FF8A3D;--ct:#FFE9D6;--cl:#A34E0D">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/10c8b0e5c84f.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/10c8b0e5c84f.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">أسئلة شائعة</span>
         </a>
         <a class="cat" href="#kids" style="--cc:#1FA87A;--ct:#DFF7EC;--cl:#0E6B4C">
-          <span class="cat-circ" aria-hidden="true"><img src="/images/b63e31744f41.jpg" alt="" loading="lazy" /></span>
+          <span class="cat-circ" aria-hidden="true"><img src="/images/b63e31744f41.webp" alt="" loading="lazy" /></span>
           <span class="cat-label">ألعب وأتعلم</span>
         </a>
       </nav>
@@ -1600,7 +1624,7 @@
 
         <div class="mascot-row">
           <button type="button" class="mascot" id="mascotBtn" aria-label="نونو الببغاء: اضغط لسماع ترحيب نونو">
-            <img class="mascot-photo" src="/images/0326f9c373af.jpg" alt="صورة حقيقية لببغاء المكاو الأحمر — نونو" />
+            <img class="mascot-photo" src="/images/0326f9c373af.webp" alt="صورة حقيقية لببغاء المكاو الأحمر — نونو" />
           </button>
           <div class="bubble-say">
             <strong>نونو الببغاء — صديقك في اللعب</strong>
@@ -1610,16 +1634,16 @@
 
         <h3 class="friends-title">أصدقاؤك في اللعب — <span>المس كل صديق لتسمع صوته!</span></h3>
         <div class="friends-row">
-          <button type="button" class="friend-btn" style="--fc:#F2607E" data-line="أهلاً! أنا أرنوب الأرنب. هيا نقفز ونلعب معاً!" aria-label="أرنوب الأرنب: اضغط لتسمع صوته"><img src="/images/3ebb4032a847.jpg" alt="" loading="lazy" />
+          <button type="button" class="friend-btn" style="--fc:#F2607E" data-line="أهلاً! أنا أرنوب الأرنب. هيا نقفز ونلعب معاً!" aria-label="أرنوب الأرنب: اضغط لتسمع صوته"><img src="/images/3ebb4032a847.webp" alt="" loading="lazy" />
             أرنوب
           </button>
-          <button type="button" class="friend-btn" style="--fc:#FF8A3D" data-line="مرحباً! أنا ثعلوب الثعلب الذكي. أرني كم أنت شاطر!" aria-label="ثعلوب الثعلب: اضغط لتسمع صوته"><img src="/images/ac9467ea495f.jpg" alt="" loading="lazy" />
+          <button type="button" class="friend-btn" style="--fc:#FF8A3D" data-line="مرحباً! أنا ثعلوب الثعلب الذكي. أرني كم أنت شاطر!" aria-label="ثعلوب الثعلب: اضغط لتسمع صوته"><img src="/images/ac9467ea495f.webp" alt="" loading="lazy" />
             ثعلوب
           </button>
-          <button type="button" class="friend-btn" style="--fc:#7C6BD9" data-line="هو هو! أنا بومة الحكيمة. أراك تركز جيداً، برافو!" aria-label="بومة البومة: اضغط لتسمع صوتها"><img src="/images/e655b8c5b809.jpg" alt="" loading="lazy" />
+          <button type="button" class="friend-btn" style="--fc:#7C6BD9" data-line="هو هو! أنا بومة الحكيمة. أراك تركز جيداً، برافو!" aria-label="بومة البومة: اضغط لتسمع صوتها"><img src="/images/e655b8c5b809.webp" alt="" loading="lazy" />
             بومة
           </button>
-          <button type="button" class="friend-btn" style="--fc:#1E9BD7" data-line="أهلاً أهلاً! أنا فيلو الفيل اللطيف. ألعب معك خطوة بخطوة!" aria-label="فيلو الفيل: اضغط لتسمع صوته"><img src="/images/892d147caff3.jpg" alt="" loading="lazy" />
+          <button type="button" class="friend-btn" style="--fc:#1E9BD7" data-line="أهلاً أهلاً! أنا فيلو الفيل اللطيف. ألعب معك خطوة بخطوة!" aria-label="فيلو الفيل: اضغط لتسمع صوته"><img src="/images/892d147caff3.webp" alt="" loading="lazy" />
             فيلو
           </button>
         </div>
@@ -1633,7 +1657,7 @@
         <p class="hub-note">اضغط على زر أي مجموعة لتعرض بلاطات ألعابها فقط، واضغطه مرة أخرى لتعرض كل الألعاب من جديد. والألعاب داخل كل مجموعة مصممة لدعم المهارة المكتوبة عليها.</p>
         <div class="groups-hub" role="group" aria-label="مجموعات الألعاب">
           <button type="button" class="group-btn" data-group="talk" aria-pressed="true" style="--g1:#1E9BD7;--g2:#0F5E8C">
-            <span class="g-badge" aria-hidden="true"><img src="/images/94711363190a.jpg" alt="" loading="lazy" /></span>
+            <span class="g-badge" aria-hidden="true"><img src="/images/94711363190a.webp" alt="" loading="lazy" /></span>
             <span class="g-text">
               <span class="g-title">أتكلّم وأتواصل</span>
               <span class="g-sub">ألعاب الكلمات والألوان والنطق والمطابقة الصوتية — لدعم تأخر الكلام وضعف التواصل</span>
@@ -1641,7 +1665,7 @@
             <span class="g-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
           </button>
           <button type="button" class="group-btn" data-group="feel" aria-pressed="false" style="--g1:#F2607E;--g2:#B02A44">
-            <span class="g-badge" aria-hidden="true"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>
+            <span class="g-badge" aria-hidden="true"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>
             <span class="g-text">
               <span class="g-title">مشاعري وأصدقائي</span>
               <span class="g-sub">ألعاب التعرّف على المشاعر والوجه المختلف والتعبير بالوجوه والأصوات — لدعم فهم الانفعالات والتواصل الاجتماعي</span>
@@ -1649,7 +1673,7 @@
             <span class="g-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
           </button>
           <button type="button" class="group-btn" data-group="sense" aria-pressed="false" style="--g1:#7C6BD9;--g2:#4B3FA0">
-            <span class="g-badge" aria-hidden="true"><img src="/images/ec8bedfbf6e8.jpg" alt="" loading="lazy" /></span>
+            <span class="g-badge" aria-hidden="true"><img src="/images/ec8bedfbf6e8.webp" alt="" loading="lazy" /></span>
             <span class="g-text">
               <span class="g-title">حواسي وحركتي</span>
               <span class="g-sub">فقاعات وبيانو ألوان ولعبة تتبّع بالإصبع — للتنظيم الحسي، والحركة الدقيقة، ومهارات ما قبل الكتابة</span>
@@ -1657,7 +1681,7 @@
             <span class="g-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
           </button>
           <button type="button" class="group-btn" data-group="focus" aria-pressed="false" style="--g1:#F5A300;--g2:#D96C00">
-            <span class="g-badge" aria-hidden="true"><img src="/images/892d147caff3.jpg" alt="" loading="lazy" /></span>
+            <span class="g-badge" aria-hidden="true"><img src="/images/892d147caff3.webp" alt="" loading="lazy" /></span>
             <span class="g-text">
               <span class="g-title">تركيزي وذاكرتي</span>
               <span class="g-sub">ألعاب الذاكرة والأشكال وترتيب القصص ولعبة الشكل والأرضية في غرفة الألعاب — لدعم الانتباه والتركيز والإدراك البصري</span>
@@ -1674,13 +1698,13 @@
         <div class="games-grid">
           <article class="game tilt-a" aria-labelledby="g-words-t" style="--ga:#1E9BD7">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> النطق والمفردات الأولى، والتمييز السمعي، وربط الصورة بالكلمة التي يسمعها.</span></p>
-            <h3 id="g-words-t"><span class="gic" style="background:var(--teal)"><img src="/images/94711363190a.jpg" alt="" loading="lazy" /></span>المس واسمع: كلماتي الأولى</h3>
+            <h3 id="g-words-t"><span class="gic" style="background:var(--teal)"><img src="/images/94711363190a.webp" alt="" loading="lazy" /></span>المس واسمع: كلماتي الأولى</h3>
             <p class="gdesc">أربعة أقسام: حيوانات وفواكه وخضروات وأدوات منزل — في كل قسم ٢٠ صورة على الأقل! اختر القسم من الأزرار، والمس أي صورة لتقفز وتسمع اسمها بصوت واضح، وكرر الكلمة معها بصوتك!</p>
             <div class="listen-tabs" role="group" aria-label="أقسام المس واسمع">
-              <button type="button" class="ltab" data-ltab="animals" aria-pressed="true"><img src="/images/94711363190a.jpg" alt="" loading="lazy" />حيوانات</button>
-              <button type="button" class="ltab" data-ltab="fruits" aria-pressed="false"><img src="/images/7f423c6bf9c5.jpg" alt="" loading="lazy" />فواكه</button>
-              <button type="button" class="ltab" data-ltab="veggies" aria-pressed="false"><img src="/images/4ea6ab675a88.jpg" alt="" loading="lazy" />خضروات</button>
-              <button type="button" class="ltab" data-ltab="tools" aria-pressed="false"><img src="/images/21889deeb509.jpg" alt="" loading="lazy" />أدوات المنزل</button>
+              <button type="button" class="ltab" data-ltab="animals" aria-pressed="true"><img src="/images/94711363190a.webp" alt="" loading="lazy" />حيوانات</button>
+              <button type="button" class="ltab" data-ltab="fruits" aria-pressed="false"><img src="/images/7f423c6bf9c5.webp" alt="" loading="lazy" />فواكه</button>
+              <button type="button" class="ltab" data-ltab="veggies" aria-pressed="false"><img src="/images/4ea6ab675a88.webp" alt="" loading="lazy" />خضروات</button>
+              <button type="button" class="ltab" data-ltab="tools" aria-pressed="false"><img src="/images/21889deeb509.webp" alt="" loading="lazy" />أدوات المنزل</button>
             </div>
             <p class="gdesc" id="listenHint">قسم الحيوانات: المس صورة الحيوان واسمع اسمه وكرره بصوتك!</p>
             <div class="word-grid" id="wordGridAnimals"></div>
@@ -1699,7 +1723,7 @@
 
           <article class="game tilt-b" aria-labelledby="g-match-t" style="--ga:#E79A00">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الانتباه المشترك، والتمييز البصري بين الصور، وفهم الكلمات وربط ما يسمعه بما يراه.</span></p>
-            <h3 id="g-match-t"><span class="gic" style="background:var(--gold)"><img src="/images/aeeacf735d57.jpg" alt="" loading="lazy" /></span>لعبة المطابقة: أين الصورة؟</h3>
+            <h3 id="g-match-t"><span class="gic" style="background:var(--gold)"><img src="/images/aeeacf735d57.webp" alt="" loading="lazy" /></span>لعبة المطابقة: أين الصورة؟</h3>
             <p class="gdesc">انظر إلى الصورة الكبيرة واسمع اسمها، ثم المس الصورة المطابقة من الأسفل واجمع النجوم.</p>
             <div class="match-prompt">
               <div class="big" id="matchBig" aria-hidden="true"></div>
@@ -1711,7 +1735,7 @@
 
           <article class="game tilt-b" aria-labelledby="g-colors-t" style="--ga:#D93A4B">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> تعلّم أسماء الألوان، والتمييز البصري بينها، وربط الكلمة التي يسمعها باللون الصحيح.</span></p>
-            <h3 id="g-colors-t"><span class="gic" style="background:#D93A4B"><img src="/images/ec8bedfbf6e8.jpg" alt="" loading="lazy" /></span>لعبة الألوان: أين اللون؟</h3>
+            <h3 id="g-colors-t"><span class="gic" style="background:#D93A4B"><img src="/images/ec8bedfbf6e8.webp" alt="" loading="lazy" /></span>لعبة الألوان: أين اللون؟</h3>
             <p class="gdesc">اسمع اسم اللون، ثم المس اللون الصحيح من الألوان الثلاثة — واجمع النجوم!</p>
             <div class="match-prompt">
               <p class="ask">أين اللون <b id="colorWord"></b>؟</p>
@@ -1725,7 +1749,7 @@
           </article>
           <article class="game tilt-a" aria-labelledby="g-fruit-t" style="--ga:#D93A4B">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التعرّف على الفواكه وأسمائها، والتمييز البصري بينها، وربط ما يسمعه الطفل بالصورة الصحيحة.</span></p>
-            <h3 id="g-fruit-t"><span class="gic" style="background:#D93A4B"><img src="/images/35f3922cf980.jpg" alt="" loading="lazy" /></span>تطوير الإدراك البصري</h3>
+            <h3 id="g-fruit-t"><span class="gic" style="background:#D93A4B"><img src="/images/35f3922cf980.webp" alt="" loading="lazy" /></span>تطوير الإدراك البصري</h3>
             <p class="gdesc">فواكه لذيذة يعرفها طفلك: تفاحة وموز وبرتقالة وفراولة وعنب وبطيخ. انظر إلى الصورة الكبيرة، ثم المس الفاكهة المطابقة واجمع النجوم!</p>
             <div class="match-prompt">
               <div class="big" id="fruitBig" aria-hidden="true"></div>
@@ -1737,7 +1761,7 @@
 
           <article class="game tilt-b" aria-labelledby="g-veg-t" style="--ga:#1FA87A">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التعرّف على الخضروات وأسمائها، والتمييز البصري بينها، وتشجيع الطفل على قبولها في الأكل.</span></p>
-            <h3 id="g-veg-t"><span class="gic" style="background:var(--mint)"><img src="/images/41201c090d39.jpg" alt="" loading="lazy" /></span>لعبة الخضروات: أين الخضار؟</h3>
+            <h3 id="g-veg-t"><span class="gic" style="background:var(--mint)"><img src="/images/41201c090d39.webp" alt="" loading="lazy" /></span>لعبة الخضروات: أين الخضار؟</h3>
             <p class="gdesc">خضروات من مطبخنا كل يوم: طماطم وجزر وخيار وذرة وفلفل وبطاطس. انظر إلى الصورة الكبيرة، ثم المس الخضار المطابق واجمع النجوم!</p>
             <div class="match-prompt">
               <div class="big" id="vegBig" aria-hidden="true"></div>
@@ -1758,7 +1782,7 @@
         <div class="games-grid">
           <article class="game tilt-a wide" aria-labelledby="g-emo-t" style="--ga:#F2607E">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التعرّف على المشاعر من تعبيرات الوجه، وتسميتها، وهي خطوة أساسية في التواصل الاجتماعي.</span></p>
-            <h3 id="g-emo-t"><span class="gic" style="background:var(--peach)"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>لعبة المشاعر: أين الوجه؟</h3>
+            <h3 id="g-emo-t"><span class="gic" style="background:var(--peach)"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>لعبة المشاعر: أين الوجه؟</h3>
             <p class="gdesc">اسمع اسم الشعور، ثم المس الوجه الذي يعبّر عنه من الوجوه الثلاثة — واجمع النجوم. هكذا يتعلّم طفلك أن يقرأ الوجوه ويعبّر عن مشاعره.</p>
             <div class="match-prompt">
               <p class="ask">أين الوجه <b id="emoWord"></b>؟</p>
@@ -1773,7 +1797,7 @@
 
           <article class="game tilt-b wide" aria-labelledby="g-odd-t" style="--ga:#B8860B">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الانتباه ودقة الملاحظة: إيجاد الصورة المختلفة وسط صور متشابهة — وجوه وفواكه وخضروات وسيارات.</span></p>
-            <h3 id="g-odd-t"><span class="gic" style="background:#B8860B"><img src="/images/99ba489a6396.jpg" alt="" loading="lazy" /></span>لعبة الوجه المختلف: أين الوجه المختلف؟</h3>
+            <h3 id="g-odd-t"><span class="gic" style="background:#B8860B"><img src="/images/99ba489a6396.webp" alt="" loading="lazy" /></span>لعبة الوجه المختلف: أين الوجه المختلف؟</h3>
             <p class="gdesc">ثلاث صور متشابهة وصورة واحدة مختلفة عنها — وجوه، أو فواكه، أو خضروات، أو سيارات! انظر جيداً، والمس الصورة المختلفة، واجمع النجوم!</p>
             <div class="match-prompt">
               <button type="button" class="kids-btn" id="oddHear">
@@ -1792,7 +1816,7 @@
           </article>
           <article class="game tilt-a wide" aria-labelledby="g-emocards-t" style="--ga:#7C6BD9">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> تسمية المشاعر بصوت مسموع، وربط الكلمة بتعبير الوجه، والتعبير عن النفس بالكلام.</span></p>
-            <h3 id="g-emocards-t"><span class="gic" style="background:var(--sky)"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>بطاقات المشاعر الناطقة: المس واسمع</h3>
+            <h3 id="g-emocards-t"><span class="gic" style="background:var(--sky)"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>بطاقات المشاعر الناطقة: المس واسمع</h3>
             <p class="gdesc">ست بطاقات لوجوه حقيقية تعبّر عن المشاعر — المس أي بطاقة لتقفز وتسمع اسم الشعور بصوت واضح، وقلّد الوجه بصوتك ووجهك!</p>
             <div class="emo-cards-grid" id="emoCardsGrid"></div>
           </article>
@@ -1807,7 +1831,7 @@
         <div class="games-grid">
                     <article class="game tilt-b wide" aria-labelledby="g-bubbles-t" style="--ga:#7C6BD9">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> مهارة حسية وإدراكية: التمييز بين الأشكال والألوان، والتآزر البصري الحركي (العين واليد معاً)، ومهارة العدّ، وفهم السبب والنتيجة.</span></p>
-            <h3 id="g-bubbles-t"><span class="gic" style="background:var(--sky)"><img src="/images/b63e31744f41.jpg" alt="" loading="lazy" /></span>مهارة حسية وإدراكية</h3>
+            <h3 id="g-bubbles-t"><span class="gic" style="background:var(--sky)"><img src="/images/b63e31744f41.webp" alt="" loading="lazy" /></span>مهارة حسية وإدراكية</h3>
             <p class="gdesc">٦ جولات فرقعة: كل جولة لها شكل ولون مختلف — دوائر، ثم نجوم، ثم قلوب، ثم مثلثات، ثم مربعات، ثم ورود! المس كل شكل ليفرقع بصوت مبهج، وفرقِع ١٠ أشكال لتكمل الجولة وتجمع نجمة.</p>
             <p class="bubble-round" id="bubbleRound">الجولة ١ من ٦: دوائر ملوّنة</p>
             <div class="bubble-stage" id="bubbleStage" aria-label="منطقة لعب الفرقعة"></div>
@@ -1817,20 +1841,20 @@
 
           <article class="game tilt-a wide" aria-labelledby="g-piano-t" style="--ga:#FF8A3D">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التمييز السمعي بين النغمات، والحركة الدقيقة للأصابع، وربط اللون بالصوت، وفهم السبب والنتيجة.</span></p>
-            <h3 id="g-piano-t"><span class="gic" style="background:var(--peach)"><img src="/images/315cab5a33db.jpg" alt="" loading="lazy" /></span>بيانو الألوان: اعزف والمس</h3>
+            <h3 id="g-piano-t"><span class="gic" style="background:var(--peach)"><img src="/images/315cab5a33db.webp" alt="" loading="lazy" /></span>بيانو الألوان: اعزف والمس</h3>
             <p class="gdesc">كل لون له نغمة مختلفة — المس المفاتيح واصنع لحنك الخاص، وشاهد النجوم تتطاير مع الموسيقى.</p>
             <div class="piano" id="piano"></div>
           </article>
 
           <article class="game tilt-b wide" aria-labelledby="g-hear-t" style="--ga:#1E9BD7">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الانتباه والتمييز السمعي: ربط الصوت الذي يسمعه بصورته، والتركيز السمعي، والانتباه الانتقائي، ودقة الملاحظة.</span></p>
-            <h3 id="g-hear-t"><span class="gic" style="background:var(--sky)"><img src="/images/b61f4fae573f.jpg" alt="" loading="lazy" /></span>تنمية الانتباه والتمييز السمعي</h3>
+            <h3 id="g-hear-t"><span class="gic" style="background:var(--sky)"><img src="/images/b61f4fae573f.webp" alt="" loading="lazy" /></span>تنمية الانتباه والتمييز السمعي</h3>
             <p class="gdesc">الصوت طالع منين؟ اضغط على صورة الولد لتسمع صوتاً حقيقياً، ثم اختر من الصور الثلاث الصورة التي سمعت صوتها! قسمان: أصوات حيوانات وأصوات أولاد — جولات كثيرة بأصوات مختلفة في كل جولة.</p>
             <div class="hear-tabs" role="group" aria-label="أقسام لعبة التمييز السمعي">
               <button type="button" class="hear-tab" data-hearsec="animals" aria-pressed="true">أصوات الحيوانات</button>
               <button type="button" class="hear-tab" data-hearsec="kids" aria-pressed="false">أصوات الأولاد</button>
             </div>
-            <button type="button" class="hear-ask" id="hearAsk" aria-label="اضغط لتسمع الصوت"><img src="/images/b61f4fae573f.jpg" alt="ولد محتار يستمع" loading="lazy" /><span>اضغط واسمع الصوت!</span></button>
+            <button type="button" class="hear-ask" id="hearAsk" aria-label="اضغط لتسمع الصوت"><img src="/images/b61f4fae573f.webp" alt="ولد محتار يستمع" loading="lazy" /><span>اضغط واسمع الصوت!</span></button>
             <p class="hear-msg" id="hearMsg" aria-live="polite">اضغط على صورة الولد واسمع الصوت!</p>
             <button type="button" class="kids-btn" id="hearIntroBtn" aria-label="اسمع شرح اللعبة مرة أخرى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>اسمع شرح اللعبة</button>
             <p class="hear-round" id="hearRound">الجولة ١</p>
@@ -1839,7 +1863,7 @@
           </article>
           <article class="game tilt-b wide" aria-labelledby="g-count-t" style="--ga:#0F5E8C">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> مهارة العدّ الأولى من ١ إلى ٥، والانتباه البصري، وربط العدد بالكمية التي يراها.</span></p>
-            <h3 id="g-count-t"><span class="gic" style="background:var(--teal-deep)"><img src="/images/7072aa8b27bf.jpg" alt="" loading="lazy" /></span>لعبة العدّ: كم صورة؟</h3>
+            <h3 id="g-count-t"><span class="gic" style="background:var(--teal-deep)"><img src="/images/7072aa8b27bf.webp" alt="" loading="lazy" /></span>لعبة العدّ: كم صورة؟</h3>
             <p class="gdesc">عدّ الصور المتشابهة بصوت عالٍ معاً، ثم المس الرقم الصحيح — واجمع النجوم!</p>
             <div class="count-stage" id="countStage" aria-label="الصور المطلوب عدّها"></div>
             <div class="match-prompt">
@@ -1852,12 +1876,12 @@
 
           <article class="game tilt-a wide" aria-labelledby="g-write-t" style="--ga:#1FA87A">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> مهارات ما قبل الكتابة: التحكم في حركة الإصبع، والتآزر بين العين واليد، والمسك والتتبّع على خط — استعداداً للإمساك بالقلم والكتابة.</span></p>
-            <h3 id="g-write-t"><span class="gic" style="background:var(--mint)"><img src="/images/df2441221ee7.jpg" alt="" loading="lazy" /></span>مهارات ما قبل الكتابة: وصّل الطفل إلى بيته</h3>
+            <h3 id="g-write-t"><span class="gic" style="background:var(--mint)"><img src="/images/df2441221ee7.webp" alt="" loading="lazy" /></span>مهارات ما قبل الكتابة: وصّل الطفل إلى بيته</h3>
             <p class="gdesc">ثلاثة نماذج ممتعة: وصّل <strong>الأطفال إلى البيت</strong>، و<strong>الحيوانات إلى المزرعة</strong>، و<strong>السيارات إلى الكراج</strong>! ضع إصبعك على الصورة وامشِ به على الخط حتى تصل إلى وجهتها — ثم وصّل الباقين واحداً وراء الآخر!</p>
             <div class="trace-models" role="group" aria-label="نماذج لعبة ما قبل الكتابة">
-              <button type="button" class="trace-model" data-tmodel="kids" aria-pressed="true"><img src="/images/df2441221ee7.jpg" alt="" loading="lazy" />الأطفال إلى البيت</button>
-              <button type="button" class="trace-model" data-tmodel="farm" aria-pressed="false"><img src="/images/3f6aa3fbda9e.jpg" alt="" loading="lazy" />الحيوانات إلى المزرعة</button>
-              <button type="button" class="trace-model" data-tmodel="garage" aria-pressed="false"><img src="/images/e6cbf77f947b.jpg" alt="" loading="lazy" />السيارات إلى الكراج</button>
+              <button type="button" class="trace-model" data-tmodel="kids" aria-pressed="true"><img src="/images/df2441221ee7.webp" alt="" loading="lazy" />الأطفال إلى البيت</button>
+              <button type="button" class="trace-model" data-tmodel="farm" aria-pressed="false"><img src="/images/3f6aa3fbda9e.webp" alt="" loading="lazy" />الحيوانات إلى المزرعة</button>
+              <button type="button" class="trace-model" data-tmodel="garage" aria-pressed="false"><img src="/images/e6cbf77f947b.webp" alt="" loading="lazy" />السيارات إلى الكراج</button>
             </div>
             <div class="trace-levels" role="group" aria-label="مراحل لعبة ما قبل الكتابة">
               <button type="button" class="trace-lvl" data-tlvl="1" aria-pressed="true"><span class="lvl-num">١</span><span class="lvl-label">طفل واحد</span></button>
@@ -1897,7 +1921,7 @@
         <div class="games-grid">
           <article class="game tilt-b wide" aria-labelledby="g-mem-t" style="--ga:#1FA87A">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الذاكرة البصرية قصيرة المدى، والتركيز والانتباه المستمر، وتذكّر أماكن الأشياء.</span></p>
-            <h3 id="g-mem-t"><span class="gic" style="background:var(--gold)"><img src="/images/892d147caff3.jpg" alt="" loading="lazy" /></span>لعبة الذاكرة: اقلب وطابِق</h3>
+            <h3 id="g-mem-t"><span class="gic" style="background:var(--gold)"><img src="/images/892d147caff3.webp" alt="" loading="lazy" /></span>لعبة الذاكرة: اقلب وطابِق</h3>
             <p class="gdesc">اقلب بطاقتين وحاول أن تجد الصورتين المتطابقتين. كل تطابق يكشف صورة وينطق اسمها — ركّز، تذكّر أماكن الصور، واجمع الأزواج الستة كلها!</p>
             <div class="mem-grid" id="memGrid"></div>
             <div class="mem-bar">
@@ -1911,7 +1935,7 @@
 
                     <article class="game tilt-a" aria-labelledby="g-shapes-t" style="--ga:#0F5E8C">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التآزر البصري الحركي (العين واليد معاً)، والتمييز البصري، والمطابقة بين الصور المتشابهة.</span></p>
-            <h3 id="g-shapes-t"><span class="gic" style="background:#0F5E8C"><img src="/images/10c8b0e5c84f.jpg" alt="" loading="lazy" /></span>التآزر البصري الحركي</h3>
+            <h3 id="g-shapes-t"><span class="gic" style="background:#0F5E8C"><img src="/images/10c8b0e5c84f.webp" alt="" loading="lazy" /></span>التآزر البصري الحركي</h3>
             <p class="gdesc">أربع مجموعات تحت بعض: أشكال هندسية، وفواكه، وألوان، وأدوات مطبخ. في كل مجموعة طابِق كل صورة مع اللي تشبهها على الجهة الثانية — اضغط على الصورة من اليسار، وبعدين اضغط على شبيهها من اليمين، واجمع النجوم!</p>
             <div class="coord-group">
               <h4>١ — الأشكال الهندسية <button type="button" class="kids-btn coord-hear" id="coordHearShapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg> اسمع التعليمات</button></h4>
@@ -1953,7 +1977,7 @@
 
           <article class="game tilt-b" aria-labelledby="g-seq-t" style="--ga:#C2502E">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التسلسل المنطقي وفهم ترتيب الأحداث: ماذا حدث أولاً؟ وماذا يأتي بعده؟</span></p>
-            <h3 id="g-seq-t"><span class="gic" style="background:#C2502E"><img src="/images/bd940358873b.jpg" alt="" loading="lazy" /></span>لعبة الترتيب: رتّب القصة</h3>
+            <h3 id="g-seq-t"><span class="gic" style="background:#C2502E"><img src="/images/bd940358873b.webp" alt="" loading="lazy" /></span>لعبة الترتيب: رتّب القصة</h3>
             <p class="gdesc">قصة صغيرة من ثلاث صور حدثت بالترتيب — المس الصورة الأولى، ثم الثانية، ثم الثالثة، ورتّب القصة بنفسك!</p>
             <div class="match-prompt">
               <button type="button" class="kids-btn" id="seqHear">
@@ -1966,7 +1990,7 @@
           </article>
           <article class="game tilt-a" aria-labelledby="g-anim-t" style="--ga:#B8860B">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> التركيز والانتباه المستمر، والبحث البصري بين صور كثيرة، والتعرّف على حيوانات كثيرة بأسمائها.</span></p>
-            <h3 id="g-anim-t"><span class="gic" style="background:#B8860B"><img src="/images/9a1e8bf0bc82.jpg" alt="" loading="lazy" /></span>لعبة الحيوانات: أين الحيوان؟</h3>
+            <h3 id="g-anim-t"><span class="gic" style="background:#B8860B"><img src="/images/9a1e8bf0bc82.webp" alt="" loading="lazy" /></span>لعبة الحيوانات: أين الحيوان؟</h3>
             <p class="gdesc">أولاً: خروف وبقرة وجمل وكلب وقطة وديك! وبعدها أسد وحصان وبطة وقرد وسمكة وأرنب وفيل وثعلب وبومة ودجاجة وكتكوت وببغاء وعصفور. انظر إلى الصورة الكبيرة، وركّز جيداً، ثم المس الحيوان المطابق واجمع النجوم!</p>
             <div class="match-prompt">
               <div class="big" id="animBig" aria-hidden="true"></div>
@@ -1978,7 +2002,7 @@
 
           <article class="game tilt-b wide" aria-labelledby="g-figure-t" style="--ga:#4B3FA0">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الإدراك البصري والشكل والأرضية: تمييز لعبة معيّنة وسط ألعاب كثيرة متشابهة، والبحث البصري، والتركيز حتى إيجاد الهدف — وفي الحديقة بالأسفل ابحث عن الخضروات بين النباتات ووصّل كل خضار بصاحبه.</span></p>
-            <h3 id="g-figure-t"><span class="gic" style="background:#4B3FA0"><img src="/images/b63e31744f41.jpg" alt="" loading="lazy" /></span>لعبة الشكل والأرضية: أوجد اللعبة في الغرفة</h3>
+            <h3 id="g-figure-t"><span class="gic" style="background:#4B3FA0"><img src="/images/b63e31744f41.webp" alt="" loading="lazy" /></span>لعبة الشكل والأرضية: أوجد اللعبة في الغرفة</h3>
             <p class="gdesc">هذه غرفة ألعاب، والألعاب مرميّة على الأرض في كل مكان! على اليمين ثلاث ألعاب مطلوبة — ابحث عن كل واحدة منها بين الألعاب في الغرفة، واسحبها بإصبعك ووصّلها بصاحبتها على اليمين. مثال: خذ <strong>الدبدوب</strong> من الأرض ووصّله بالدبدوب على اليمين! وتحت الغرفة جزء ثانٍ: <strong>خضروات في الحديقة</strong> — ابحث عنها بين النباتات ووصّل كل خضار بصاحبه!</p>
             <div class="fg-wrap" id="fgWrap">
               <div class="fg-side" aria-label="الألعاب المطلوبة">
@@ -2084,7 +2108,7 @@
 
           <article class="game tilt-a" aria-labelledby="g-shadow-t" style="--ga:#5B4B8A">
             <p class="skill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span><b>تنمّي مهارة:</b> الإدراك البصري والتمييز بين الصورة وظلها، وملاحظة شكل الشيء وتفاصيله، والانتباه والتركيز.</span></p>
-            <h3 id="g-shadow-t"><span class="gic" style="background:#5B4B8A"><img src="/images/7f423c6bf9c5.jpg" alt="" loading="lazy" /></span>مطابقة صورة بظلها</h3>
+            <h3 id="g-shadow-t"><span class="gic" style="background:#5B4B8A"><img src="/images/7f423c6bf9c5.webp" alt="" loading="lazy" /></span>مطابقة صورة بظلها</h3>
             <p class="gdesc">انظر إلى الصورة الملوّنة، ثم المس الظل الأسود الذي يشبهها تماماً! تفاحة وظل تفاحة، قطة وظل قطة — ركّز على الشكل!</p>
             <div class="match-prompt">
               <div class="big" id="shadowBig" aria-hidden="true"></div>
@@ -2371,7 +2395,7 @@
       <div class="guide-grid" id="guideGrid">
         <details class="guide searchable" data-text="فهم التوحد ما هو اضطراب طيف التوحد علامات قوة اختلاف">
           <summary>
-            <span class="ic"><img src="/images/2b8720ea8805.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/2b8720ea8805.webp" alt="" loading="lazy" /></span>
             <span><h3>افهم طفلك أولاً: ما هو اضطراب طيف التوحد؟</h3><p>اختلاف في نمو الدماغ يؤثر في التواصل والتفاعل والمعالجة الحسية — وليس مرضاً ولا خطأً في التربية.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2387,7 +2411,7 @@
 
         <details class="guide searchable" data-text="تواصل انتباه مشترك لعب كلام إشارة صور طلب">
           <summary>
-            <span class="ic"><img src="/images/4d7443354e62.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/4d7443354e62.webp" alt="" loading="lazy" /></span>
             <span><h3>التواصل يبدأ من عندك</h3><p>قبل الكلمات تأتي الإشارة والنظرة والمشاركة. هكذا تبني جسر التواصل مع طفلك كل يوم.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2404,7 +2428,7 @@
 
         <details class="guide searchable" data-text="سلوك فهم وظيفة السلوك ABC ملاحظة سبب تحليل سلوك">
           <summary>
-            <span class="ic"><img src="/images/99ba489a6396.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/99ba489a6396.webp" alt="" loading="lazy" /></span>
             <span><h3>وراء كل سلوك رسالة</h3><p>السلوك الصعب غالباً محاولة للتواصل. مهمتك أن تفكّ الشيفرة قبل أن تحاول التغيير.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2420,7 +2444,7 @@
 
         <details class="guide searchable" data-text="نوبات غضب انهيار حسي صراخ بكاء تهدئة أمان أماكن عامة">
           <summary>
-            <span class="ic"><img src="/images/43f17835d68d.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/43f17835d68d.webp" alt="" loading="lazy" /></span>
             <span><h3>التعامل مع نوبات الغضب والانهيار الحسي</h3><p>النوبة ليست «دلعاً» ولا سوء تربية؛ غالباً هي إغراق حسي أو إحباط تواصلي. هدوؤك هو أول الحلول.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2437,7 +2461,7 @@
 
         <details class="guide searchable" data-text="تعزيز ايجابي مكافأة مدح سلوك جيد تشجيع جدول نجوم">
           <summary>
-            <span class="ic"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>
             <span><h3>التعزيز الإيجابي: أقوى أدواتك</h3><p>ما تُكافئه يتكرر. امسك طفلك «وهو يفعل الصواب» أكثر مما تمسكه وهو يخطئ.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2453,7 +2477,7 @@
 
         <details class="guide searchable" data-text="روتين جدول بصري نوم شاشات أكل تغذية يومي تنظيم">
           <summary>
-            <span class="ic"><img src="/images/9ad67c2dc4c3.jpg" alt="" loading="lazy" /></span>
+            <span class="ic"><img src="/images/9ad67c2dc4c3.webp" alt="" loading="lazy" /></span>
             <span><h3>الروتين والنوم والشاشات</h3><p>يومٌ متوقَّع يعني طفلاً أكثر هدوءاً وأماناً. البنية اليومية ليست قيداً، بل طمأنينة.</p></span>
             <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2475,7 +2499,7 @@
       <div class="video-grid" id="videoGrid">
         <article class="video-card searchable" data-text="نوبات غضب عنف انهيار سلوك تعامل بكاء صراخ">
           <button type="button" class="video-media" data-yt="k427KIT3LW8" aria-label="تشغيل فيديو: التعامل مع نوبات الغضب وحالات الانهيار">
-            <img src="/images/36fd347d86d7.jpg" alt="" loading="lazy" />
+            <img src="/images/36fd347d86d7.webp" alt="" loading="lazy" />
             <span class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
           </button>
           <div class="video-info">
@@ -2540,7 +2564,7 @@
 
         <article class="video-card searchable" data-text="مشي أطراف أصابع أقدام علاج طبيعي توازن حركة">
           <button type="button" class="video-media" data-yt="hvkApEKWNvg" aria-label="تشغيل فيديو: تدريبات علاج المشي على أطراف الأصابع">
-            <img src="/images/b4b459262aca.jpg" alt="" loading="lazy" />
+            <img src="/images/b4b459262aca.webp" alt="" loading="lazy" />
             <span class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
           </button>
           <div class="video-info">
@@ -2578,7 +2602,7 @@
 
       <div class="paths">
         <article class="path-card">
-          <h3><span class="ic" style="background:var(--teal-tint);color:var(--teal)"><img src="/images/4d7443354e62.jpg" alt="" loading="lazy" /></span>مسار التواصل واللعب</h3>
+          <h3><span class="ic" style="background:var(--teal-tint);color:var(--teal)"><img src="/images/4d7443354e62.webp" alt="" loading="lazy" /></span>مسار التواصل واللعب</h3>
           <ol>
             <li><strong>اتبع قيادة طفلك</strong>العب بما اختاره هو ٥ دقائق يومياً دون توجيه أو أسئلة.</li>
             <li><strong>قلّد وعلّق</strong>قلّد حركاته وأصواته، وعلّق بكلمات قصيرة على ما يفعله.</li>
@@ -2587,7 +2611,7 @@
           </ol>
         </article>
         <article class="path-card">
-          <h3><span class="ic" style="background:var(--peach-tint);color:var(--peach)"><img src="/images/73087cfc8b5b.jpg" alt="" loading="lazy" /></span>مسار الاستقلالية اليومية</h3>
+          <h3><span class="ic" style="background:var(--peach-tint);color:var(--peach)"><img src="/images/73087cfc8b5b.webp" alt="" loading="lazy" /></span>مسار الاستقلالية اليومية</h3>
           <ol>
             <li><strong>اختر مهارة واحدة</strong>غسل اليدين مثلاً — لا تبدأ بمهارتين معاً.</li>
             <li><strong>قسّمها لخطوات مصوّرة</strong>صوّر كل خطوة وعلّق الصور بترتيبها عند المغسلة.</li>
@@ -2596,7 +2620,7 @@
           </ol>
         </article>
         <article class="path-card">
-          <h3><span class="ic" style="background:var(--sky-tint);color:var(--sky)"><img src="/images/3f0acad6f4d5.jpg" alt="" loading="lazy" /></span>مسار السلوك الهادئ</h3>
+          <h3><span class="ic" style="background:var(--sky-tint);color:var(--sky)"><img src="/images/3f0acad6f4d5.webp" alt="" loading="lazy" /></span>مسار السلوك الهادئ</h3>
           <ol>
             <li><strong>راقب ودوّن أسبوعاً</strong>متى يحدث السلوك؟ ماذا قبله؟ وماذا بعده؟</li>
             <li><strong>حدّد الرسالة</strong>هل يطلب شيئاً؟ يهرب من مهمة؟ يحتاج انتباهاً أو راحة حسية؟</li>
@@ -2925,8 +2949,8 @@
       <p class="no-results" id="actNoResults">لا توجد أنشطة مطابقة — جرّب مهارة أخرى أو كلمة بحث مختلفة.</p>
 
       <div class="home-imgs">
-        <figure><img src="/images/315cab5a33db.jpg" alt="صورة حقيقية لطفلة تلعب بالصلصال والمواد الحسية الملونة على الطاولة" loading="lazy" width="1200" height="800" /></figure>
-        <figure><img src="/images/73087cfc8b5b.jpg" alt="صورة حقيقية لطفل يربط حذاءه ويلبسه بنفسه باستقلالية" loading="lazy" width="1200" height="800" /></figure>
+        <figure><img src="/images/315cab5a33db.webp" alt="صورة حقيقية لطفلة تلعب بالصلصال والمواد الحسية الملونة على الطاولة" loading="lazy" width="1200" height="800" /></figure>
+        <figure><img src="/images/73087cfc8b5b.webp" alt="صورة حقيقية لطفل يربط حذاءه ويلبسه بنفسه باستقلالية" loading="lazy" width="1200" height="800" /></figure>
       </div>
     </div>
   </section>
@@ -2941,7 +2965,7 @@
       </div>
 
       <div class="tool-block">
-        <h3><span class="ic"><img src="/images/96907a1b82f0.jpg" alt="" loading="lazy" /></span>متتبع مراحل النمو</h3>
+        <h3><span class="ic"><img src="/images/96907a1b82f0.webp" alt="" loading="lazy" /></span>متتبع مراحل النمو</h3>
         <p class="desc">اختر عمر طفلك لترى أبرز ما يستطيع معظم الأطفال فعله في هذا العمر في التواصل واللغة والحركة والمهارات الاجتماعية — لتتابع تطوره وتشارك ملاحظاتك مع الأخصائي.</p>
         <div class="age-tabs" id="ageTabs" role="group" aria-label="اختر عمر الطفل">
           <button type="button" class="chip" data-age="m6" aria-pressed="false">٦ أشهر</button>
@@ -2957,68 +2981,68 @@
       </div>
 
       <div class="tool-block">
-        <h3><span class="ic"><img src="/images/9ad67c2dc4c3.jpg" alt="" loading="lazy" /></span>الجدول البصري للروتين اليومي</h3>
+        <h3><span class="ic"><img src="/images/9ad67c2dc4c3.webp" alt="" loading="lazy" /></span>الجدول البصري للروتين اليومي</h3>
         <p class="desc">اطبع هذا الجدول وعلّقه في مستوى نظر طفلك، ومرّا عليه معاً كل صباح ومساء. حين يعرف الطفل «ما التالي؟» يقلّ قلقه وتقلّ مقاومته للانتقالات. حرّك صورة كل خطوة أو ضع عليها علامة عند إنجازها.</p>
         <div class="schedule">
           <div class="sched-col">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>روتين الصباح</h4>
             <div class="sched-steps">
-              <div class="sched-step"><span class="n">١</span><img src="/images/9ad67c2dc4c3.jpg" alt="" class="step-photo" loading="lazy" />أستيقظ من النوم</div>
-              <div class="sched-step"><span class="n">٢</span><img src="/images/110d29c6ca63.jpg" alt="" class="step-photo" loading="lazy" />أستخدم الحمّام وأغسل وجهي ويديّ</div>
-              <div class="sched-step"><span class="n">٣</span><img src="/images/80b9cc55ff2a.jpg" alt="" class="step-photo" loading="lazy" />أرتدي ملابسي</div>
-              <div class="sched-step"><span class="n">٤</span><img src="/images/764fbd122d32.jpg" alt="" class="step-photo" loading="lazy" />أتناول الإفطار</div>
-              <div class="sched-step"><span class="n">٥</span><img src="/images/351dd07ee358.jpg" alt="" class="step-photo" loading="lazy" />أنظّف أسناني</div>
-              <div class="sched-step"><span class="n">٦</span><img src="/images/b69c6c828225.jpg" alt="" class="step-photo" loading="lazy" />ألبس حذائي وآخذ حقيبتي</div>
+              <div class="sched-step"><span class="n">١</span><img src="/images/9ad67c2dc4c3.webp" alt="" class="step-photo" loading="lazy" />أستيقظ من النوم</div>
+              <div class="sched-step"><span class="n">٢</span><img src="/images/110d29c6ca63.webp" alt="" class="step-photo" loading="lazy" />أستخدم الحمّام وأغسل وجهي ويديّ</div>
+              <div class="sched-step"><span class="n">٣</span><img src="/images/80b9cc55ff2a.webp" alt="" class="step-photo" loading="lazy" />أرتدي ملابسي</div>
+              <div class="sched-step"><span class="n">٤</span><img src="/images/764fbd122d32.webp" alt="" class="step-photo" loading="lazy" />أتناول الإفطار</div>
+              <div class="sched-step"><span class="n">٥</span><img src="/images/351dd07ee358.webp" alt="" class="step-photo" loading="lazy" />أنظّف أسناني</div>
+              <div class="sched-step"><span class="n">٦</span><img src="/images/b69c6c828225.webp" alt="" class="step-photo" loading="lazy" />ألبس حذائي وآخذ حقيبتي</div>
             </div>
           </div>
           <div class="sched-col">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>روتين المساء</h4>
             <div class="sched-steps">
-              <div class="sched-step"><span class="n">١</span><img src="/images/b63e31744f41.jpg" alt="" class="step-photo" loading="lazy" />وقت اللعب الحر</div>
-              <div class="sched-step"><span class="n">٢</span><img src="/images/f19e61b517b6.jpg" alt="" class="step-photo" loading="lazy" />أتناول العشاء مع الأسرة</div>
-              <div class="sched-step"><span class="n">٣</span><img src="/images/f1b29705ec9e.jpg" alt="" class="step-photo" loading="lazy" />وقت الاستحمام</div>
-              <div class="sched-step"><span class="n">٤</span><img src="/images/80b9cc55ff2a.jpg" alt="" class="step-photo" loading="lazy" />أرتدي البيجامة وأنظّف أسناني</div>
-              <div class="sched-step"><span class="n">٥</span><img src="/images/cda64677e966.jpg" alt="" class="step-photo" loading="lazy" />قصة قبل النوم مع ماما أو بابا</div>
-              <div class="sched-step"><span class="n">٦</span><img src="/images/2be5c39f7283.jpg" alt="" class="step-photo" loading="lazy" />وقت النوم — تصبح على خير</div>
+              <div class="sched-step"><span class="n">١</span><img src="/images/b63e31744f41.webp" alt="" class="step-photo" loading="lazy" />وقت اللعب الحر</div>
+              <div class="sched-step"><span class="n">٢</span><img src="/images/f19e61b517b6.webp" alt="" class="step-photo" loading="lazy" />أتناول العشاء مع الأسرة</div>
+              <div class="sched-step"><span class="n">٣</span><img src="/images/f1b29705ec9e.webp" alt="" class="step-photo" loading="lazy" />وقت الاستحمام</div>
+              <div class="sched-step"><span class="n">٤</span><img src="/images/80b9cc55ff2a.webp" alt="" class="step-photo" loading="lazy" />أرتدي البيجامة وأنظّف أسناني</div>
+              <div class="sched-step"><span class="n">٥</span><img src="/images/cda64677e966.webp" alt="" class="step-photo" loading="lazy" />قصة قبل النوم مع ماما أو بابا</div>
+              <div class="sched-step"><span class="n">٦</span><img src="/images/2be5c39f7283.webp" alt="" class="step-photo" loading="lazy" />وقت النوم — تصبح على خير</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="tool-block">
-        <h3><span class="ic"><img src="/images/da1f08972ce3.jpg" alt="" loading="lazy" /></span>بطاقات المشاعر</h3>
+        <h3><span class="ic"><img src="/images/da1f08972ce3.webp" alt="" loading="lazy" /></span>بطاقات المشاعر</h3>
         <p class="desc">اطبع البطاقات وقصّها وغلّفها إن أمكن. استخدمها يومياً: سمِّ مشاعرك ومشاعر طفلك، وشجّعه أن يشير إلى البطاقة التي تصف ما يشعر به بدل الصراخ أو البكاء. ابدأ بأربع بطاقات فقط ثم أضف الباقي تدريجياً. <strong>وكل بطاقة ناطقة: اضغط عليها هنا لتسمع جملتها بصوت عالٍ مع طفلك.</strong></p>
         <div class="emo-grid">
           <div class="emo">
-            <img src="/images/da1f08972ce3.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/da1f08972ce3.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">سعيد</span><span class="say">«أنا سعيد»</span>
           </div>
           <div class="emo">
-            <img src="/images/88c3a53581b3.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/88c3a53581b3.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">حزين</span><span class="say">«أنا حزين، أحتاج حضناً»</span>
           </div>
           <div class="emo">
-            <img src="/images/43f17835d68d.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/43f17835d68d.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">غاضب</span><span class="say">«أنا غاضب، سأهدأ أولاً»</span>
           </div>
           <div class="emo">
-            <img src="/images/22db27565f5e.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/22db27565f5e.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">خائف</span><span class="say">«أنا خائف، ابقَ بجانبي»</span>
           </div>
           <div class="emo">
-            <img src="/images/ea785c56203b.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/ea785c56203b.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">متعب</span><span class="say">«أنا متعب، أحتاج أن أرتاح»</span>
           </div>
           <div class="emo">
-            <img src="/images/99ba489a6396.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/99ba489a6396.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">متفاجئ</span><span class="say">«هذا جديد عليّ!»</span>
           </div>
           <div class="emo">
-            <img src="/images/764fbd122d32.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/764fbd122d32.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">جائع</span><span class="say">«أنا جائع، أريد أن آكل»</span>
           </div>
           <div class="emo">
-            <img src="/images/3f0acad6f4d5.jpg" alt="" class="emo-photo" loading="lazy" />
+            <img src="/images/3f0acad6f4d5.webp" alt="" class="emo-photo" loading="lazy" />
             <span class="word">أحتاج استراحة</span><span class="say">«أحتاج وقتاً هادئاً»</span>
           </div>
         </div>
@@ -3361,11 +3385,11 @@
 
   /* ===== أيقونات ملوّنة لبطاقات الأنشطة حسب المهارة ===== */
   var ACT_ICONS = {
-    "تواصل": { bg:"var(--teal-tint)", color:"var(--teal)", svg:'<img src="/images/4d7443354e62.jpg" alt="" />' },
-    "نطق": { bg:"var(--peach-tint)", color:"var(--peach)", svg:'<img src="/images/da1f08972ce3.jpg" alt="" />' },
-    "سلوك": { bg:"var(--mint-tint)", color:"var(--mint)", svg:'<img src="/images/3f0acad6f4d5.jpg" alt="" />' },
-    "حسي": { bg:"var(--sky-tint)", color:"var(--sky)", svg:'<img src="/images/315cab5a33db.jpg" alt="" />' },
-    "يومية": { bg:"var(--gold-tint)", color:"var(--gold)", svg:'<img src="/images/73087cfc8b5b.jpg" alt="" />' }
+    "تواصل": { bg:"var(--teal-tint)", color:"var(--teal)", svg:'<img src="/images/4d7443354e62.webp" alt="" />' },
+    "نطق": { bg:"var(--peach-tint)", color:"var(--peach)", svg:'<img src="/images/da1f08972ce3.webp" alt="" />' },
+    "سلوك": { bg:"var(--mint-tint)", color:"var(--mint)", svg:'<img src="/images/3f0acad6f4d5.webp" alt="" />' },
+    "حسي": { bg:"var(--sky-tint)", color:"var(--sky)", svg:'<img src="/images/315cab5a33db.webp" alt="" />' },
+    "يومية": { bg:"var(--gold-tint)", color:"var(--gold)", svg:'<img src="/images/73087cfc8b5b.webp" alt="" />' }
   };
   document.querySelectorAll("#actGrid .act").forEach(function(act){
     var cfg = ACT_ICONS[act.getAttribute("data-skill")];
@@ -3917,12 +3941,12 @@
   }
 
   var ICON = {
-    cat: '<img src="/images/94711363190a.jpg" alt="" />',
-    dog: '<img src="/images/aeeacf735d57.jpg" alt="" />',
-    bird: '<img src="/images/b572b16aefef.jpg" alt="" />',
-    car: '<img src="/images/3afda54c2db0.jpg" alt="" />',
-    apple: '<img src="/images/7f423c6bf9c5.jpg" alt="" />',
-    ball: '<img src="/images/ec8bedfbf6e8.jpg" alt="" />'
+    cat: '<img src="/images/94711363190a.webp" alt="" />',
+    dog: '<img src="/images/aeeacf735d57.webp" alt="" />',
+    bird: '<img src="/images/b572b16aefef.webp" alt="" />',
+    car: '<img src="/images/3afda54c2db0.webp" alt="" />',
+    apple: '<img src="/images/7f423c6bf9c5.webp" alt="" />',
+    ball: '<img src="/images/ec8bedfbf6e8.webp" alt="" />'
   };
 
 
@@ -3940,116 +3964,116 @@
     else ttsSpeak(item.word);
   }
     var ANIMALS = [
-    { key:"sheep", word:"خروف", img:"/images/b6dd4dc1d8b5.jpg", color:"#F5A300", audio:PHRASE_CLIPS["word:خروف"] },
-    { key:"cow", word:"بقرة", img:"/images/8512c788856f.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["بقرة"] },
-    { key:"camel", word:"جمل", img:"/images/e9e3137bcebf.jpg", color:"#C2502E", audio:PHRASE_CLIPS["word:جمل"] },
-    { key:"dog", word:"كلب", img:"/images/aeeacf735d57.jpg", color:"#F2607E", audio:UNIFIED_CLIPS["كلب"] },
-    { key:"cat", word:"قطة", img:"/images/94711363190a.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["قطة"] },
-    { key:"rooster", word:"ديك", img:"/images/b1888ef7dc8c.jpg", color:"#D93A4B", audio:PHRASE_CLIPS["word:ديك"] },
-    { key:"bird", word:"عصفور", img:"/images/b572b16aefef.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["عصفور"] },
-    { key:"lion", word:"أسد", img:"/images/9a1e8bf0bc82.jpg", color:"#B8860B", audio:UNIFIED_CLIPS["اسد"] },
-    { key:"horse", word:"حصان", img:"/images/41a506b50a1d.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["حصان"] },
-    { key:"duck", word:"بطة", img:"/images/7072aa8b27bf.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["بطة"] },
-    { key:"monkey", word:"قرد", img:"/images/3027c68eeeec.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["قرد"] },
-    { key:"fish", word:"سمكة", img:"/images/b22b51dc80d9.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["سمكة"] },
-    { key:"rabbit", word:"أرنب", img:"/images/3ebb4032a847.jpg", color:"#F2607E", audio:UNIFIED_CLIPS["ارنب"] },
-    { key:"elephant", word:"فيل", img:"/images/892d147caff3.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["فيل"] },
-    { key:"fox", word:"ثعلب", img:"/images/ac9467ea495f.jpg", color:"#C2502E", audio:UNIFIED_CLIPS["ثعلب"] },
-    { key:"owl", word:"بومة", img:"/images/e655b8c5b809.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["بومة"] },
-    { key:"hen", word:"دجاجة", img:"/images/df6a9e5a95c4.jpg", color:"#D96C00", audio:UNIFIED_CLIPS["دجاجة"] },
-    { key:"chick", word:"كتكوت", img:"/images/bd940358873b.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["كتكوت"] },
-    { key:"parrot", word:"ببغاء", img:"/images/0326f9c373af.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["ببغاء"] },
-    { key:"giraffe", word:"زرافة", img:"/images/img19-giraffe.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["زرافة"] }
+    { key:"sheep", word:"خروف", img:"/images/b6dd4dc1d8b5.webp", color:"#F5A300", audio:PHRASE_CLIPS["word:خروف"] },
+    { key:"cow", word:"بقرة", img:"/images/8512c788856f.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["بقرة"] },
+    { key:"camel", word:"جمل", img:"/images/e9e3137bcebf.webp", color:"#C2502E", audio:PHRASE_CLIPS["word:جمل"] },
+    { key:"dog", word:"كلب", img:"/images/aeeacf735d57.webp", color:"#F2607E", audio:UNIFIED_CLIPS["كلب"] },
+    { key:"cat", word:"قطة", img:"/images/94711363190a.webp", color:"#1E9BD7", audio:UNIFIED_CLIPS["قطة"] },
+    { key:"rooster", word:"ديك", img:"/images/b1888ef7dc8c.webp", color:"#D93A4B", audio:PHRASE_CLIPS["word:ديك"] },
+    { key:"bird", word:"عصفور", img:"/images/b572b16aefef.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["عصفور"] },
+    { key:"lion", word:"أسد", img:"/images/9a1e8bf0bc82.webp", color:"#B8860B", audio:UNIFIED_CLIPS["اسد"] },
+    { key:"horse", word:"حصان", img:"/images/41a506b50a1d.webp", color:"#8A5A2B", audio:UNIFIED_CLIPS["حصان"] },
+    { key:"duck", word:"بطة", img:"/images/7072aa8b27bf.webp", color:"#E79A00", audio:UNIFIED_CLIPS["بطة"] },
+    { key:"monkey", word:"قرد", img:"/images/3027c68eeeec.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["قرد"] },
+    { key:"fish", word:"سمكة", img:"/images/b22b51dc80d9.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["سمكة"] },
+    { key:"rabbit", word:"أرنب", img:"/images/3ebb4032a847.webp", color:"#F2607E", audio:UNIFIED_CLIPS["ارنب"] },
+    { key:"elephant", word:"فيل", img:"/images/892d147caff3.webp", color:"#1E9BD7", audio:UNIFIED_CLIPS["فيل"] },
+    { key:"fox", word:"ثعلب", img:"/images/ac9467ea495f.webp", color:"#C2502E", audio:UNIFIED_CLIPS["ثعلب"] },
+    { key:"owl", word:"بومة", img:"/images/e655b8c5b809.webp", color:"#4B3FA0", audio:UNIFIED_CLIPS["بومة"] },
+    { key:"hen", word:"دجاجة", img:"/images/df6a9e5a95c4.webp", color:"#D96C00", audio:UNIFIED_CLIPS["دجاجة"] },
+    { key:"chick", word:"كتكوت", img:"/images/bd940358873b.webp", color:"#F5A300", audio:UNIFIED_CLIPS["كتكوت"] },
+    { key:"parrot", word:"ببغاء", img:"/images/0326f9c373af.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["ببغاء"] },
+    { key:"giraffe", word:"زرافة", img:"/images/img19-giraffe.webp", color:"#E79A00", audio:UNIFIED_CLIPS["زرافة"] }
   ];
   var KID_SOUNDS = [
-    { key:"kid_laugh_boy", act:"laugh", word:"ولد يضحك", img:"/images/1c21cec61495.jpg" },
-    { key:"kid_cry_boy", act:"cry", word:"ولد يبكي", img:"/images/3818e49b32fd.jpg" },
-    { key:"kid_cough", act:"cough", word:"ولد يكح", img:"/images/c3f9d2a620c7.jpg" },
-    { key:"kid_sneeze", act:"sneeze", word:"ولد يعطس", img:"/images/ac77fe07785a.jpg" },
-    { key:"kid_yawn", act:"yawn", word:"ولد يتثاءب", img:"/images/3462c268949f.jpg" },
-    { key:"kid_clap", act:"clap", word:"ولد يصفّق", img:"/images/543e5138988d.jpg" },
-    { key:"kid_laugh_girl", act:"laugh", word:"بنت تضحك", img:"/images/159027c5ff58.jpg" },
-    { key:"kid_cry_baby", act:"cry", word:"رضيع يبكي", img:"/images/8f2cfe83ef3d.jpg" },
-    { key:"kid_laugh_baby", act:"laugh", word:"رضيع يضحك", img:"/images/0b8d8827b09e.jpg" },
-    { key:"kid_whistle", act:"whistle", word:"ولد يصفّر", img:"/images/e902f8d15deb.jpg" },
-    { key:"kid_babble", act:"babble", word:"ولد يناغي", img:"/images/b6162d1ffb70.jpg" },
-    { key:"kid_giggle_boy", act:"laugh", word:"ولد يقهقه", img:"/images/1d53f7505648.jpg" },
-    { key:"kid_sigh", act:"sigh", word:"ولد يتنهد", img:"/images/ea1f6d6864e6.jpg" },
-    { key:"kid_snore", act:"snore", word:"ولد يشخر", img:"/images/0025fe7190c6.jpg" },
-    { key:"kid_cry_girl", act:"cry", word:"بنت تبكي", img:"/images/9d39671d62ce.jpg" },
-    { key:"kid_shout", act:"shout", word:"ولد يصرخ", img:"/images/9e36ce18912d.jpg" },
-    { key:"kid_hum", act:"hum", word:"ولد يدندن", img:"/images/417fc7c5e362.jpg" },
-    { key:"kid_giggle_girl", act:"laugh", word:"بنت تقهقه", img:"/images/82a454f02a28.jpg" },
+    { key:"kid_laugh_boy", act:"laugh", word:"ولد يضحك", img:"/images/1c21cec61495.webp" },
+    { key:"kid_cry_boy", act:"cry", word:"ولد يبكي", img:"/images/3818e49b32fd.webp" },
+    { key:"kid_cough", act:"cough", word:"ولد يكح", img:"/images/c3f9d2a620c7.webp" },
+    { key:"kid_sneeze", act:"sneeze", word:"ولد يعطس", img:"/images/ac77fe07785a.webp" },
+    { key:"kid_yawn", act:"yawn", word:"ولد يتثاءب", img:"/images/3462c268949f.webp" },
+    { key:"kid_clap", act:"clap", word:"ولد يصفّق", img:"/images/543e5138988d.webp" },
+    { key:"kid_laugh_girl", act:"laugh", word:"بنت تضحك", img:"/images/159027c5ff58.webp" },
+    { key:"kid_cry_baby", act:"cry", word:"رضيع يبكي", img:"/images/8f2cfe83ef3d.webp" },
+    { key:"kid_laugh_baby", act:"laugh", word:"رضيع يضحك", img:"/images/0b8d8827b09e.webp" },
+    { key:"kid_whistle", act:"whistle", word:"ولد يصفّر", img:"/images/e902f8d15deb.webp" },
+    { key:"kid_babble", act:"babble", word:"ولد يناغي", img:"/images/b6162d1ffb70.webp" },
+    { key:"kid_giggle_boy", act:"laugh", word:"ولد يقهقه", img:"/images/1d53f7505648.webp" },
+    { key:"kid_sigh", act:"sigh", word:"ولد يتنهد", img:"/images/ea1f6d6864e6.webp" },
+    { key:"kid_snore", act:"snore", word:"ولد يشخر", img:"/images/0025fe7190c6.webp" },
+    { key:"kid_cry_girl", act:"cry", word:"بنت تبكي", img:"/images/9d39671d62ce.webp" },
+    { key:"kid_shout", act:"shout", word:"ولد يصرخ", img:"/images/9e36ce18912d.webp" },
+    { key:"kid_hum", act:"hum", word:"ولد يدندن", img:"/images/417fc7c5e362.webp" },
+    { key:"kid_giggle_girl", act:"laugh", word:"بنت تقهقه", img:"/images/82a454f02a28.webp" },
   ];
   var FRUITS = [
-    { key:"apple", word:"تفاحة", img:"/images/7f423c6bf9c5.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["تفاحة"] },
-    { key:"banana", word:"موز", img:"/images/e3c4ef19e4bb.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["موز"] },
-    { key:"orange", word:"برتقالة", img:"/images/f8e7e0e8cad2.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["برتقالة"] },
-    { key:"strawberry", word:"فراولة", img:"/images/35f3922cf980.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["فراولة"] },
-    { key:"grapes", word:"عنب", img:"/images/af5eb76a65ad.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["عنب"] },
-    { key:"watermelon", word:"بطيخ", img:"/images/664c37760a96.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بطيخ"] },
-    { key:"mango", word:"مانجو", img:"/images/img19-mango.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["مانجو"] },
-    { key:"kiwi", word:"كيوي", img:"/images/img19-kiwi.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كيوي"] },
-    { key:"pineapple", word:"أناناس", img:"/images/img19-pineapple.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["أناناس"] },
-    { key:"peach", word:"خوخ", img:"/images/img19-peach.jpg", color:"#F2607E", audio:UNIFIED_CLIPS["خوخ"] },
-    { key:"apricot", word:"مشمش", img:"/images/img19-apricot.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["مشمش"] },
-    { key:"cherry", word:"كرز", img:"/images/img19-cherry.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["كرز"] },
-    { key:"pomegranate", word:"رمان", img:"/images/img19-pomegranate.jpg", color:"#B8860B", audio:UNIFIED_CLIPS["رمان"] },
-    { key:"lemon", word:"ليمون", img:"/images/img19-lemon.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["ليمون"] },
-    { key:"guava", word:"جوافة", img:"/images/img19-guava.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["جوافة"] },
-    { key:"fig", word:"تين", img:"/images/img19-fig.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["تين"] },
-    { key:"plum", word:"برقوق", img:"/images/img19-plum.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["برقوق"] },
-    { key:"cantaloupe", word:"شمام", img:"/images/img19-cantaloupe.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["شمام"] },
-    { key:"mandarin", word:"يوسفي", img:"/images/img19-mandarin.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["يوسفي"] },
-    { key:"avocado", word:"أفوكادو", img:"/images/img19-avocado.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["أفوكادو"] }
+    { key:"apple", word:"تفاحة", img:"/images/7f423c6bf9c5.webp", color:"#D93A4B", audio:UNIFIED_CLIPS["تفاحة"] },
+    { key:"banana", word:"موز", img:"/images/e3c4ef19e4bb.webp", color:"#E79A00", audio:UNIFIED_CLIPS["موز"] },
+    { key:"orange", word:"برتقالة", img:"/images/f8e7e0e8cad2.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["برتقالة"] },
+    { key:"strawberry", word:"فراولة", img:"/images/35f3922cf980.webp", color:"#D93A4B", audio:UNIFIED_CLIPS["فراولة"] },
+    { key:"grapes", word:"عنب", img:"/images/af5eb76a65ad.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["عنب"] },
+    { key:"watermelon", word:"بطيخ", img:"/images/664c37760a96.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["بطيخ"] },
+    { key:"mango", word:"مانجو", img:"/images/img19-mango.webp", color:"#F5A300", audio:UNIFIED_CLIPS["مانجو"] },
+    { key:"kiwi", word:"كيوي", img:"/images/img19-kiwi.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["كيوي"] },
+    { key:"pineapple", word:"أناناس", img:"/images/img19-pineapple.webp", color:"#E79A00", audio:UNIFIED_CLIPS["أناناس"] },
+    { key:"peach", word:"خوخ", img:"/images/img19-peach.webp", color:"#F2607E", audio:UNIFIED_CLIPS["خوخ"] },
+    { key:"apricot", word:"مشمش", img:"/images/img19-apricot.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["مشمش"] },
+    { key:"cherry", word:"كرز", img:"/images/img19-cherry.webp", color:"#D93A4B", audio:UNIFIED_CLIPS["كرز"] },
+    { key:"pomegranate", word:"رمان", img:"/images/img19-pomegranate.webp", color:"#B8860B", audio:UNIFIED_CLIPS["رمان"] },
+    { key:"lemon", word:"ليمون", img:"/images/img19-lemon.webp", color:"#E79A00", audio:UNIFIED_CLIPS["ليمون"] },
+    { key:"guava", word:"جوافة", img:"/images/img19-guava.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["جوافة"] },
+    { key:"fig", word:"تين", img:"/images/img19-fig.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["تين"] },
+    { key:"plum", word:"برقوق", img:"/images/img19-plum.webp", color:"#4B3FA0", audio:UNIFIED_CLIPS["برقوق"] },
+    { key:"cantaloupe", word:"شمام", img:"/images/img19-cantaloupe.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["شمام"] },
+    { key:"mandarin", word:"يوسفي", img:"/images/img19-mandarin.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["يوسفي"] },
+    { key:"avocado", word:"أفوكادو", img:"/images/img19-avocado.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["أفوكادو"] }
   ];
   var VEGGIES = [
-    { key:"tomato", word:"طماطم", img:"/images/4ea6ab675a88.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["طماطم"] },
-    { key:"carrot", word:"جزر", img:"/images/41201c090d39.jpg", color:"#FF8A3D", audio:UNIFIED_CLIPS["جزر"] },
-    { key:"cucumber", word:"خيار", img:"/images/af2655ffb2e6.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["خيار"] },
-    { key:"corn", word:"ذرة", img:"/images/5541a61af9ce.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["ذرة"] },
-    { key:"pepper", word:"فلفل", img:"/images/16de35db52e1.jpg", color:"#C2502E", audio:UNIFIED_CLIPS["فلفل"] },
-    { key:"potato", word:"بطاطس", img:"/images/0d78ba827530.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["بطاطس"] },
-    { key:"onion", word:"بصل", img:"/images/img19-onion.jpg", color:"#D96C00", audio:UNIFIED_CLIPS["بصل"] },
-    { key:"garlic", word:"ثوم", img:"/images/img19-garlic.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["ثوم"] },
-    { key:"eggplant", word:"باذنجان", img:"/images/img19-eggplant.jpg", color:"#4B3FA0", audio:UNIFIED_CLIPS["باذنجان"] },
-    { key:"zucchini", word:"كوسة", img:"/images/img19-zucchini.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كوسة"] },
-    { key:"broccoli", word:"بروكلي", img:"/images/img19-broccoli.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بروكلي"] },
-    { key:"cauliflower", word:"قرنبيط", img:"/images/img19-cauliflower.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["قرنبيط"] },
-    { key:"lettuce", word:"خس", img:"/images/img19-lettuce.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["خس"] },
-    { key:"spinach", word:"سبانخ", img:"/images/img19-spinach.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["سبانخ"] },
-    { key:"greenbeans", word:"فاصوليا", img:"/images/img19-greenbeans.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["فاصوليا"] },
-    { key:"peas", word:"بازلاء", img:"/images/img19-peas.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بازلاء"] },
-    { key:"okra", word:"بامية", img:"/images/img19-okra.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["بامية"] },
-    { key:"beetroot", word:"شمندر", img:"/images/img19-beetroot.jpg", color:"#D93A4B", audio:UNIFIED_CLIPS["شمندر"] },
-    { key:"turnip", word:"لفت", img:"/images/img19-turnip.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["لفت"] },
-    { key:"cabbage", word:"كرنب", img:"/images/img19-cabbage.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["كرنب"] }
+    { key:"tomato", word:"طماطم", img:"/images/4ea6ab675a88.webp", color:"#D93A4B", audio:UNIFIED_CLIPS["طماطم"] },
+    { key:"carrot", word:"جزر", img:"/images/41201c090d39.webp", color:"#FF8A3D", audio:UNIFIED_CLIPS["جزر"] },
+    { key:"cucumber", word:"خيار", img:"/images/af2655ffb2e6.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["خيار"] },
+    { key:"corn", word:"ذرة", img:"/images/5541a61af9ce.webp", color:"#E79A00", audio:UNIFIED_CLIPS["ذرة"] },
+    { key:"pepper", word:"فلفل", img:"/images/16de35db52e1.webp", color:"#C2502E", audio:UNIFIED_CLIPS["فلفل"] },
+    { key:"potato", word:"بطاطس", img:"/images/0d78ba827530.webp", color:"#8A5A2B", audio:UNIFIED_CLIPS["بطاطس"] },
+    { key:"onion", word:"بصل", img:"/images/img19-onion.webp", color:"#D96C00", audio:UNIFIED_CLIPS["بصل"] },
+    { key:"garlic", word:"ثوم", img:"/images/img19-garlic.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["ثوم"] },
+    { key:"eggplant", word:"باذنجان", img:"/images/img19-eggplant.webp", color:"#4B3FA0", audio:UNIFIED_CLIPS["باذنجان"] },
+    { key:"zucchini", word:"كوسة", img:"/images/img19-zucchini.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["كوسة"] },
+    { key:"broccoli", word:"بروكلي", img:"/images/img19-broccoli.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["بروكلي"] },
+    { key:"cauliflower", word:"قرنبيط", img:"/images/img19-cauliflower.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["قرنبيط"] },
+    { key:"lettuce", word:"خس", img:"/images/img19-lettuce.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["خس"] },
+    { key:"spinach", word:"سبانخ", img:"/images/img19-spinach.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["سبانخ"] },
+    { key:"greenbeans", word:"فاصوليا", img:"/images/img19-greenbeans.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["فاصوليا"] },
+    { key:"peas", word:"بازلاء", img:"/images/img19-peas.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["بازلاء"] },
+    { key:"okra", word:"بامية", img:"/images/img19-okra.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["بامية"] },
+    { key:"beetroot", word:"شمندر", img:"/images/img19-beetroot.webp", color:"#D93A4B", audio:UNIFIED_CLIPS["شمندر"] },
+    { key:"turnip", word:"لفت", img:"/images/img19-turnip.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["لفت"] },
+    { key:"cabbage", word:"كرنب", img:"/images/img19-cabbage.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["كرنب"] }
   ];
   var TOOLS = [
-    { key:"chair", word:"كرسي", img:"/images/21889deeb509.jpg", color:"#8A5A2B", audio:PHRASE_CLIPS["word:كرسي"] },
-    { key:"table", word:"طاولة", img:"/images/0eb9ff47badd.jpg", color:"#C2502E", audio:PHRASE_CLIPS["word:طاولة"] },
-    { key:"bed", word:"سرير", img:"/images/d4ad350cb49c.jpg", color:"#1E9BD7", audio:PHRASE_CLIPS["word:سرير"] },
-    { key:"lamp", word:"مصباح", img:"/images/f820976e6433.jpg", color:"#F5A300", audio:PHRASE_CLIPS["word:مصباح"] },
+    { key:"chair", word:"كرسي", img:"/images/21889deeb509.webp", color:"#8A5A2B", audio:PHRASE_CLIPS["word:كرسي"] },
+    { key:"table", word:"طاولة", img:"/images/0eb9ff47badd.webp", color:"#C2502E", audio:PHRASE_CLIPS["word:طاولة"] },
+    { key:"bed", word:"سرير", img:"/images/d4ad350cb49c.webp", color:"#1E9BD7", audio:PHRASE_CLIPS["word:سرير"] },
+    { key:"lamp", word:"مصباح", img:"/images/f820976e6433.webp", color:"#F5A300", audio:PHRASE_CLIPS["word:مصباح"] },
     { key:"door", word:"باب", img:"/images/65f4a09eb986.jpg", color:"#7C6BD9", audio:PHRASE_CLIPS["word:باب"] },
-    { key:"window", word:"نافذة", img:"/images/069d33a3bae6.jpg", color:"#1FA87A", audio:PHRASE_CLIPS["word:نافذة"] },
-    { key:"spoon", word:"ملعقة", img:"/images/0fce8fc366b3.jpg", color:"#5D6E82", audio:PHRASE_CLIPS["word:ملعقة"] },
-    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.jpg", color:"#D93A4B", audio:PHRASE_CLIPS["word:كوب"] },
-    { key:"plate", word:"صحن", img:"/images/img19-plate.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["صحن"] },
-    { key:"fork", word:"شوكة", img:"/images/img19-fork.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["شوكة"] },
-    { key:"knife", word:"سكين", img:"/images/img19-knife.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["سكين"] },
-    { key:"pot", word:"قدر", img:"/images/img19-pot.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["قدر"] },
-    { key:"pan", word:"مقلاة", img:"/images/img19-pan.jpg", color:"#C2502E", audio:UNIFIED_CLIPS["مقلاة"] },
-    { key:"washingmachine", word:"غسالة", img:"/images/img19-washingmachine.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["غسالة"] },
-    { key:"fridge", word:"ثلاجة", img:"/images/img19-fridge.jpg", color:"#5D6E82", audio:UNIFIED_CLIPS["ثلاجة"] },
-    { key:"tv", word:"تلفاز", img:"/images/img19-tv.jpg", color:"#1E9BD7", audio:UNIFIED_CLIPS["تلفاز"] },
-    { key:"fan", word:"مروحة", img:"/images/img19-fan.jpg", color:"#1FA87A", audio:UNIFIED_CLIPS["مروحة"] },
-    { key:"broom", word:"مكنسة", img:"/images/img19-broom.jpg", color:"#8A5A2B", audio:UNIFIED_CLIPS["مكنسة"] },
-    { key:"mirror", word:"مرآة", img:"/images/img19-mirror.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["مرآة"] },
-    { key:"clock", word:"ساعة", img:"/images/img19-clock.jpg", color:"#F5A300", audio:UNIFIED_CLIPS["ساعة"] }
+    { key:"window", word:"نافذة", img:"/images/069d33a3bae6.webp", color:"#1FA87A", audio:PHRASE_CLIPS["word:نافذة"] },
+    { key:"spoon", word:"ملعقة", img:"/images/0fce8fc366b3.webp", color:"#5D6E82", audio:PHRASE_CLIPS["word:ملعقة"] },
+    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.webp", color:"#D93A4B", audio:PHRASE_CLIPS["word:كوب"] },
+    { key:"plate", word:"صحن", img:"/images/img19-plate.webp", color:"#1E9BD7", audio:UNIFIED_CLIPS["صحن"] },
+    { key:"fork", word:"شوكة", img:"/images/img19-fork.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["شوكة"] },
+    { key:"knife", word:"سكين", img:"/images/img19-knife.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["سكين"] },
+    { key:"pot", word:"قدر", img:"/images/img19-pot.webp", color:"#8A5A2B", audio:UNIFIED_CLIPS["قدر"] },
+    { key:"pan", word:"مقلاة", img:"/images/img19-pan.webp", color:"#C2502E", audio:UNIFIED_CLIPS["مقلاة"] },
+    { key:"washingmachine", word:"غسالة", img:"/images/img19-washingmachine.webp", color:"#1E9BD7", audio:UNIFIED_CLIPS["غسالة"] },
+    { key:"fridge", word:"ثلاجة", img:"/images/img19-fridge.webp", color:"#5D6E82", audio:UNIFIED_CLIPS["ثلاجة"] },
+    { key:"tv", word:"تلفاز", img:"/images/img19-tv.webp", color:"#1E9BD7", audio:UNIFIED_CLIPS["تلفاز"] },
+    { key:"fan", word:"مروحة", img:"/images/img19-fan.webp", color:"#1FA87A", audio:UNIFIED_CLIPS["مروحة"] },
+    { key:"broom", word:"مكنسة", img:"/images/img19-broom.webp", color:"#8A5A2B", audio:UNIFIED_CLIPS["مكنسة"] },
+    { key:"mirror", word:"مرآة", img:"/images/img19-mirror.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["مرآة"] },
+    { key:"clock", word:"ساعة", img:"/images/img19-clock.webp", color:"#F5A300", audio:UNIFIED_CLIPS["ساعة"] }
   ];
   var ALLWORDS = ANIMALS.concat(FRUITS).concat(VEGGIES).concat([
-    { key:"car", word:"سيارة", img:"/images/3afda54c2db0.jpg", color:"#E79A00", audio:UNIFIED_CLIPS["سيارة"] },
-    { key:"ball", word:"كرة", img:"/images/ec8bedfbf6e8.jpg", color:"#7C6BD9", audio:UNIFIED_CLIPS["كرة"] }
+    { key:"car", word:"سيارة", img:"/images/3afda54c2db0.webp", color:"#E79A00", audio:UNIFIED_CLIPS["سيارة"] },
+    { key:"ball", word:"كرة", img:"/images/ec8bedfbf6e8.webp", color:"#7C6BD9", audio:UNIFIED_CLIPS["كرة"] }
   ]);
   ALLWORDS.forEach(function(w){ ICON[w.key] = '<img src="' + w.img + '" alt="" />'; });
 
@@ -4528,12 +4552,12 @@
 
   /* ===== لعبة المشاعر: أين الوجه؟ ===== */
   var EMO_FACES = [
-    { key:"happy", word:"سعيد", file:"emo-happy", color:"#B8860B", face:'<img src="/images/da1f08972ce3.jpg" alt="" />' },
-    { key:"sad", word:"حزين", file:"emo-sad", color:"#5B7A99", face:'<img src="/images/88c3a53581b3.jpg" alt="" />' },
-    { key:"angry", word:"غاضب", file:"emo-angry", color:"#C2502E", face:'<img src="/images/43f17835d68d.jpg" alt="" />' },
-    { key:"scared", word:"خائف", file:"emo-scared", color:"#5D6E82", face:'<img src="/images/22db27565f5e.jpg" alt="" />' },
-    { key:"tired", word:"متعب", file:"emo-tired", color:"#7A7261", face:'<img src="/images/ea785c56203b.jpg" alt="" />' },
-    { key:"surprised", word:"متفاجئ", file:"emo-surprised", color:"#A67C00", face:'<img src="/images/99ba489a6396.jpg" alt="" />' }
+    { key:"happy", word:"سعيد", file:"emo-happy", color:"#B8860B", face:'<img src="/images/da1f08972ce3.webp" alt="" />' },
+    { key:"sad", word:"حزين", file:"emo-sad", color:"#5B7A99", face:'<img src="/images/88c3a53581b3.webp" alt="" />' },
+    { key:"angry", word:"غاضب", file:"emo-angry", color:"#C2502E", face:'<img src="/images/43f17835d68d.webp" alt="" />' },
+    { key:"scared", word:"خائف", file:"emo-scared", color:"#5D6E82", face:'<img src="/images/22db27565f5e.webp" alt="" />' },
+    { key:"tired", word:"متعب", file:"emo-tired", color:"#7A7261", face:'<img src="/images/ea785c56203b.webp" alt="" />' },
+    { key:"surprised", word:"متفاجئ", file:"emo-surprised", color:"#A67C00", face:'<img src="/images/99ba489a6396.webp" alt="" />' }
   ];
   var emoWordEl = document.getElementById("emoWord");
   var emoOpts = document.getElementById("emoOpts");
@@ -4765,11 +4789,11 @@
     heart:    '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 71S9 50.5 9 29.3C9 17.2 18.2 9.5 28.4 9.5c4.9 0 9 2.3 11.6 5.9 2.6-3.6 6.7-5.9 11.6-5.9 10.2 0 19.4 7.7 19.4 19.8C71 50.5 40 71 40 71z" fill="#D93A4B"/></svg>'
   };
   var KITCHEN_TOOLS = [
-    { key:"spoon", word:"ملعقة", img:"/images/0fce8fc366b3.jpg", color:"#5D6E82" },
-    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.jpg", color:"#D93A4B" },
-    { key:"plate", word:"صحن", img:"/images/9430bf3fe109.jpg", color:"#1E9BD7" },
-    { key:"fork", word:"شوكة", img:"/images/c4c22b663c44.jpg", color:"#F5A300" },
-    { key:"pot", word:"قدر", img:"/images/038135e77954.jpg", color:"#7C6BD9" }
+    { key:"spoon", word:"ملعقة", img:"/images/0fce8fc366b3.webp", color:"#5D6E82" },
+    { key:"cup", word:"كوب", img:"/images/1f636e0c3301.webp", color:"#D93A4B" },
+    { key:"plate", word:"صحن", img:"/images/9430bf3fe109.webp", color:"#1E9BD7" },
+    { key:"fork", word:"شوكة", img:"/images/c4c22b663c44.webp", color:"#F5A300" },
+    { key:"pot", word:"قدر", img:"/images/038135e77954.webp", color:"#7C6BD9" }
   ];
   var COORD_SHAPE_NAMES = { circle:"الدائرة", square:"المربع", triangle:"المثلث", star:"النجمة", heart:"القلب" };
   function coordShapeItems(){
@@ -4854,15 +4878,15 @@
   /* ===== صور لعبة ما قبل الكتابة ولعبة الوجه المختلف — صور حقيقية (الجولة 13) ===== */
   function traceImgByKey(arr, key){ for(var i = 0; i < arr.length; i++){ if(arr[i].key === key) return arr[i].img; } return ""; }
   var TRACE_IMGS = {
-    child1: "/images/df2441221ee7.jpg",
-    child2: "/images/0c5b37235e51.jpg",
-    child3: "/images/eb41f4096744.jpg",
-    house: "/images/3e2113697bad.jpg",
-    farm: "/images/3f6aa3fbda9e.jpg",
-    garage: "/images/e6cbf77f947b.jpg",
-    carRed: "/images/02d34b5ebd31.jpg",
-    carBlue: "/images/f14ae7543a32.jpg",
-    carYellow: "/images/bdde004fa870.jpg",
+    child1: "/images/df2441221ee7.webp",
+    child2: "/images/0c5b37235e51.webp",
+    child3: "/images/eb41f4096744.webp",
+    house: "/images/3e2113697bad.webp",
+    farm: "/images/3f6aa3fbda9e.webp",
+    garage: "/images/e6cbf77f947b.webp",
+    carRed: "/images/02d34b5ebd31.webp",
+    carBlue: "/images/f14ae7543a32.webp",
+    carYellow: "/images/bdde004fa870.webp",
     cow: traceImgByKey(ANIMALS, "cow"),
     sheep: traceImgByKey(ANIMALS, "sheep"),
     hen: traceImgByKey(ANIMALS, "hen")
@@ -4939,14 +4963,14 @@
   /* لعبة الترتيب: رتّب القصة */
   var SEQ_SETS = [
     { steps: [
-      { key:"egg",   name:"بيضة",        clip:UNIFIED_CLIPS["بيضة"],   svg:'<img src="/images/8a82e6e71fb4.jpg" alt="" />' },
-      { key:"chick", name:"كتكوت صغير",  clip:UNIFIED_CLIPS["كتكوت صغير"], svg:'<img src="/images/bd940358873b.jpg" alt="" />' },
-      { key:"hen",   name:"دجاجة كبيرة", clip:UNIFIED_CLIPS["دجاجة كبيرة"],   svg:'<img src="/images/df6a9e5a95c4.jpg" alt="" />' }
+      { key:"egg",   name:"بيضة",        clip:UNIFIED_CLIPS["بيضة"],   svg:'<img src="/images/8a82e6e71fb4.webp" alt="" />' },
+      { key:"chick", name:"كتكوت صغير",  clip:UNIFIED_CLIPS["كتكوت صغير"], svg:'<img src="/images/bd940358873b.webp" alt="" />' },
+      { key:"hen",   name:"دجاجة كبيرة", clip:UNIFIED_CLIPS["دجاجة كبيرة"],   svg:'<img src="/images/df6a9e5a95c4.webp" alt="" />' }
     ]},
     { steps: [
-      { key:"seed",   name:"بذرة صغيرة", clip:UNIFIED_CLIPS["بذرة صغيرة"],   svg:'<img src="/images/faec8c0c6f97.jpg" alt="" />' },
-      { key:"sprout", name:"نبتة صغيرة", clip:UNIFIED_CLIPS["نبتة صغيرة"], svg:'<img src="/images/8deaa0d3e7a3.jpg" alt="" />' },
-      { key:"flower", name:"زهرة جميلة", clip:UNIFIED_CLIPS["زهرة جميلة"], svg:'<img src="/images/9978bebeb148.jpg" alt="" />' }
+      { key:"seed",   name:"بذرة صغيرة", clip:UNIFIED_CLIPS["بذرة صغيرة"],   svg:'<img src="/images/faec8c0c6f97.webp" alt="" />' },
+      { key:"sprout", name:"نبتة صغيرة", clip:UNIFIED_CLIPS["نبتة صغيرة"], svg:'<img src="/images/8deaa0d3e7a3.webp" alt="" />' },
+      { key:"flower", name:"زهرة جميلة", clip:UNIFIED_CLIPS["زهرة جميلة"], svg:'<img src="/images/9978bebeb148.webp" alt="" />' }
     ]}
   ];
   var seqSlots = document.getElementById("seqSlots");
@@ -5708,16 +5732,16 @@
 
   /* ===== لعبة الشكل والأرضية: أوجد اللعبة في الغرفة ووصّلها بصاحبتها ===== */
   var FG_IMGS = {
-    teddy: '<img src="/images/492ecbb779fd.jpg" alt="" loading="lazy" />',
-    ball: '<img src="/images/ec8bedfbf6e8.jpg" alt="" loading="lazy" />',
-    car: '<img src="/images/3afda54c2db0.jpg" alt="" loading="lazy" />',
-    duck: '<img src="/images/7072aa8b27bf.jpg" alt="" loading="lazy" />',
-    boat: '<img src="/images/0c81e779d1f0.jpg" alt="" loading="lazy" />',
-    plane: '<img src="/images/bd9f18d38042.jpg" alt="" loading="lazy" />',
-    blocks: '<img src="/images/08f1b446def9.jpg" alt="" loading="lazy" />',
-    rocket: '<img src="/images/8c86cce9d842.jpg" alt="" loading="lazy" />',
-    drum: '<img src="/images/00ddb4d46bbd.jpg" alt="" loading="lazy" />',
-    balloon: '<img src="/images/f79332a25546.jpg" alt="" loading="lazy" />'
+    teddy: '<img src="/images/492ecbb779fd.webp" alt="" loading="lazy" />',
+    ball: '<img src="/images/ec8bedfbf6e8.webp" alt="" loading="lazy" />',
+    car: '<img src="/images/3afda54c2db0.webp" alt="" loading="lazy" />',
+    duck: '<img src="/images/7072aa8b27bf.webp" alt="" loading="lazy" />',
+    boat: '<img src="/images/0c81e779d1f0.webp" alt="" loading="lazy" />',
+    plane: '<img src="/images/bd9f18d38042.webp" alt="" loading="lazy" />',
+    blocks: '<img src="/images/08f1b446def9.webp" alt="" loading="lazy" />',
+    rocket: '<img src="/images/8c86cce9d842.webp" alt="" loading="lazy" />',
+    drum: '<img src="/images/00ddb4d46bbd.webp" alt="" loading="lazy" />',
+    balloon: '<img src="/images/f79332a25546.webp" alt="" loading="lazy" />'
   };
   var FG_TOYS = [
     { key:"teddy", name:"الدبدوب" }, { key:"ball", name:"الكرة" }, { key:"car", name:"السيارة" },
@@ -5973,7 +5997,7 @@
     { key:"cat", word:"قطة", img: __findItem(ANIMALS, "cat").img, q:"أين ظل القطة؟" },
     { key:"dog", word:"كلب", img: __findItem(ANIMALS, "dog").img, q:"أين ظل الكلب؟" },
     { key:"fish", word:"سمكة", img: __findItem(ANIMALS, "fish").img, q:"أين ظل السمكة؟" },
-    { key:"car", word:"سيارة", img: "/images/3afda54c2db0.jpg", q:"أين ظل السيارة؟" }
+    { key:"car", word:"سيارة", img: "/images/3afda54c2db0.webp", q:"أين ظل السيارة؟" }
   ];
   var shadowBig = document.getElementById("shadowBig"), shadowWordEl = document.getElementById("shadowWord"),
       shadowOptsEl = document.getElementById("shadowOpts"), shadowStarsEl = document.getElementById("shadowStars");
@@ -6588,25 +6612,25 @@
 
   /* ===== صفحة مخصصة لكل لعبة: القائمة والتنقّل ===== */
   var GAME_LIST = [
-    { h:"g-words-t", title:"المس واسمع", sub:"حيوانات وفواكه وخضروات وأدوات المنزل", img:"/images/94711363190a.jpg", clip:UNIFIED_CLIPS["المس واسمع"] },
-    { h:"g-match-t", title:"لعبة المطابقة: أين الصورة؟", sub:"صور كثيرة من كل الأنواع", img:"/images/aeeacf735d57.jpg", clip:UNIFIED_CLIPS["لعبة المطابقة اين الصورة"] },
-    { h:"g-colors-t", title:"لعبة الألوان: أين اللون؟", sub:"تعلّم أسماء الألوان", img:"/images/ec8bedfbf6e8.jpg", clip:UNIFIED_CLIPS["لعبة الالوان اين اللون"] },
-    { h:"g-fruit-t", title:"تطوير الإدراك البصري", sub:"تفاح وموز وبرتقال وفراولة", img:"/images/35f3922cf980.jpg", clip:UNIFIED_CLIPS["تطوير الادراك البصري"] },
-    { h:"g-veg-t", title:"لعبة الخضروات: أين الخضار؟", sub:"طماطم وجزر وخيار وذرة", img:"/images/41201c090d39.jpg", clip:UNIFIED_CLIPS["لعبة الخضروات اين الخضار"] },
-    { h:"g-emo-t", title:"لعبة المشاعر: أين الوجه؟", sub:"سعيد وحزين وغاضب", img:"/images/da1f08972ce3.jpg", clip:UNIFIED_CLIPS["لعبة المشاعر اين الوجه"] },
-    { h:"g-odd-t", title:"لعبة الوجه المختلف", sub:"وجوه وفواكه وخضروات وسيارات مختلفة", img:"/images/99ba489a6396.jpg", clip:UNIFIED_CLIPS["لعبة الوجه المختلف"] },
-    { h:"g-emocards-t", title:"بطاقات المشاعر الناطقة", sub:"المس الوجه واسمع الشعور", img:"/images/88c3a53581b3.jpg", clip:UNIFIED_CLIPS["بطاقات المشاعر الناطقة"] },
-    { h:"g-bubbles-t", title:"مهارة حسية وإدراكية", sub:"فرقِع الأشكال في ٦ جولات", img:"/images/b63e31744f41.jpg", clip:UNIFIED_CLIPS["مهارة حسية وادراكية"] },
-    { h:"g-piano-t", title:"بيانو الألوان: اعزف والمس", sub:"نغمات وألوان", img:"/images/315cab5a33db.jpg", clip:UNIFIED_CLIPS["بيانو الالوان اعزف والمس"] },
-    { h:"g-hear-t", title:"تنمية الانتباه والتمييز السمعي", sub:"اسمع الصوت واختر صورته: حيوانات وأصوات أولاد", img:"/images/b61f4fae573f.jpg", silent:true },
-    { h:"g-count-t", title:"لعبة العدّ: كم صورة؟", sub:"عدّ الحيوانات من ١ إلى ٥", img:"/images/7072aa8b27bf.jpg", clip:UNIFIED_CLIPS["لعبة العد كم صورة"] },
-    { h:"g-mem-t", title:"لعبة الذاكرة: اقلب وطابِق", sub:"صور جديدة كل مرة", img:"/images/892d147caff3.jpg", clip:UNIFIED_CLIPS["لعبة الذاكرة اقلب وطابق"] },
-    { h:"g-shapes-t", title:"التآزر البصري الحركي", sub:"طابِق كل مجموعة مع شبيهها", img:"/images/10c8b0e5c84f.jpg", clip:UNIFIED_CLIPS["التازر البصري الحركي"] },
-    { h:"g-seq-t", title:"لعبة الترتيب: رتّب القصة", sub:"ماذا حدث أولاً؟", img:"/images/bd940358873b.jpg", clip:UNIFIED_CLIPS["لعبة الترتيب رتب القصة"] },
-    { h:"g-anim-t", title:"لعبة الحيوانات: أين الحيوان؟", sub:"خروف وبقرة وجمل وكلب وقطة وديك", img:"/images/9a1e8bf0bc82.jpg", clip:UNIFIED_CLIPS["لعبة الحيوانات اين الحيوان"] },
-    { h:"g-write-t", title:"مهارات ما قبل الكتابة: وصّل الطفل إلى بيته", sub:"أطفال إلى البيت، حيوانات إلى المزرعة، سيارات إلى الكراج", img:"/images/df2441221ee7.jpg", clip:UNIFIED_CLIPS["مهارات ما قبل الكتابة وصل الطفل الى بيته"] },
-    { h:"g-figure-t", title:"لعبة الشكل والأرضية: أوجد اللعبة", sub:"اسحب الدبدوب من الغرفة ووصّله بصاحبه", img:"/images/b63e31744f41.jpg", clip:UNIFIED_CLIPS["لعبة الشكل والارضية اوجد اللعبة"] },
-    { h:"g-shadow-t", title:"مطابقة صورة بظلها", sub:"طابِق الصورة مع ظلها الأسود", img:"/images/7f423c6bf9c5.jpg", clip:UNIFIED_CLIPS["مطابقة صورة بظلها"] }
+    { h:"g-words-t", title:"المس واسمع", sub:"حيوانات وفواكه وخضروات وأدوات المنزل", img:"/images/94711363190a.webp", clip:UNIFIED_CLIPS["المس واسمع"] },
+    { h:"g-match-t", title:"لعبة المطابقة: أين الصورة؟", sub:"صور كثيرة من كل الأنواع", img:"/images/aeeacf735d57.webp", clip:UNIFIED_CLIPS["لعبة المطابقة اين الصورة"] },
+    { h:"g-colors-t", title:"لعبة الألوان: أين اللون؟", sub:"تعلّم أسماء الألوان", img:"/images/ec8bedfbf6e8.webp", clip:UNIFIED_CLIPS["لعبة الالوان اين اللون"] },
+    { h:"g-fruit-t", title:"تطوير الإدراك البصري", sub:"تفاح وموز وبرتقال وفراولة", img:"/images/35f3922cf980.webp", clip:UNIFIED_CLIPS["تطوير الادراك البصري"] },
+    { h:"g-veg-t", title:"لعبة الخضروات: أين الخضار؟", sub:"طماطم وجزر وخيار وذرة", img:"/images/41201c090d39.webp", clip:UNIFIED_CLIPS["لعبة الخضروات اين الخضار"] },
+    { h:"g-emo-t", title:"لعبة المشاعر: أين الوجه؟", sub:"سعيد وحزين وغاضب", img:"/images/da1f08972ce3.webp", clip:UNIFIED_CLIPS["لعبة المشاعر اين الوجه"] },
+    { h:"g-odd-t", title:"لعبة الوجه المختلف", sub:"وجوه وفواكه وخضروات وسيارات مختلفة", img:"/images/99ba489a6396.webp", clip:UNIFIED_CLIPS["لعبة الوجه المختلف"] },
+    { h:"g-emocards-t", title:"بطاقات المشاعر الناطقة", sub:"المس الوجه واسمع الشعور", img:"/images/88c3a53581b3.webp", clip:UNIFIED_CLIPS["بطاقات المشاعر الناطقة"] },
+    { h:"g-bubbles-t", title:"مهارة حسية وإدراكية", sub:"فرقِع الأشكال في ٦ جولات", img:"/images/b63e31744f41.webp", clip:UNIFIED_CLIPS["مهارة حسية وادراكية"] },
+    { h:"g-piano-t", title:"بيانو الألوان: اعزف والمس", sub:"نغمات وألوان", img:"/images/315cab5a33db.webp", clip:UNIFIED_CLIPS["بيانو الالوان اعزف والمس"] },
+    { h:"g-hear-t", title:"تنمية الانتباه والتمييز السمعي", sub:"اسمع الصوت واختر صورته: حيوانات وأصوات أولاد", img:"/images/b61f4fae573f.webp", silent:true },
+    { h:"g-count-t", title:"لعبة العدّ: كم صورة؟", sub:"عدّ الحيوانات من ١ إلى ٥", img:"/images/7072aa8b27bf.webp", clip:UNIFIED_CLIPS["لعبة العد كم صورة"] },
+    { h:"g-mem-t", title:"لعبة الذاكرة: اقلب وطابِق", sub:"صور جديدة كل مرة", img:"/images/892d147caff3.webp", clip:UNIFIED_CLIPS["لعبة الذاكرة اقلب وطابق"] },
+    { h:"g-shapes-t", title:"التآزر البصري الحركي", sub:"طابِق كل مجموعة مع شبيهها", img:"/images/10c8b0e5c84f.webp", clip:UNIFIED_CLIPS["التازر البصري الحركي"] },
+    { h:"g-seq-t", title:"لعبة الترتيب: رتّب القصة", sub:"ماذا حدث أولاً؟", img:"/images/bd940358873b.webp", clip:UNIFIED_CLIPS["لعبة الترتيب رتب القصة"] },
+    { h:"g-anim-t", title:"لعبة الحيوانات: أين الحيوان؟", sub:"خروف وبقرة وجمل وكلب وقطة وديك", img:"/images/9a1e8bf0bc82.webp", clip:UNIFIED_CLIPS["لعبة الحيوانات اين الحيوان"] },
+    { h:"g-write-t", title:"مهارات ما قبل الكتابة: وصّل الطفل إلى بيته", sub:"أطفال إلى البيت، حيوانات إلى المزرعة، سيارات إلى الكراج", img:"/images/df2441221ee7.webp", clip:UNIFIED_CLIPS["مهارات ما قبل الكتابة وصل الطفل الى بيته"] },
+    { h:"g-figure-t", title:"لعبة الشكل والأرضية: أوجد اللعبة", sub:"اسحب الدبدوب من الغرفة ووصّله بصاحبه", img:"/images/b63e31744f41.webp", clip:UNIFIED_CLIPS["لعبة الشكل والارضية اوجد اللعبة"] },
+    { h:"g-shadow-t", title:"مطابقة صورة بظلها", sub:"طابِق الصورة مع ظلها الأسود", img:"/images/7f423c6bf9c5.webp", clip:UNIFIED_CLIPS["مطابقة صورة بظلها"] }
   ];
   /* ===== تتبّع تقدّم الطفل (محلي، لكل وليّ أمر) ===== */
   var __progressGameH = null;
@@ -7763,6 +7787,27 @@
       }
     })
     .catch(function(){});
+})();
+</script>
+
+<script>
+/* انكماش الشريط العلوي عند التمرير (fixed27): بعد النزول 140 بكسل
+   ينكمش الشريط لجزء صغير، ولا يرجع كاملاً إلا عند الصعود لأقل من
+   60 بكسل من الأعلى — الفارق بين الرقمين يمنع الاهتزاز عند الحد. */
+(function(){
+  var nav = document.querySelector('.topnav');
+  if(!nav) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if(y > 140) nav.classList.add('collapsed');
+    else if(y < 60) nav.classList.remove('collapsed');
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();
 </script>
 </body>
