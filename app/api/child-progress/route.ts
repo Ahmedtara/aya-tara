@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sql, ensureSchema } from '@/lib/db';
+import { sql, query, ensureSchema } from '@/lib/db';
 import { requireUser, requireAdmin } from '@/lib/auth';
 
 // Child progress on the server (fixed21).
@@ -125,17 +125,31 @@ export async function POST(req: NextRequest) {
           : cur.lastPlayed,
     };
   }
-  for (const k of Object.keys(merged)) {
-    const g = merged[k];
-    await sql`
-      INSERT INTO child_progress (user_id, game, plays, wins, stars, last_played, updated_at)
-      VALUES (${user.id}, ${k}, ${g.plays}, ${g.wins}, ${g.stars}, ${g.lastPlayed}, NOW())
-      ON CONFLICT (user_id, game) DO UPDATE SET
-        plays = EXCLUDED.plays,
-        wins = EXCLUDED.wins,
-        stars = EXCLUDED.stars,
-        last_played = EXCLUDED.last_played,
-        updated_at = NOW()`;
+  // Batch upsert (fixed26): only the games in this save are written,
+  // all of them in ONE statement. Before, every merged game was upserted
+  // with its own awaited query in a loop — up to ~19 sequential database
+  // round trips per save (the write-side form of N+1). GREATEST keeps
+  // the max-merge rule safe even if two devices save at the same moment.
+  const changedKeys = Object.keys(incoming);
+  if (changedKeys.length > 0) {
+    const values: unknown[] = [];
+    const rowsSql = changedKeys.map((k, i) => {
+      const g = merged[k];
+      values.push(user.id, k, g.plays, g.wins, g.stars, g.lastPlayed);
+      const b = i * 6;
+      return `($${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, NOW())`;
+    });
+    await query(
+      `INSERT INTO child_progress (user_id, game, plays, wins, stars, last_played, updated_at)
+       VALUES ${rowsSql.join(', ')}
+       ON CONFLICT (user_id, game) DO UPDATE SET
+         plays = GREATEST(child_progress.plays, EXCLUDED.plays),
+         wins = GREATEST(child_progress.wins, EXCLUDED.wins),
+         stars = GREATEST(child_progress.stars, EXCLUDED.stars),
+         last_played = GREATEST(child_progress.last_played, EXCLUDED.last_played),
+         updated_at = NOW()`,
+      values
+    );
   }
   return NextResponse.json({ games: merged });
 }

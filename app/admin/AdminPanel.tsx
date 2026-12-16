@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type ChildProfile = {
   guardian: string | null;
@@ -104,25 +104,55 @@ export default function AdminPanel() {
   // never edit their child's data themselves.
   const [profileEditId, setProfileEditId] = useState<number | null>(null);
   const [profileEdit, setProfileEdit] = useState<Record<string, string>>(EMPTY_PROFILE);
+  // Skeleton loading (fixed26): until the first load finishes the panel
+  // shows placeholder cards instead of «0 حسابات / لا توجد استفسارات»,
+  // which used to look like the data was really empty for several
+  // seconds. Later refreshes keep the current content on screen.
+  const [initialLoading, setInitialLoading] = useState(true);
+  // In-flight guard (fixed26): load() runs on mount, on window focus and
+  // after every action; without this, overlapping calls duplicated the
+  // same four requests.
+  const loadingRef = useRef(false);
 
   async function load() {
-    const res = await fetch('/api/admin/accounts');
-    const data = await res.json();
-    if (res.ok) setAccounts(data.accounts || []);
-    const ires = await fetch('/api/inquiries');
-    const idata = await ires.json();
-    if (ires.ok) setInquiries(idata.inquiries || []);
-    // Notification counts from the server (fixed23) — refresh on every
-    // load and after every reply, so the badges never go stale.
-    const cres = await fetch('/api/inquiries/counts');
-    const cdata = await cres.json();
-    if (cres.ok) {
-      setPendingByUser(cdata.by_user || {});
-      setTotalPending(cdata.total_pending || 0);
+    if (loadingRef.current) return;
+    loadingRef.current = true;
+    // Parallel requests (fixed26): accounts, inquiries, notification
+    // counts and child progress are independent, so they now run at the
+    // same time instead of one after another — the panel fills in after
+    // roughly the slowest single request, not the sum of all four.
+    // allSettled keeps one failing request from hiding the others.
+    const getJson = async (url: string) => {
+      const res = await fetch(url);
+      const data = await res.json().catch(() => null);
+      return { ok: res.ok, data };
+    };
+    try {
+      const [accountsRes, inquiriesRes, countsRes, progressRes] = await Promise.allSettled([
+        getJson('/api/admin/accounts'),
+        getJson('/api/inquiries'),
+        // Notification counts from the server (fixed23) — refresh on
+        // every load and after every reply, so badges never go stale.
+        getJson('/api/inquiries/counts'),
+        getJson('/api/child-progress?all=1'),
+      ]);
+      if (accountsRes.status === 'fulfilled' && accountsRes.value.ok) {
+        setAccounts(accountsRes.value.data?.accounts || []);
+      }
+      if (inquiriesRes.status === 'fulfilled' && inquiriesRes.value.ok) {
+        setInquiries(inquiriesRes.value.data?.inquiries || []);
+      }
+      if (countsRes.status === 'fulfilled' && countsRes.value.ok) {
+        setPendingByUser(countsRes.value.data?.by_user || {});
+        setTotalPending(countsRes.value.data?.total_pending || 0);
+      }
+      if (progressRes.status === 'fulfilled' && progressRes.value.ok) {
+        setProgressByUser(progressRes.value.data?.progress || {});
+      }
+    } finally {
+      loadingRef.current = false;
+      setInitialLoading(false);
     }
-    const pres = await fetch('/api/child-progress?all=1');
-    const pdata = await pres.json();
-    if (pres.ok) setProgressByUser(pdata.progress || {});
   }
 
   async function sendReply(inq: Inquiry) {
@@ -340,8 +370,22 @@ export default function AdminPanel() {
     );
   }
 
+  // Placeholder cards shown while the first load is in flight (fixed26).
+  const skeleton = (rows: number) => (
+    <div aria-hidden="true" style={{ display: 'grid', gap: 10 }}>
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} style={{ background: '#fff', padding: 14, borderRadius: 14, display: 'grid', gap: 8 }}>
+          <div style={{ height: 16, width: '45%', borderRadius: 8, background: '#eadfc6', animation: 'rsPulse 1.2s ease-in-out infinite' }} />
+          <div style={{ height: 13, width: '75%', borderRadius: 8, background: '#f3ead3', animation: 'rsPulse 1.2s ease-in-out infinite' }} />
+          <div style={{ height: 13, width: '60%', borderRadius: 8, background: '#f3ead3', animation: 'rsPulse 1.2s ease-in-out infinite' }} />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div style={{ display: 'grid', gap: 20 }}>
+      <style>{'@keyframes rsPulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }'}</style>
       {/* ===== جرس الإشعارات الثابت (fixed25): لاصق أعلى الصفحة، يعرض
          إجمالي الاستفسارات بلا رد؛ الضغط عليه ينتقل إلى قسم الإشعارات ===== */}
       <div style={{ position: 'sticky', top: 0, zIndex: 50, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
@@ -358,7 +402,7 @@ export default function AdminPanel() {
           )}
         </button>
         <span style={{ fontSize: 14, color: '#6b543a' }}>
-          {totalPending > 0 ? `لديك ${arNum(totalPending)} ${totalPending === 1 ? 'استفسار' : 'استفسارات'} بلا رد — اضغط على الجرس لعرضها` : 'لا توجد استفسارات بلا رد'}
+          {initialLoading ? 'جاري تحميل الحسابات والاستفسارات…' : totalPending > 0 ? `لديك ${arNum(totalPending)} ${totalPending === 1 ? 'استفسار' : 'استفسارات'} بلا رد — اضغط على الجرس لعرضها` : 'لا توجد استفسارات بلا رد'}
         </span>
       </div>
       <form onSubmit={create} style={{ display: 'grid', gap: 10, background: '#fffdf8', padding: 18, borderRadius: 18, border: '1px solid #f0dfbd' }}>
@@ -388,13 +432,13 @@ export default function AdminPanel() {
         </strong>
         <p style={{ margin: 0, color: '#6b543a', fontSize: 14 }}>كل استفسار يكتبه وليّ أمر يظهر هنا باسمه ونصّه — اضغط على أي استفسار لفتحه وقراءته كاملاً والرد عليه من نفس المكان، فيصل الرد إلى قسم «الإشعارات» عند ولي الأمر.</p>
         {inqMsg && <p style={{ margin: 0 }}>{inqMsg}</p>}
-        {inquiries.length === 0 && <p style={{ margin: 0, color: '#6b543a' }}>لا توجد استفسارات بعد.</p>}
+        {initialLoading ? skeleton(2) : inquiries.length === 0 && <p style={{ margin: 0, color: '#6b543a' }}>لا توجد استفسارات بعد.</p>}
         {inquiries.map((inq) => inquiryCard(inq))}
       </div>
 
       <div style={{ display: 'grid', gap: 10 }}>
         <strong>الحسابات ({accounts.length})</strong>
-        {accounts.length === 0 && <p style={{ color: '#6b543a' }}>لا توجد حسابات بعد.</p>}
+        {initialLoading ? skeleton(2) : accounts.length === 0 && <p style={{ color: '#6b543a' }}>لا توجد حسابات بعد.</p>}
         {accounts.map((a) => {
           const prog = progressSummary(a);
           // Notification badge (fixed23): unanswered inquiries of this

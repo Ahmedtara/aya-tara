@@ -49,6 +49,22 @@ export async function sql<O extends QueryResultRow>(
   return pool.query<O>(text, values);
 }
 
+// Parameterised raw query for statements the template tag cannot build,
+// e.g. a multi-row INSERT whose placeholder count depends on the input
+// (fixed26 batch progress upsert). Values still go through $1, $2, ...
+// parameters — never string interpolation of user data.
+export async function query<O extends QueryResultRow>(
+  text: string,
+  values: unknown[]
+): Promise<QueryResult<O>> {
+  if (!pool) {
+    throw new Error(
+      'No database connection string configured (expected POSTGRES_URL or DATABASE_URL).'
+    );
+  }
+  return pool.query<O>(text, values);
+}
+
 // Creates the tables on first use. Runs once per server instance:
 // the login route used to run this twice per sign-in (once via
 // ensureAdmin, once via createSession) and /api/auth/me ran it again,
@@ -144,6 +160,13 @@ export function ensureSchema() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (user_id, game)
     )`;
+      // Indexes (fixed26): inquiries are read per parent and counted
+      // while unanswered; sessions are deleted/looked up per user when
+      // an account is disabled. The UNIQUE constraints already index
+      // users.username, sessions.token_hash, child_profiles.user_id
+      // and child_progress(user_id, game).
+      await sql`CREATE INDEX IF NOT EXISTS inquiries_user_created_idx ON inquiries (user_id, created_at DESC)`;
+      await sql`CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions (user_id)`;
     })().catch((e) => {
       schemaReady = null;
       throw e;
